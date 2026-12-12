@@ -99,6 +99,19 @@ const participantSchema = new mongoose.Schema(
       enum: ['Not Required', 'Requested (Subject to Availability)'],
       default: 'Not Required',
     },
+    registrationCategory: {
+      type: String,
+      enum: ['Individual', 'Group / Mandali'],
+      default: 'Individual',
+    },
+    groupName: { type: String, trim: true, maxlength: 140, default: '' },
+    guardianName: { type: String, trim: true, maxlength: 140, default: '' },
+    travelMode: {
+      type: String,
+      enum: ['', 'Private Car', 'Organized Bus', 'Public Transport'],
+      default: '',
+    },
+    arrivalDate: { type: String, trim: true, maxlength: 20, default: '' },
     physicallyFit: {
       type: String,
       enum: ['Yes', 'No'],

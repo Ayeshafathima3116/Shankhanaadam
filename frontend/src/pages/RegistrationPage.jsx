@@ -55,7 +55,15 @@ const INITIAL_FORM = {
   emergencyContactName: '',
   emergencyContactPhone: '',
   accommodationNeed: 'Not Required',
+  registrationCategory: 'Individual',
+  groupName: '',
+  guardianName: '',
+  travelMode: '',
+  arrivalDate: '',
   consent: false,
+  confirmConchAndId: false,
+  confirmForestCurfew: false,
+  confirmZeroPlastic: false,
 };
 
 const inputBaseClass =
@@ -322,6 +330,15 @@ export default function RegistrationPage() {
       next.age = t('registration.form.validation.age');
     }
 
+    if (numericAge >= 10 && numericAge < 18 && !form.guardianName.trim()) {
+      next.guardianName =
+        'Accompanying adult or institutional coordinator name is required for participants under 18 years.';
+    }
+
+    if (form.registrationCategory === 'Group / Mandali' && !form.groupName.trim()) {
+      next.groupName = 'Please enter your Group / Mandali or institution name.';
+    }
+
     if (!form.gender) {
       next.gender = t('registration.form.validation.gender');
     }
@@ -364,6 +381,26 @@ export default function RegistrationPage() {
       next.emergencyContactPhone = t('registration.form.validation.emergencyContactPhone');
     }
 
+    if (!form.travelMode) {
+      next.travelMode = 'Please select your mode of travel to Srisailam.';
+    }
+    if (!form.arrivalDate) {
+      next.arrivalDate = 'Please select your expected arrival date.';
+    }
+
+    if (!form.confirmConchAndId) {
+      next.confirmConchAndId =
+        'Please confirm that you are carrying your own conch and valid government photo ID.';
+    }
+    if (!form.confirmForestCurfew) {
+      next.confirmForestCurfew =
+        'Please acknowledge the 9:00 PM - 6:00 AM NSTR forest gate curfew and 6:30 AM reporting window.';
+    }
+    if (!form.confirmZeroPlastic) {
+      next.confirmZeroPlastic =
+        "Please agree to follow Srisailam's Zero-Plastic Policy.";
+    }
+
     if (!form.consent || form.physicallyFit !== 'Yes' || form.ownRisk !== 'Yes') {
       next.consent = t('registration.form.validation.consent');
     }
@@ -389,6 +426,13 @@ export default function RegistrationPage() {
       yearsOfExperience: t('registration.form.yearsExpLabel'),
       emergencyContactName: t('registration.form.emergencyNameLabel'),
       emergencyContactPhone: t('registration.form.emergencyPhoneLabel'),
+      guardianName: 'Accompanying Adult / Institutional Coordinator',
+      groupName: 'Group / Mandali Name',
+      travelMode: 'Mode of Travel',
+      arrivalDate: 'Expected Arrival Date',
+      confirmConchAndId: 'Personal Conch & Photo ID Confirmation',
+      confirmForestCurfew: 'NSTR Forest Curfew & Reporting Acknowledgement',
+      confirmZeroPlastic: 'Zero-Plastic Policy Agreement',
       consent: t('registration.form.termsHeading', { defaultValue: 'Terms and Conditions' }),
     };
     return labelMap[fieldKey] || fieldKey;
@@ -398,6 +442,9 @@ export default function RegistrationPage() {
     const targetIdMap = {
       photoFile: 'photo-upload-card',
       gender: 'gender-group',
+      confirmConchAndId: 'mandatory-compliance-group',
+      confirmForestCurfew: 'mandatory-compliance-group',
+      confirmZeroPlastic: 'mandatory-compliance-group',
       physicallyFit: 'consent-group',
       ownRisk: 'consent-group',
       consent: 'consent-group',
@@ -441,7 +488,14 @@ export default function RegistrationPage() {
 
   const handleConfirmAndSubmit = async () => {
     if (submitting) return;
-    if (form.physicallyFit !== 'Yes' || form.ownRisk !== 'Yes' || !form.consent) {
+    if (
+      form.physicallyFit !== 'Yes' ||
+      form.ownRisk !== 'Yes' ||
+      !form.consent ||
+      !form.confirmConchAndId ||
+      !form.confirmForestCurfew ||
+      !form.confirmZeroPlastic
+    ) {
       setErrors(validate());
       setStage('form');
       return;
@@ -473,6 +527,14 @@ export default function RegistrationPage() {
       payload.append('emergencyContactName', form.emergencyContactName.trim());
       payload.append('emergencyContactPhone', form.emergencyContactPhone);
       payload.append('accommodationNeed', form.accommodationNeed);
+      payload.append('registrationCategory', form.registrationCategory);
+      payload.append('groupName', form.groupName.trim());
+      payload.append('guardianName', form.guardianName.trim());
+      payload.append('travelMode', form.travelMode);
+      payload.append('arrivalDate', form.arrivalDate);
+      payload.append('confirmConchAndId', String(form.confirmConchAndId));
+      payload.append('confirmForestCurfew', String(form.confirmForestCurfew));
+      payload.append('confirmZeroPlastic', String(form.confirmZeroPlastic));
       payload.append('consent', String(form.consent));
       payload.append('lang', i18n.language || 'en');
 
@@ -985,6 +1047,35 @@ export default function RegistrationPage() {
                                 </dd>
                               </div>
                             )}
+                            <div>
+                              <dt className="font-bold uppercase tracking-wider text-saffron-600">
+                                Category
+                              </dt>
+                              <dd className="font-semibold text-navy-950">
+                                {form.registrationCategory}
+                                {form.registrationCategory === 'Group / Mandali' && form.groupName
+                                  ? ` — ${form.groupName}`
+                                  : ''}
+                              </dd>
+                            </div>
+                            {form.guardianName && (
+                              <div>
+                                <dt className="font-bold uppercase tracking-wider text-saffron-600">
+                                  Accompanying Adult / Coordinator
+                                </dt>
+                                <dd className="font-semibold text-navy-950">
+                                  {form.guardianName}
+                                </dd>
+                              </div>
+                            )}
+                            <div>
+                              <dt className="font-bold uppercase tracking-wider text-saffron-600">
+                                Travel &amp; Arrival
+                              </dt>
+                              <dd className="font-semibold text-navy-950">
+                                {form.travelMode} • Arriving {form.arrivalDate}
+                              </dd>
+                            </div>
                           </dl>
 
                           {form.photoPreview && (
@@ -1328,6 +1419,65 @@ export default function RegistrationPage() {
                             />
                           </FormField>
                         </div>
+
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <FormField
+                            label="Registration Category"
+                            id="registrationCategory"
+                            required
+                            hint="Bring your own clean, functional Shankha (conch); conches are not provided at the venue."
+                          >
+                            <select
+                              id="registrationCategory"
+                              name="registrationCategory"
+                              value={form.registrationCategory}
+                              onChange={handleChange}
+                              className={inputBaseClass}
+                            >
+                              <option value="Individual">Individual</option>
+                              <option value="Group / Mandali">Group / Mandali</option>
+                            </select>
+                          </FormField>
+
+                          {form.registrationCategory === 'Group / Mandali' && (
+                            <FormField
+                              label="Group / Mandali / Institution Name"
+                              id="groupName"
+                              required
+                              error={errors.groupName}
+                            >
+                              <input
+                                id="groupName"
+                                name="groupName"
+                                type="text"
+                                value={form.groupName}
+                                onChange={handleChange}
+                                placeholder="Enter Mandali or institution name"
+                                className={inputBaseClass}
+                              />
+                            </FormField>
+                          )}
+
+                          {(Number(form.age) > 0 && Number(form.age) < 18) || form.guardianName ? (
+                            <FormField
+                              label="Accompanying Adult / Institutional Coordinator"
+                              id="guardianName"
+                              required={Number(form.age) > 0 && Number(form.age) < 18}
+                              error={errors.guardianName}
+                              hint="Mandatory for participants under 18 years of age."
+                            >
+                              <input
+                                id="guardianName"
+                                name="guardianName"
+                                type="text"
+                                value={form.guardianName}
+                                onChange={handleChange}
+                                placeholder="Full name of accompanying parent, guardian, or coordinator"
+                                className={inputBaseClass}
+                              />
+                            </FormField>
+                          ) : null}
+                        </div>
                       </fieldset>
 
                       {/* Section 2: Residential Location */}
@@ -1636,8 +1786,175 @@ export default function RegistrationPage() {
                               ))}
                             </select>
                           </FormField>
+
+                          <FormField
+                            label="Accommodation Arrangement"
+                            id="accommodationNeed"
+                            hint="Specify if you require local accommodation support."
+                          >
+                            <select
+                              id="accommodationNeed"
+                              name="accommodationNeed"
+                              value={form.accommodationNeed}
+                              onChange={handleChange}
+                              className={inputBaseClass}
+                            >
+                              <option value="Not Required">Not Required</option>
+                              <option value="Requested (Subject to Availability)">
+                                Requested (Subject to Availability)
+                              </option>
+                            </select>
+                          </FormField>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                          <FormField
+                            label="Mode of Travel"
+                            id="travelMode"
+                            required
+                            error={errors.travelMode}
+                            hint="Used for parking & local shuttle planning."
+                          >
+                            <select
+                              id="travelMode"
+                              name="travelMode"
+                              value={form.travelMode}
+                              onChange={handleChange}
+                              className={inputBaseClass}
+                            >
+                              <option value="">Select mode of travel</option>
+                              <option value="Private Car">Private Car</option>
+                              <option value="Organized Bus">Organized Bus</option>
+                              <option value="Public Transport">Public Transport</option>
+                            </select>
+                          </FormField>
+
+                          <FormField
+                            label="Expected Arrival Date in Srisailam"
+                            id="arrivalDate"
+                            required
+                            error={errors.arrivalDate}
+                            hint="Clear Mannanur / Dornala checkposts before 8:30 PM."
+                          >
+                            <input
+                              id="arrivalDate"
+                              name="arrivalDate"
+                              type="date"
+                              value={form.arrivalDate}
+                              onChange={handleChange}
+                              className={inputBaseClass}
+                            />
+                          </FormField>
+                        </div>
+
+                        {/* NSTR Forest Curfew, Health & Reporting Cutoffs Notice */}
+                        <div className="rounded-xl border border-[#C49B43]/50 bg-[#fff9ec] p-4 text-xs leading-relaxed text-[#4D2B1B]/90">
+                          <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#71352D]">
+                            NSTR Forest Curfew, Health &amp; Venue Advisories
+                          </p>
+                          <ul className="mt-2 list-disc space-y-1 pl-4">
+                            <li>
+                              <strong>NSTR Checkpost Curfew (9:00 PM – 6:00 AM):</strong> Clear
+                              Mannanur (Telangana) or Dornala (AP) checkposts before{' '}
+                              <strong>8:30 PM</strong> on the eve of the event; no nighttime entry
+                              is permitted.
+                            </li>
+                            <li>
+                              <strong>Respiratory &amp; Cardiac Advisory:</strong> Collective conch
+                              blowing requires sustained breath exertion. Individuals with severe
+                              asthma, uncontrolled hypertension, recent surgery, or cardiac
+                              conditions must consult a physician beforehand and inform the team upon
+                              arrival.
+                            </li>
+                            <li>
+                              <strong>Zero-Plastic &amp; Reporting Cutoffs:</strong> Single-use
+                              plastic is strictly prohibited (carry reusable steel/copper bottles).
+                              Wear traditional attire with warm winter layers (15°C–18°C). No spot
+                              registration; present QR pass by <strong>6:30 AM</strong> for sector
+                              wrist-bands (chutes lock at <strong>7:45 AM</strong>).
+                            </li>
+                          </ul>
                         </div>
                       </fieldset>
+
+                  {/* 3 Mandatory Event Compliance Checkboxes */}
+                  <div
+                    id="mandatory-compliance-group"
+                    className={`space-y-3 rounded-2xl border p-4 shadow-sm transition sm:p-5 ${
+                      errors.confirmConchAndId ||
+                      errors.confirmForestCurfew ||
+                      errors.confirmZeroPlastic
+                        ? 'border-maroon-700/65 bg-maroon-950/[0.04]'
+                        : 'border-[#C49B43]/55 bg-gradient-to-r from-[#fffdf7] to-[#fcf4e3]'
+                    }`}
+                  >
+                    <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#71352D] sm:text-[13px]">
+                      Mandatory Participant Confirmations <span className="text-[#C49B43]">*</span>
+                    </p>
+
+                    <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#361E13]/90 sm:text-[13px]">
+                      <input
+                        type="checkbox"
+                        checked={form.confirmConchAndId}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, confirmConchAndId: e.target.checked }));
+                          clearError('confirmConchAndId');
+                        }}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C49B43] accent-[#71352D]"
+                      />
+                      <span>
+                        I confirm that I am carrying my own conch and valid government photo ID
+                        matching my registration details.
+                      </span>
+                    </label>
+                    {errors.confirmConchAndId && (
+                      <p className="text-xs font-medium text-red-600" role="alert">
+                        {errors.confirmConchAndId}
+                      </p>
+                    )}
+
+                    <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#361E13]/90 sm:text-[13px]">
+                      <input
+                        type="checkbox"
+                        checked={form.confirmForestCurfew}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, confirmForestCurfew: e.target.checked }));
+                          clearError('confirmForestCurfew');
+                        }}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C49B43] accent-[#71352D]"
+                      />
+                      <span>
+                        I acknowledge the 9:00 PM - 6:00 AM NSTR forest gate curfew and will arrive
+                        in Srisailam prior to the 6:30 AM reporting window.
+                      </span>
+                    </label>
+                    {errors.confirmForestCurfew && (
+                      <p className="text-xs font-medium text-red-600" role="alert">
+                        {errors.confirmForestCurfew}
+                      </p>
+                    )}
+
+                    <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#361E13]/90 sm:text-[13px]">
+                      <input
+                        type="checkbox"
+                        checked={form.confirmZeroPlastic}
+                        onChange={(e) => {
+                          setForm((prev) => ({ ...prev, confirmZeroPlastic: e.target.checked }));
+                          clearError('confirmZeroPlastic');
+                        }}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#C49B43] accent-[#71352D]"
+                      />
+                      <span>
+                        I agree to strictly follow Srisailam&apos;s Zero-Plastic Policy and will not
+                        carry single-use plastic bottles or bags to the venue.
+                      </span>
+                    </label>
+                    {errors.confirmZeroPlastic && (
+                      <p className="text-xs font-medium text-red-600" role="alert">
+                        {errors.confirmZeroPlastic}
+                      </p>
+                    )}
+                  </div>
 
                   {/* Unified Declarations & Consent Checkbox */}
                   <div

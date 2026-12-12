@@ -73,6 +73,29 @@ export const registrationSchema = z.object({
     .enum(['Not Required', 'Requested (Subject to Availability)'])
     .optional()
     .default('Not Required'),
+  registrationCategory: z
+    .enum(['Individual', 'Group / Mandali'])
+    .optional()
+    .default('Individual'),
+  groupName: z.string().trim().max(140).optional().default(''),
+  guardianName: z.string().trim().max(140).optional().default(''),
+  travelMode: z
+    .enum(['', 'Private Car', 'Organized Bus', 'Public Transport'])
+    .optional()
+    .default(''),
+  arrivalDate: z.string().trim().max(20).optional().default(''),
+  confirmConchAndId: z
+    .union([z.boolean(), z.string()])
+    .optional()
+    .transform((v) => v === undefined || v === true || v === 'true' || v === 'on'),
+  confirmForestCurfew: z
+    .union([z.boolean(), z.string()])
+    .optional()
+    .transform((v) => v === undefined || v === true || v === 'true' || v === 'on'),
+  confirmZeroPlastic: z
+    .union([z.boolean(), z.string()])
+    .optional()
+    .transform((v) => v === undefined || v === true || v === 'true' || v === 'on'),
   consent: z
     .union([z.boolean(), z.string()])
     .transform((v) => v === true || v === 'true' || v === 'on')
