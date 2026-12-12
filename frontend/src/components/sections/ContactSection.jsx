@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import {
   Mail,
   MapPin,
+  Phone,
   Send,
   CheckCircle2,
   Loader2,
@@ -178,6 +179,22 @@ export default function ContactSection() {
                   <div>
                     <p className="font-semibold text-ivory-50">{t('contact.emailLabel')}</p>
                     <p className="text-ivory-200/80">{t('common.emailPlaceholder')}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
+                  <div>
+                    <p className="font-semibold text-ivory-50">{t('contact.phoneLabel')}</p>
+                    <p className="text-ivory-200/80">
+                      Chitte Sridhar •{' '}
+                      <a
+                        href="tel:9949625407"
+                        className="underline decoration-gold-300/50 underline-offset-4 transition hover:text-gold-200"
+                      >
+                        9949625407
+                      </a>
+                    </p>
                   </div>
                 </div>
               </div>

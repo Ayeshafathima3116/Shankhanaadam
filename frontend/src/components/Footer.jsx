@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ShieldCheck, X } from 'lucide-react';
+import { Mail, MapPin, Phone, ShieldCheck, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import festivalLogo from '../assets/shankha-naadam-logo.jpg';
 import footerHeritageBg from '../assets/srisailam-temple-hero-bg.jpg';
@@ -152,6 +152,21 @@ export default function Footer() {
                   >
                     shankhanaadamteam@gmail.com
                   </a>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C49B43]/30 bg-[#C49B43]/10 text-[#E0BE71]">
+                    <Phone className="h-4 w-4" />
+                  </span>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="font-semibold text-[#F7F1E5]">Chitte Sridhar</span>
+                    <span aria-hidden="true" className="text-[#C49B43]/60">•</span>
+                    <a
+                      href="tel:9949625407"
+                      className="font-medium text-[#F7F1E5] underline decoration-[#C49B43]/45 underline-offset-4 transition-colors hover:text-[#E0BE71]"
+                    >
+                      9949625407
+                    </a>
+                  </div>
                 </li>
               </ul>
 

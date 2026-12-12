@@ -853,4 +853,6 @@ export const CONTACT_PLACEHOLDERS = {
   coordination: 'INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA',
   venue: 'Srisailam, Nandyal District, Andhra Pradesh, India',
   email: 'shankhanaadamteam@gmail.com',
+  contactPerson: 'Chitte Sridhar',
+  phone: '9949625407',
 };
