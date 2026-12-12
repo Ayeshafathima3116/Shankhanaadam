@@ -1,0 +1,316 @@
+/* Modular animations & effects scoped strictly to AdminLoginPage */
+
+@keyframes adminBgShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes adminOrbDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.72;
+  }
+}
+
+@keyframes adminOrbDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(-22px, 18px, 0) scale(1.1);
+    opacity: 0.58;
+  }
+}
+
+@keyframes adminParticleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(6px, -22px, 0) scale(1.2);
+    opacity: 0.88;
+  }
+}
+
+@keyframes adminMandalaRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes adminMandalaCounterRotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes adminGlowBreath {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes adminGoldBorderFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes adminBrandFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes adminCardSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes adminStaggerItem {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes adminCardShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px);
+  }
+  36% {
+    transform: translateX(7px);
+  }
+  54% {
+    transform: translateX(-5px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+  90% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes adminToastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes adminToastOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+}
+
+@keyframes adminToastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.admin-login-backdrop {
+  background: linear-gradient(
+    130deg,
+    #3b1a15 0%,
+    #5a2821 36%,
+    #71352d 68%,
+    #8A5A2A 100%
+  );
+  background-size: 200% 200%;
+  animation: adminBgShift 18s ease infinite;
+}
+
+.admin-orb-a {
+  animation: adminOrbDriftA 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.admin-orb-b {
+  animation: adminOrbDriftB 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.admin-particle {
+  animation: adminParticleFloat 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.admin-mandala-spin {
+  animation: adminMandalaRotate 72s linear infinite;
+  will-change: transform;
+}
+
+.admin-mandala-counter {
+  animation: adminMandalaCounterRotate 54s linear infinite;
+  will-change: transform;
+}
+
+.admin-glow-breath {
+  animation: adminGlowBreath 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.admin-gold-border-flow {
+  background: linear-gradient(
+    125deg,
+    rgba(242, 223, 176, 0.78),
+    rgba(196, 155, 67, 0.55),
+    rgba(232, 213, 181, 0.85),
+    rgba(138, 90, 42, 0.52)
+  );
+  background-size: 220% 220%;
+  animation: adminGoldBorderFlow 8s ease infinite;
+}
+
+.admin-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(247, 241, 229, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.admin-btn-shimmer:hover::after {
+  left: 145%;
+}
+
+.admin-brand-enter {
+  animation: adminBrandFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.admin-card-enter {
+  animation: adminCardSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.admin-stagger-1 {
+  animation: adminStaggerItem 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.admin-stagger-2 {
+  animation: adminStaggerItem 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.admin-stagger-3 {
+  animation: adminStaggerItem 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.admin-card-shake {
+  animation: adminCardShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.admin-toast-enter {
+  animation: adminToastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.admin-toast-exit {
+  animation: adminToastOut 0.22s ease-in both;
+}
+
+.admin-toast-bar {
+  transform-origin: left center;
+  animation: adminToastProgress var(--toast-duration, 4000ms) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-login-backdrop,
+  .admin-orb-a,
+  .admin-orb-b,
+  .admin-particle,
+  .admin-mandala-spin,
+  .admin-mandala-counter,
+  .admin-glow-breath,
+  .admin-gold-border-flow,
+  .admin-brand-enter,
+  .admin-card-enter,
+  .admin-stagger-1,
+  .admin-stagger-2,
+  .admin-stagger-3,
+  .admin-card-shake,
+  .admin-toast-enter,
+  .admin-toast-exit,
+  .admin-toast-bar {
+    animation: none !important;
+  }
+
+  .admin-btn-shimmer::after {
+    display: none;
+  }
+}

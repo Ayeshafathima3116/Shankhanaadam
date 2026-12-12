@@ -1,0 +1,17 @@
+{
+  "name": "shankha-naadam-2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monorepo orchestrator for Shankha Naadam - National Conch Festival 2027 (frontend + backend)",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:deploy": "node scripts/build-deploy.mjs",
+    "preview:frontend": "npm --prefix frontend run preview",
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend start",
+    "seed": "npm --prefix backend run seed",
+    "test:api": "npm --prefix backend run test:api"
+  }
+}

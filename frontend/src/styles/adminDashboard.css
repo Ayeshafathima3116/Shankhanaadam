@@ -1,0 +1,84 @@
+/* Modular transitions & micro-animations for Admin Dashboard */
+
+@keyframes adminTabEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes adminKpiRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes adminBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.admin-tab-panel {
+  animation: adminTabEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.admin-kpi-stagger {
+  animation: adminKpiRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--kpi-idx, 0) * 55ms);
+}
+
+.admin-progress-fill {
+  transform-origin: left center;
+  animation: adminBarGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.admin-action-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-action-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(247, 241, 229, 0.25) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.6s ease;
+}
+
+.admin-action-shimmer:hover::after {
+  left: 145%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-tab-panel,
+  .admin-kpi-stagger,
+  .admin-progress-fill {
+    animation: none !important;
+  }
+
+  .admin-action-shimmer::after {
+    display: none;
+  }
+}

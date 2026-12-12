@@ -1,0 +1,1804 @@
+{
+  "common": {
+    "eventTitle": "SHANKHANAADAM",
+    "eventSubtitle": "National Conch Blowing Festival 2027",
+    "teluguTitle": "శంఖనాదం – శ్రీశైలం",
+    "teluguSubtitle": "శ్రీ భ్రమరాంబ సమేత శ్రీ మల్లికార్జున స్వామి దేవస్థానం",
+    "dates": "05–06 January 2027",
+    "location": "Srisailam, Andhra Pradesh, India",
+    "venueShort": "Srisailam, Andhra Pradesh",
+    "venueFull": "Srisailam, Nandyal District, Andhra Pradesh, India",
+    "coordination": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA",
+    "tagline": "Resonating the sacred primordial call of the Shankha across Srisailam — uniting India’s classical conch-blowing heritage, devotion, and cultural fellowship.",
+    "home": "Home",
+    "yes": "Yes",
+    "no": "No",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other",
+    "loading": "Loading...",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "reset": "Reset",
+    "prev": "Prev",
+    "next": "Next",
+    "all": "All",
+    "emailPlaceholder": "shankhanaadamteam@gmail.com",
+    "phonePlaceholder": "[Contact Number Placeholder — To Be Announced]",
+    "notRequired": "Not Required",
+    "notRequiredLong": "Not Required (Self-arranged)",
+    "accommodationRequested": "Requested (Subject to Availability)",
+    "accommodationRequestedLong": "Accommodation Requested (Subject to Availability)",
+    "confirmed": "Confirmed",
+    "cancelled": "Cancelled",
+    "years": "Years",
+    "yrs": "yrs",
+    "backToTop": "Back to top"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About the Festival",
+    "eventDetails": "Event Details",
+    "certificate": "Certificate",
+    "schedule": "Schedule",
+    "login": "Login",
+    "guidelines": "Guidelines",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "registerBtn": "Register",
+    "registerCta": "Register as a Participant",
+    "eventDatesLabel": "Event Dates:",
+    "venueLabel": "Venue:",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "languageLabel": "Language",
+    "defaultAnnouncementTitle": "Participant Registration Open — Shankhanaadam 2027",
+    "defaultAnnouncementMsg": "All conch-blowing devotees and participants aged 10+ years (beginners and experienced practitioners alike) from across India can submit participant details and download their registration confirmation slip for 05–06 January 2027 at Srisailam.",
+    "topDatesSummary": "5–6 January 2027 (2 Days)",
+    "initiativeTag": "INTACH Nandyal Chapter Initiative",
+    "participantLogin": "Participant Login",
+    "adminLogin": "Admin Login",
+    "brandTagline": "SRISAILAM, ANDHRA PRADESH • శంఖనాదం 2027",
+    "shortHome": "Home",
+    "shortAbout": "About",
+    "shortSchedule": "Schedule",
+    "shortCategories": "Categories",
+    "shortVenue": "Venue",
+    "shortGallery": "Gallery",
+    "shortFaq": "FAQ",
+    "shortContact": "Contact",
+    "registerNow": "Register Now",
+    "participantPortalTab": "Participant Portal",
+    "updatesLabel": "Updates"
+  },
+  "footer": {
+    "description": "A national spiritual and cultural congregation celebrating India’s sacred conch-blowing heritage at Srisailam, organized in collaboration with INTACH (Nandyal Chapter), Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism, and IGNCA.",
+    "portalNotice": "Portal Notice: Programme details, timings, and participation protocols are subject to official organizer confirmation.",
+    "explorePages": "Explore Pages",
+    "coordinationDesk": "Coordination Desk",
+    "officialChannels": "Official Channels",
+    "copyright": "© 2027 Shankhanaadam – National Conch Blowing Festival. Official Digital Heritage Platform.",
+    "privacyPolicy": "Privacy Policy",
+    "termsConditions": "Terms & Conditions",
+    "participantPortal": "Participant Portal",
+    "verifyCertificate": "Verify Certificate",
+    "organizerPortal": "Organizer Portal",
+    "privacyTitle": "Privacy Policy (Frontend Draft)",
+    "privacyBody": "This portal collects participant registration details strictly for event coordination, verification, attendance tracking, and participation certificate issuance with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA.",
+    "termsTitle": "Terms & Participation Notice",
+    "termsBody": "Event schedule, venue zones, accommodation availability, and associated cultural activities for Shankhanaadam 2027 are provisional and subject to official confirmation by the organizers.",
+    "designedBy": "Designed and Developed by"
+  },
+  "home": {
+    "pageTitle": "Shankhanaadam – National Conch Blowing Festival 2027 | Srisailam",
+    "hero": {
+      "eyebrow": "Proposed National Cultural Congregation",
+      "artworkAlt": "Shankhanaadam Srisailam traditional artwork depicting Lord Shiva and Lord Krishna blowing the conch flanking the golden Srisailam temple gopuram",
+      "registerCta": "Register as a Participant",
+      "exploreCta": "Explore the Festival",
+      "topEyebrow": "శ్రీశైలం శంఖనాదం • Sri Bhramaramba Mallikarjuna Swamy Devasthanam",
+      "titleLine1": "SHANKHANAADAM",
+      "titleLine2": "FESTIVAL 2027",
+      "subtitleLine": "A Celebration of Sacred Conch Tradition. A National Sacred Conch Blowing Gathering.",
+      "daysTitle": "2 Days Event",
+      "daysSub": "5–6 January 2027 (Tue–Wed)",
+      "gatheringTitle": "National Gathering",
+      "gatheringSub": "Open to Ages 10+",
+      "venueTitle": "Srisailam",
+      "venueSub": "Sri Bhramaramba...",
+      "registerNowCta": "Register Now",
+      "viewScheduleCta": "View Schedule",
+      "countdownEyebrow": "Countdown to Sacred Invocation",
+      "countdownDays": "Days",
+      "countdownHours": "Hours",
+      "countdownMins": "Mins",
+      "countdownSecs": "Secs",
+      "frameCaptionRight": "INTACH NANDYAL CHAPTER",
+      "audioPlay": "Play sacred Omkar audio",
+      "audioStop": "Stop sacred Omkar audio"
+    },
+    "resonance": {
+      "eyebrow": "Nada Brahma • Sacred Acoustic Tradition",
+      "title": "The Sacred Call of Shankhanaadam",
+      "description": "In Indian cultural and temple heritage, blowing the Shankha heralds auspiciousness, clarity of breath, and collective spiritual harmony. Shankhanaadam 2027 welcomes everyone aged 10+ years nationwide—both beginners and experienced practitioners—to Srisailam.",
+      "stats": {
+        "datesLabel": "Proposed Dates",
+        "datesValue": "05–06 Jan 2027",
+        "venueLabel": "Sacred Venue",
+        "venueValue": "Srisailam, AP",
+        "scopeLabel": "Participation Scope",
+        "scopeValue": "Pan-India Gathering",
+        "recordLabel": "Record Initiative",
+        "recordValue": "India Book of Records"
+      }
+    },
+    "pillars": [
+      {
+        "number": "01",
+        "title": "National Cultural Convergence",
+        "text": "Uniting conch-blowing devotees, learners, and seasoned practitioners aged 10+ years from across Indian states in an organized, dignified cultural gathering."
+      },
+      {
+        "number": "02",
+        "title": "Coordinated Institutional Stewardship",
+        "text": "Planned in coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA with temple-sanctity protocols."
+      },
+      {
+        "number": "03",
+        "title": "Heritage, Tourism & Wellness",
+        "text": "Celebrating Srisailam’s sacred geography alongside proposed cultural showcases and AYUSH breath-awareness activities."
+      }
+    ],
+    "directory": {
+      "eyebrow": "Official Festival Portal",
+      "title": "Explore Shankhanaadam 2027",
+      "subtitle": "Each area of the festival has its own dedicated page with structured information for participants, cultural delegates, and visitors.",
+      "cards": {
+        "about": {
+          "title": "About the Festival",
+          "summary": "Explore the cultural roots of Shankhanaadam, pan-India cultural exchange, and Srisailam’s sacred heritage.",
+          "cta": "Read Heritage Story"
+        },
+        "event-details": {
+          "title": "Event Details & Highlights",
+          "summary": "Review coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA, plus 6 key festival dimensions.",
+          "cta": "View Event Details"
+        },
+        "schedule": {
+          "title": "Two-Day Schedule",
+          "summary": "Preview the provisional Day 1 (05 Jan) and Day 2 (06 Jan) session framework awaiting final timings.",
+          "cta": "Open Schedule"
+        },
+        "guidelines": {
+          "title": "Guidelines & FAQs",
+          "summary": "Check provisional participant instructions, Unique Participant ID process, and answers to common questions.",
+          "cta": "Read Guidelines"
+        },
+        "gallery": {
+          "title": "Festival Gallery",
+          "summary": "View the official Shankhanaadam visual artwork and authorized media showcase placeholders.",
+          "cta": "Explore Gallery"
+        },
+        "contact": {
+          "title": "Contact & Desk",
+          "summary": "Find coordination desk details, submit an inquiry, or track query replies & certificate status.",
+          "cta": "Contact Organizers"
+        }
+      }
+    },
+    "callout": {
+      "eyebrow": "Pan-India Participant Call • Ages 10+",
+      "title": "Open to Everyone Aged 10+ Years",
+      "description": "Not only experienced practitioners—beginners, learners, and devotees aged 10+ years are all welcome. Preview the registration workflow, Unique Participant ID framework, and attendance-verified certification details.",
+      "registerCta": "Register as a Participant",
+      "guidelinesCta": "View Guidelines"
+    }
+  },
+  "about": {
+    "banner": {
+      "eyebrow": "Cultural Heritage & Vision",
+      "title": "About Shankhanaadam 2027",
+      "subtitle": "Discover the cultural significance of traditional conch blowing and the spiritual setting of Srisailam, Andhra Pradesh.",
+      "breadcrumb": "About",
+      "templeImageAlt": "Sri Bhramaramba Mallikarjuna Swamy Temple, Srisailam",
+      "prevTemplePhoto": "Previous temple image",
+      "nextTemplePhoto": "Next temple image",
+      "legendCaption": "Sri Bhramarambika Devi • Sacred Shankha Resonance"
+    },
+    "narrative": {
+      "eyebrow": "About the Festival",
+      "title": "A National Tribute to the Sacred Sound of Shankha",
+      "paragraphs": [
+        "Srisailam is one of the most prominent pilgrimage destinations in Andhra Pradesh. It is home to Lord Sri Mallikarjuna Swamy, one of the twelve Jyotirlingas, and Goddess Sri Bhramarambika Devi, one of the eighteen Shakti Peethas. This sacred place holds immense significance in both Shaivite and Shakta traditions.",
+        "According to Hindu mythology, Goddess Bhramarambika took the form of countless bees (Bhramaras) to destroy a demon named Arunasura. She defeated the demon with the help of these swarms of bees and protected the world from evil forces. Since she manifested in the form of bees, she became widely known as Goddess Bhramarambika.",
+        "It is believed by devotees that when one places their ear against the wall behind the Goddess's shrine at Srisailam, a unique humming sound, resembling the buzzing of bees, can be heard. Devotees describe this sound as something similar to the sacred resonance of a conch (Shankha). This mysterious and spiritually significant belief continues to fascinate devotees and adds to the uniqueness of the temple.",
+        "Considering this remarkable spiritual significance, the divine glory of Goddess Bhramarambika, and the importance of conch blowing in Hindu traditions, Shankhanadam Festival is being organised for the very first time at the sacred Srisailam temple.",
+        "This is not merely a festival; it is a wonderful initiative to preserve our ancient traditions, celebrate our spiritual heritage, and introduce the richness of Indian culture to future generations."
+      ]
+    },
+    "pillars": {
+      "acoustic": {
+        "title": "Sacred Acoustic Heritage",
+        "text": "In Indian spiritual life, the Shankha (conch) symbolizes auspiciousness, purity, and primordial cosmic resonance (Nada Brahma) at the start of sacred rituals."
+      },
+      "fellowship": {
+        "title": "Pan-India Fellowship",
+        "text": "Conceived as a welcoming national platform uniting everyone aged 10+ years—from beginners and enthusiasts to experienced conch-blowing practitioners—across states, dialects, and temple traditions."
+      },
+      "exchange": {
+        "title": "Cultural Exchange & Preservation",
+        "text": "Encourages documentation and appreciation of classical shankha-vaadya styles, breathing discipline, and traditional temple artistry."
+      },
+      "tourism": {
+        "title": "Srisailam Cultural Tourism",
+        "text": "Showcases the timeless spiritual prominence of Srisailam Kshetra, welcoming cultural visitors and devotees to Nallamala’s sacred heartland."
+      }
+    },
+    "srisailam": {
+      "eyebrow": "Host Destination",
+      "title": "Srisailam — The Sacred Kshetra",
+      "p1": "Nestled in the serene Nallamala hill range along the banks of the Krishna River in Andhra Pradesh, Srisailam is among India’s most revered spiritual and cultural destinations.",
+      "p2": "Hosting Shankhanaadam at Srisailam connects traditional conch-blowing heritage with a centuries-old centre of devotion, classical temple culture, and natural beauty.",
+      "visitorNoteLabel": "Visitor Note:",
+      "visitorNote": "Details regarding darshan arrangements, local stay options, and festival hospitality are subject to official announcements by the organizers. Travel arrangements are borne by participants.",
+      "pillars": {
+        "spiritual": {
+          "title": "Jyotirlinga & Shakti Peetha Heritage",
+          "description": "Home to Sri Bhramaramba Mallikarjuna Swamy Temple, Srisailam holds rare reverence as both one of the twelve Jyotirlingas and an Ashtadasha Shakti Peetha."
+        },
+        "cultural": {
+          "title": "Centuries of Sacred Tradition",
+          "description": "Steeped in Shaivite philosophy, classical literature, and temple architecture, the kshetra offers an unmatched spiritual setting for Shankhanaadam."
+        },
+        "tourism": {
+          "title": "Nallamala Hills & River Krishna",
+          "description": "Set amidst the lush Nallamala forest range overlooking the Pathala Ganga and Krishna river valley, Srisailam welcomes pilgrims and cultural travellers year-round."
+        },
+        "traditions": {
+          "title": "Living Artisanal & Vedic Culture",
+          "description": "From Vaidika chanting and temple music to regional heritage crafts, the festival celebrates living traditions with dignity and reverence."
+        }
+      }
+    }
+  },
+  "eventDetails": {
+    "banner": {
+      "eyebrow": "05–06 January 2027 • Srisailam",
+      "title": "Event Details & Highlights",
+      "subtitle": "Explore key festival particulars, coordination details, and the six primary cultural dimensions of Shankhanaadam 2027.",
+      "breadcrumb": "Event Details"
+    },
+    "infoHeading": {
+      "eyebrow": "Event Overview",
+      "title": "Key Event Information",
+      "subtitle": "Essential particulars for the proposed 2027 congregation at Srisailam. Final operational circulars will be shared by the organizing coordination desk."
+    },
+    "infoCards": {
+      "event": {
+        "label": "Event",
+        "value": "Shankhanaadam – National Conch Blowing Festival 2027",
+        "note": "A national-level cultural and spiritual congregation dedicated to traditional conch-blowing heritage."
+      },
+      "dates": {
+        "label": "Proposed Dates",
+        "value": "05–06 January 2027 (Tuesday & Wednesday)",
+        "note": "Two-day cultural festival scheduled on Tuesday & Wednesday in the auspicious first week of January 2027."
+      },
+      "venue": {
+        "label": "Venue",
+        "value": "Srisailam, Andhra Pradesh, India",
+        "note": "Specific precinct and stage venue details within Srisailam will be announced by the organizers."
+      },
+      "coordination": {
+        "label": "Organized in Coordination With",
+        "value": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA",
+        "note": "Coordinated cultural initiative celebrating Indian heritage and Srisailam’s sacred traditions."
+      }
+    },
+    "highlightsHeading": {
+      "eyebrow": "Festival Highlights",
+      "title": "Dimensions of Shankhanaadam 2027",
+      "subtitle": "Blending traditional cultural expression, collective resonance, spiritual tourism, and holistic breath awareness."
+    },
+    "highlights": {
+      "national-gathering": {
+        "title": "National-Level Participant Gathering",
+        "tag": "Pan-India Participation",
+        "description": "Brings together devotees, beginners, experienced conch-blowing practitioners, scholars, and heritage enthusiasts aged 10+ years from across Indian states onto a unified cultural platform."
+      },
+      "traditional-performances": {
+        "title": "Traditional Conch-Blowing Performances",
+        "tag": "Sacred Resonance",
+        "description": "Features solo, ensemble, and ceremonial Shankhanaadam renditions rooted in classical temple traditions and Vedic acoustic practices."
+      },
+      "cultural-heritage": {
+        "title": "Indian Cultural Heritage",
+        "tag": "Living Tradition",
+        "description": "Highlights the historical, ritualistic, and cultural significance of the Shankha across India’s temples, classical arts, and folk traditions."
+      },
+      "srisailam-experience": {
+        "title": "Srisailam Spiritual & Cultural Experience",
+        "tag": "Sacred Destination",
+        "description": "Offers participants and visitors an immersive experience of Srisailam’s spiritual atmosphere, temple heritage, and Nallamala surroundings."
+      },
+      "limca-attempt": {
+        "title": "Proposed India Book of Records Attempt",
+        "tag": "Proposed Milestone",
+        "description": "A proposed collective Shankhanaadam attempt for entry into the India Book of Records. Participation protocols and verification criteria are subject to official confirmation."
+      },
+      "ayush-wellness": {
+        "title": "AYUSH Wellness Awareness Activities",
+        "tag": "Coordinated Wellness",
+        "description": "Proposed Yoga, Pranayama, safe breathing awareness, and traditional AYUSH wellness guidance in coordination with relevant authorities, subject to official confirmation."
+      }
+    },
+    "cta": {
+      "title": "Looking for the Two-Day Programme Outline?",
+      "scheduleBtn": "View Provisional Schedule",
+      "registerBtn": "Proceed to Registration"
+    }
+  },
+  "schedule": {
+    "banner": {
+      "eyebrow": "05–06 January 2027 • Programme Outline",
+      "title": "Festival Schedule",
+      "subtitle": "Explore the two-day Shankhanaadam Conch Blowing Festival programme at Srisailam, including hospitality arrangements and parallel activities.",
+      "breadcrumb": "Schedule"
+    },
+    "heading": {
+      "eyebrow": "Two-Day Programme",
+      "title": "Shankhanaadam Festival Schedule",
+      "subtitle": "Tentative programme sequence for 5th & 6th January 2027, including temple darshan, INTACH Festival, IGNCA seminar, and the India Book of Records attempt."
+    },
+    "disclaimerLabel": "Note:",
+    "disclaimerText": "The above programme schedule and parallel activities are tentative and subject to final confirmation.",
+    "days": [
+      {
+        "day": "Day 1",
+        "date": "05 January 2027 (Tuesday)",
+        "theme": "Registration, Festival, IGNCA Seminar & Cultural Programmes",
+        "statusNote": "Tentative programme — subject to final confirmation",
+        "sessions": [
+          {
+            "slot": "8:00 AM – 10:00 AM",
+            "title": "Registration",
+            "detail": "Registration of participants; issuing of ID cards and brochures.",
+            "status": "Morning"
+          },
+          {
+            "slot": "10:00 AM – 5:00 PM",
+            "title": "Conch Blowing Festival",
+            "detail": "Festival conducted by INTACH, organized according to different age groups.",
+            "status": "INTACH"
+          },
+          {
+            "slot": "10:30 AM – 5:00 PM",
+            "title": "Seminar on Conch",
+            "detail": "A seminar conducted by IGNCA.",
+            "status": "IGNCA"
+          },
+          {
+            "slot": "5:00 PM – 7:00 PM",
+            "title": "Temple Darshan",
+            "detail": "Special darshan arrangements for all registered participants.",
+            "status": "Darshan"
+          },
+          {
+            "slot": "5:00 PM – 8:00 PM",
+            "title": "Cultural Programmes",
+            "detail": "Tribal dances and other cultural performances.",
+            "status": "Cultural"
+          }
+        ]
+      },
+      {
+        "day": "Day 2",
+        "date": "06 January 2027 (Wednesday)",
+        "theme": "Mass Conch Blowing, India Book of Records & Closing Ceremony",
+        "statusNote": "Tentative programme — subject to final confirmation",
+        "sessions": [
+          {
+            "slot": "3:00 AM",
+            "title": "Mass Conch Blowing",
+            "detail": "All registered participants will participate in a collective conch-blowing event at the Temple.",
+            "status": "Temple Event"
+          },
+          {
+            "slot": "9:00 AM",
+            "title": "India Book of Records",
+            "detail": "Record attempt by the registered participants.",
+            "status": "Record Attempt"
+          },
+          {
+            "slot": "11:00 AM",
+            "title": "Certificate Presentation & Press Meet",
+            "detail": "Receiving the India Book of Records certificate on the dais, followed by a press meet.",
+            "status": "Ceremony"
+          },
+          {
+            "slot": "11:30 AM",
+            "title": "Prize Distribution",
+            "detail": "Distribution of prizes to the festival winners.",
+            "status": "Awards"
+          },
+          {
+            "slot": "12:00 Noon – 1:30 PM",
+            "title": "Concluding Ceremony",
+            "detail": "Official closing ceremony of the festival.",
+            "status": "Closing"
+          }
+        ]
+      }
+    ],
+    "regIntro": {
+      "eyebrow": "Participant Enrollment",
+      "title": "Join Shankhanaadam 2027",
+      "subtitle": "Everyone aged 10+ years from across India—both beginners and experienced conch-blowing practitioners—is invited to review the participant registration process.",
+      "registerNow": "Register Now",
+      "readGuidelines": "Read Participant Guidelines",
+      "steps": [
+        {
+          "title": "Who Can Participate",
+          "text": "Everyone aged 10+ years across India—beginners, learners, devotees, cultural artists, and experienced conch-blowing practitioners alike."
+        },
+        {
+          "title": "Unique Participant ID",
+          "text": "Approved registrants will be issued a unique Participant ID for venue reporting, coordination, and batch scheduling."
+        },
+        {
+          "title": "Participation Certificates",
+          "text": "Official participation certificates will be issued to eligible participants following physical attendance verification at the venue."
+        }
+      ]
+    },
+    "footerLink": "Check Reporting Guidelines & FAQs",
+    "hospitality": {
+      "title": "Hospitality & Food Schedule",
+      "detail": "Breakfast, lunch, dinner and accommodation will be provided to all participants by the Temple.",
+      "meals": [
+        {
+          "name": "Breakfast",
+          "time": "8:00 AM – 9:00 AM"
+        },
+        {
+          "name": "Lunch",
+          "time": "1:00 PM – 2:30 PM"
+        },
+        {
+          "name": "Dinner",
+          "time": "8:00 PM – 9:00 PM"
+        }
+      ]
+    },
+    "parallel": {
+      "eyebrow": "Alongside Main Programme",
+      "title": "Parallel Activities (Tentative)",
+      "subtitle": "The following activities will be organized alongside the main programme:",
+      "items": [
+        {
+          "number": "01",
+          "title": "Conch Exhibition",
+          "detail": "Display of different types of conches."
+        },
+        {
+          "number": "02",
+          "title": "Departmental Exhibition Stalls",
+          "detail": "INTACH • Srisaila Devasthanam • AYUSH • AP Tourism • IGNCA"
+        },
+        {
+          "number": "03",
+          "title": "Cultural Programmes",
+          "detail": "Tribal dances and traditional cultural performances on the evening of 5th January."
+        }
+      ]
+    }
+  },
+  "guidelines": {
+    "banner": {
+      "eyebrow": "Participant Advisory",
+      "title": "Guidelines & FAQs",
+      "subtitle": "Provisional participant instructions, reporting requirements, and answers to frequently asked questions.",
+      "breadcrumb": "Guidelines"
+    },
+    "heading": {
+      "eyebrow": "Participant Instructions",
+      "title": "Festival Guidelines",
+      "subtitle": "Indicative participant instructions for Shankhanaadam 2027. Items marked as provisional are subject to official organizer circulars."
+    },
+    "sections": {
+      "eligibility": {
+        "title": "Participant Eligibility (Provisional)",
+        "status": "Subject to Final Confirmation",
+        "items": [
+          "Open to everyone aged 10+ years across India—not limited to experienced practitioners; beginners and learners are also welcome.",
+          "Participants are requested to carry their own personal conch (Shankha) in clean, usable condition unless otherwise notified by the organizers.",
+          "Participants must be aged 10+ years and physically fit for conch blowing; any further category groupings or advisories will be published in the official circular."
+        ]
+      },
+      "registration-id": {
+        "title": "Registration & Unique Participant ID",
+        "status": "Draft Protocol",
+        "items": [
+          "Each approved participant will be issued a Unique Participant ID upon completion of the official registration process.",
+          "Participants should carry a valid government-issued photo ID alongside their Participant ID at the reporting desk.",
+          "Participation certificates will be issued only to eligible participants following physical attendance verification at the venue."
+        ]
+      },
+      "conduct": {
+        "title": "Temple Decorum & Cultural Conduct",
+        "status": "Standard Advisory",
+        "items": [
+          "As the festival is proposed in the sacred environs of Srisailam, participants are expected to observe traditional dress codes and temple sanctity.",
+          "Please follow instructions issued by Srisaila Devasthanam volunteers, INTACH coordinators, Department of AYUSH, Andhra Pradesh Tourism, IGNCA representatives, and safety personnel at all times.",
+          "Detailed reporting points, acoustic discipline, and stage etiquette will be shared prior to 05 January 2027."
+        ]
+      },
+      "travel-logistics": {
+        "title": "Travel, Accommodation & Hospitality",
+        "status": "Details to Be Announced",
+        "items": [
+          "Travel arrangements and travel expenses are to be borne by participants unless any specific communication is issued officially.",
+          "Information regarding accommodation availability, darshan slots, and local hospitality support will be announced by the organizers closer to the event.",
+          "Do not rely on unverified third-party claims; official updates will be posted exclusively on this portal."
+        ]
+      }
+    },
+    "faqHeading": {
+      "eyebrow": "Common Questions",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Clear answers regarding participation, registration, certificates, and coordination. Provisional details will be updated as official circulars are issued."
+    },
+    "faqs": [
+      {
+        "question": "Who can participate in Shankhanaadam 2027?",
+        "answer": "Everyone aged 10+ years from across India is welcome to participate—not only experienced conch-blowing practitioners, but also beginners, devotees, learners, and cultural heritage enthusiasts."
+      },
+      {
+        "question": "How do I register for the festival?",
+        "answer": "You can complete the registration form on the Registration page of this portal. Upon confirmation, your application receives a permanent Unique Participant ID and confirmation PDF."
+      },
+      {
+        "question": "Will I receive a unique participant ID?",
+        "answer": "Yes. Registered participants receive an official Unique Participant ID (SN27-AXXXX) immediately upon confirmation for check-in, coordination, and attendance tracking."
+      },
+      {
+        "question": "How can I contact the organizers?",
+        "answer": "Please visit the Contact page to view the organizer coordination details, submit a query, or track query replies and certificate status using your Unique ID."
+      },
+      {
+        "question": "Will accommodation be provided?",
+        "answer": "Details regarding accommodation availability and local arrangements will be announced by the organizers. Participants should note that travel expenses are borne by participants unless officially notified otherwise."
+      },
+      {
+        "question": "How can I obtain my participation certificate?",
+        "answer": "Participation certificates are made available to eligible participants after 07/01/2027 following physical attendance verification at Srisailam."
+      }
+    ]
+  },
+  "gallery": {
+    "banner": {
+      "eyebrow": "Visual & Media Archive",
+      "title": "Festival Gallery",
+      "subtitle": "Official artwork showcase and curated photo and video layout slots for Shankhanaadam 2027.",
+      "breadcrumb": "Gallery"
+    },
+    "heading": {
+      "eyebrow": "Visual Archive",
+      "title": "Festival Gallery & Media Showcase",
+      "subtitle": "Official Shankhanaadam artwork alongside published festival photographs and video highlights."
+    },
+    "categories": {
+      "All": "All",
+      "Cultural Heritage": "Cultural Heritage",
+      "Srisailam": "Srisailam",
+      "Conch Tradition": "Conch Tradition",
+      "Video Previews": "Video Previews"
+    },
+    "tabs": {
+      "all": "All",
+      "photos": "Photos",
+      "videos": "Videos"
+    },
+    "yearLabel": "Year:",
+    "viewFullImage": "View Full Image",
+    "watchVideo": "Watch Video",
+    "playVideo": "Play Video",
+    "youtubeBadge": "YouTube",
+    "featuredBadge": "Featured",
+    "closeVideo": "Close video player",
+    "embedFallbackNotice": "If embedded playback is unavailable on this video, you can watch it directly on YouTube.",
+    "watchOnYoutube": "Watch on YouTube",
+    "noVideos": "No published videos match the selected filters yet.",
+    "noItems": "No gallery items match the selected filters.",
+    "photoSlot": "Authorized Photo Slot",
+    "closePreview": "Close artwork preview",
+    "items": {
+      "mural-2027": {
+        "title": "Shankhanaadam Srisailam – Official Visual Artwork",
+        "year": "2027 Preview",
+        "caption": "Traditional devotional illustration depicting Lord Shiva and Lord Krishna sounding the sacred Shankha flanking the golden Srisailam temple gopuram."
+      },
+      "gopuram-placeholder": {
+        "title": "Srisailam Temple Gopuram & Sacred Precinct",
+        "year": "Heritage Archive",
+        "caption": "Placeholder card reserved for authorized photographs of the Srisailam temple architecture and festival courtyard."
+      },
+      "conch-tradition": {
+        "title": "Classical Shankha Ensemble & Acoustic Heritage",
+        "year": "Curated Showcase",
+        "caption": "Reserved for visual documentation of traditional Dakshinavarti and Vamavarti conches used in ceremonial recitals."
+      },
+      "wellness-yoga": {
+        "title": "Breath Resonance & Traditional Wellness Sessions",
+        "year": "2027 Preview",
+        "caption": "Placeholder for authorized photographs of cultural workshops and coordinated wellness awareness gatherings."
+      },
+      "video-promo": {
+        "title": "Festival Curtain-Raiser & Audio Resonance Reel",
+        "year": "2027 Preview",
+        "duration": "Video Layout Ready",
+        "caption": "Dedicated video presentation slot for official curtain-raiser films, organizer addresses, and festival highlights."
+      },
+      "srisailam-landscape": {
+        "title": "Nallamala Hills & Krishna River Panorama",
+        "year": "Destination Showcase",
+        "caption": "Reserved for licensed scenic photography showcasing Srisailam’s cultural tourism and natural setting."
+      },
+      "srisailam-temple-1": {
+        "title": "Sri Bhramaramba Mallikarjuna Swamy Vimana",
+        "year": "Srisailam Heritage",
+        "caption": "Golden stepped vimana and sacred prakaram courtyard of Srisailam Temple."
+      },
+      "srisailam-temple-2": {
+        "title": "Sacred Temple Rajagopuram Panorama",
+        "year": "Srisailam Heritage",
+        "caption": "Towering sculpted stone and golden Rajagopuram rising above the holy kshetra."
+      },
+      "srisailam-temple-3": {
+        "title": "Carved Stone Mandapam & Prakaram",
+        "year": "Srisailam Heritage",
+        "caption": "Ancient pillared mandapam beneath the gilded gopuram welcoming pilgrims."
+      },
+      "srisailam-temple-4": {
+        "title": "Illuminated Gopuram & Nandi Mandapam",
+        "year": "Srisailam Heritage",
+        "caption": "Nighttime temple illumination framing the sacred Nandi statues and tower."
+      },
+      "devotees-conch-gathering": {
+        "title": "Devotees & Conch Practitioners at Temple Courtyard",
+        "year": "2027 Preview",
+        "caption": "Participants and devotees in traditional attire holding sacred Shankhas ahead of the festival invocation."
+      },
+      "mallikarjuna-jyotirlinga": {
+        "title": "Sri Mallikarjuna Swamy Jyotirlinga Sanctum",
+        "year": "Srisailam Heritage",
+        "caption": "Sacred Jyotirlinga of Lord Sri Mallikarjuna Swamy adorned with silver prabhavali, floral garlands, and traditional lamps."
+      },
+      "bhramarambika-devi-shrine": {
+        "title": "Goddess Sri Bhramarambika Devi Shakti Peetha",
+        "year": "Srisailam Heritage",
+        "caption": "Divine Shakti Peetha darshan of Goddess Sri Bhramarambika Devi adorned in traditional silk and golden ornaments."
+      },
+      "mass-shankhanaadam-ensemble": {
+        "title": "Collective Shankhanaadam Ensemble Invocation",
+        "year": "2027 Preview",
+        "caption": "Practitioners and devotees sounding sacred conches together in front of the temple rajagopuram."
+      }
+    }
+  },
+  "contact": {
+    "banner": {
+      "eyebrow": "Coordination Desk",
+      "title": "Contact the Organizers",
+      "subtitle": "Reach out with inquiries regarding participation, coordination, or festival updates.",
+      "breadcrumb": "Contact"
+    },
+    "heading": {
+      "eyebrow": "Organizer Desk",
+      "title": "Contact & Coordination",
+      "subtitle": "Submit queries to the organizer desk or track responses and certificate status using your Unique ID."
+    },
+    "officeTitle": "Coordination Office",
+    "coordinatedWith": "Coordinated with {{coordination}}.",
+    "venueLabel": "Proposed Venue Location",
+    "emailLabel": "Official Email",
+    "phoneLabel": "Coordinator Helpline",
+    "quickTrackTitle": "Already Registered or Submitted a Query?",
+    "quickTrackBody": "Enter your Unique ID (such as SN27-A0001 or 1) to see organizer responses to your queries and check whether your certificate has been sent.",
+    "quickTrackBtn": "Track Your Query & Certificate",
+    "tabs": {
+      "submit": "Submit a Query",
+      "track": "Track Your Query"
+    },
+    "track": {
+      "title": "Track Query Responses & Certificate Status",
+      "subtitle": "Enter your Unique Participant ID (e.g., SN27-A0001, A0001, or 1) to check organizer replies and certificate status.",
+      "placeholder": "Enter Unique ID (e.g., SN27-A0001, A0001, or 1)",
+      "submitBtn": "Track Status",
+      "checkingBtn": "Checking...",
+      "emptyError": "Please enter your Unique ID (e.g., SN27-A0001 or 1).",
+      "defaultError": "Unable to find query or certificate details for that Unique ID.",
+      "scheduleLabel": "Certificate Schedule:",
+      "scheduleNote": "Participation certificates will be sent after 07/01/2027 (7 January 2027) following attendance verification.",
+      "uniqueIdPrefix": "Unique ID:",
+      "queryRecordFallback": "Query Record",
+      "registrationLabel": "Registration:",
+      "certSentBadge": "Certificate Sent",
+      "certRevokedBadge": "Certificate Not Sent",
+      "certPendingBadge": "In Progress • Not Sent",
+      "certSentMsg": "Status: Your participation certificate has already been sent.",
+      "certNoLabel": "Certificate No:",
+      "sentOn": "(Sent on {{date}})",
+      "attendedDatesLabel": "Verified Attendance Dates:",
+      "certRevokedMsg": "Status: Not sent (Certificate {{certNo}} is currently revoked{{reason}}). Please contact the coordination desk for assistance.",
+      "certPendingMsg": "Status: Still in progress — certificate not sent yet. Participation certificates will be sent after 07/01/2027 following venue attendance verification.",
+      "queriesHeading": "Your Queries & Responses ({{count}})",
+      "submittedLabel": "Submitted",
+      "repliesHeading": "Organizer Responses ({{count}})",
+      "noReplies": "No organizer reply yet. Your query is queued with the coordination desk.",
+      "noQueries": "No queries have been submitted under Unique ID {{id}} yet.",
+      "submitWithIdBtn": "Submit a Query with This ID"
+    },
+    "form": {
+      "nameLabel": "Your Name",
+      "namePlaceholder": "Enter full name",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "mobileLabel": "Mobile Number (Optional)",
+      "mobilePlaceholder": "10-digit mobile number",
+      "participantIdLabel": "Participant ID (If Registered)",
+      "participantIdPlaceholder": "e.g., SN27-A0001 or 1",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Participation inquiry, cultural coordination, or schedule question",
+      "descriptionLabel": "Query Description",
+      "descriptionPlaceholder": "Write your query for the organizing desk...",
+      "helper": "You will receive a tracking reference number upon submission.",
+      "submitBtn": "Submit Query",
+      "submittingBtn": "Submitting...",
+      "submittedTitle": "Query Submitted Successfully",
+      "submittedThankYou": "Thank you, {{name}}. Your query has been logged with the coordination desk.",
+      "refLabel": "Query Reference Number",
+      "anotherBtn": "Submit Another Query",
+      "trackBtn": "Track Query & Certificate",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email address.",
+        "mobile": "Mobile number must be 10 digits if provided.",
+        "subject": "Please specify a subject.",
+        "description": "Please enter a query description of at least 10 characters.",
+        "submitFailed": "Unable to submit query right now."
+      }
+    }
+  },
+  "certificatePage": {
+    "banner": {
+      "eyebrow": "07/01/2027 • Attendance-Verified Certificates",
+      "title": "Participation Certificate",
+      "subtitle": "Download your official Shankhanaadam 2027 participation certificate using your Unique Participant ID after attendance verification.",
+      "breadcrumb": "Certificate"
+    },
+    "checkStatusCta": "Check Certificate Status",
+    "verifyQrCta": "Verify via Certificate Code"
+  },
+  "registration": {
+    "banner": {
+      "eyebrow": "Official Participant Enrollment • 05–06 January 2027",
+      "title": "Participant Registration",
+      "subtitle": "Complete your participant registration for Shankhanaadam – National Conch Blowing Festival 2027 at Srisailam, preview your details, and download your official confirmation slip.",
+      "breadcrumb": "Registration"
+    },
+    "sidebar": {
+      "workflowTitle": "Registration Workflow",
+      "step1": "Age eligibility: everyone aged 10+ years — All practitioners are welcome.",
+      "step2": "Step 1: Fill details → Step 2: Preview Confirmation Slip → Step 3: Confirm & Submit to receive your unique participation ID (SN27-AXXXX).",
+      "step3": "Registration Confirmation PDF downloads automatically after submission.",
+      "noticeTitle": "Important Notice",
+      "noticeBody": "Participant IDs are issued exclusively by the backend upon final confirmation. This slip confirms registration only; participation certificates are issued separately after attendance verification at Srisailam.",
+      "alreadyRegisteredLink": "Already Registered? Check Status / Re-Download Slip →",
+      "certCardTitle": "Download Certificate",
+      "certActiveBadge": "Active",
+      "certLockedBadge": "After 7/1/2027",
+      "certActiveHint": "Enter your Unique Number / Participant ID to download your participation certificate.",
+      "certLockedHint": "Certificate downloads will be enabled after 07/01/2027. Enter your Unique Number once activated.",
+      "certPlaceholder": "Unique ID (e.g., SN27-A0001 or 1)",
+      "certBtn": "Download Certificate",
+      "certChecking": "Checking...",
+      "certLockedNote": "Currently disabled — enables automatically after 07/01/2027.",
+      "certLockedTitle": "Certificate download will be enabled after 07/01/2027",
+      "certActiveTitle": "Download your issued certificate",
+      "certEmptyId": "Please enter your Unique Participant ID (e.g., SN27-A0001 or 1).",
+      "certDownloadSuccess": "Certificate {{certNo}} downloaded successfully.",
+      "certRevoked": "Certificate {{certNo}} is currently revoked.",
+      "certNotIssued": "Certificate has not been issued yet for {{id}}.",
+      "certDownloadError": "Unable to download certificate for that Unique ID."
+    },
+    "stepper": {
+      "step1": "1. Devotee Details",
+      "step2": "2. Slip Preview",
+      "step3": "3. Confirmed ID"
+    },
+    "confirmed": {
+      "eyebrow": "Registration Confirmed",
+      "welcome": "Welcome, {{name}}",
+      "idLabel": "Unique Participant ID",
+      "nameGenderLabel": "Participant Name & Gender",
+      "ageStatusLabel": "Age & Status",
+      "mobileEmailLabel": "Mobile & Email",
+      "locationLabel": "Location",
+      "downloadBtn": "Download Registration PDF",
+      "generatingBtn": "Generating PDF...",
+      "anotherBtn": "Register Another Participant",
+      "autoDownloaded": "Your official Registration Confirmation PDF has been downloaded.",
+      "autoDownloadIssue": "Registration succeeded ({{id}}), but automatic PDF download encountered an issue: {{error}}. Please use the download button below.",
+      "manualDownloadSuccess": "Registration Confirmation PDF downloaded successfully.",
+      "manualDownloadFailed": "PDF download failed: {{error}}",
+      "qrBadge": "Official Attendance QR Pass • {{status}}",
+      "qrHint1": "Preserve your Confirmation Slip and QR Pass for check-in on 5 & 6 January 2027.",
+      "qrHint2": "Both festival days must be verified via attendance scan for certificate eligibility.",
+      "downloadQrBtn": "Download QR Pass",
+      "portalBtn": "Participant Portal"
+    },
+    "preview": {
+      "eyebrow": "Step 2 of 3 • Review Before Final Submission",
+      "title": "Registration & PDF Slip Preview",
+      "pendingBadge": "ID Assigned Upon Confirmation",
+      "pendingIdLabel": "Participant ID",
+      "pendingIdVal": "SN27-PENDING",
+      "fields": {
+        "name": "Surname & Full Name",
+        "dobAge": "DOB & Age",
+        "genderAadhaar": "Gender & Aadhaar",
+        "mobileEmail": "Mobile & Email",
+        "location": "Location",
+        "experience": "Conch Experience",
+        "declarations": "Declarations",
+        "emergency": "Emergency Contact",
+        "bloodGroup": "Blood Group"
+      },
+      "fitLabel": "Fit",
+      "ownRiskLabel": "Own Risk",
+      "photoPreview": "Photo Preview",
+      "backBtn": "Back to Edit Details",
+      "confirmBtn": "Confirm & Submit Registration",
+      "submittingBtn": "Confirming & Generating PDF...",
+      "submitErrorFallback": "Unable to submit registration right now. Please verify your network connection and try again."
+    },
+    "form": {
+      "deskBadge": "Sacred Enrollment Desk",
+      "title": "Participant Registration Form",
+      "requiredNote": "All fields marked with * are required.",
+      "section1": "Personal, Photo & Eligibility Details",
+      "section2": "Residential Location",
+      "section3": "Conch-Blowing Experience & Support",
+      "photoLabel": "Participant Photo (PNG or JPG)",
+      "photoHint": "Upload a clear portrait photograph in .png or .jpg format (max 5 MB).",
+      "choosePhoto": "Choose Photo",
+      "changePhoto": "Change Photo",
+      "removePhoto": "Remove",
+      "selectedPhoto": "Selected: {{name}} ({{size}} KB)",
+      "surnameLabel": "Surname",
+      "surnamePlaceholder": "Family name / Surname",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "As per Aadhaar / photo ID",
+      "dobLabel": "Date of Birth (DOB)",
+      "ageLabel": "Age (10+)",
+      "ageHint": "10+ years",
+      "agePlaceholder": "Age",
+      "genderLabel": "Gender",
+      "aadhaarLabel": "Aadhaar Number",
+      "aadhaarHint": "12 digits (stored hashed/masked)",
+      "aadhaarPlaceholder": "12-digit Aadhaar",
+      "mobileLabel": "Mobile Number",
+      "mobilePlaceholder": "10-digit mobile",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "physicallyFitLabel": "Physically Fit",
+      "physicallyFitHelper": "Are you physically fit to participate in traditional conch blowing?",
+      "physicallyFitNote": "Note: Organizers will review physical fitness declarations for medical/wellness coordination.",
+      "ownRiskLabel": "Participation at Own Risk",
+      "ownRiskHelper": "Do you confirm participation is voluntary and at your own risk?",
+      "stateLabel": "State / UT",
+      "statePlaceholder": "Select State / UT",
+      "districtLabel": "District",
+      "districtHintSelected": "{{count}} districts available for {{state}}",
+      "districtHintEmpty": "Select State / UT first for district suggestions",
+      "districtPlaceholderSelected": "Type {{state}} district...",
+      "districtPlaceholderEmpty": "Select State first or type district",
+      "districtNeedState": "Please choose your State / UT first to see district suggestions.",
+      "districtNoMatch": "No exact match in {{state}} — you may keep typing your district name.",
+      "districtListHeader": "{{state}} Districts",
+      "cityLabel": "City / Town",
+      "cityPlaceholder": "City / Village / Town",
+      "addressLabel": "permanent Address along with PIN code",
+      "addressPlaceholder": "House/Street, Locality, PIN Code",
+      "experienceLevelLabel": "Conch-Blowing Experience",
+      "experiencePlaceholder": "Select experience category",
+      "experienceOptions": {
+        "Beginner / First-Time Participant": "Beginner / First-Time Participant",
+        "Experienced Traditional Practitioner": "Experienced Traditional Practitioner",
+        "Temple / Vaidika Ceremonial Performer": "Temple / Vaidika Ceremonial Performer",
+        "Cultural / Ensemble Artist": "Cultural / Ensemble Artist",
+        "Devotional Enthusiast (Regular Practice)": "Devotional Enthusiast (Regular Practice)"
+      },
+      "yearsExpLabel": "Years of Experience",
+      "yearsExpPlaceholder": "e.g., 0 for beginners, or 5",
+      "emergencyNameLabel": "Emergency Contact Name",
+      "emergencyNamePlaceholder": "Family member or guardian name",
+      "emergencyPhoneLabel": "Emergency Contact Mobile",
+      "emergencyPhonePlaceholder": "10-digit emergency number",
+      "accommodationLabel": "Accommodation Requirements (Subject to availability)",
+      "accommodationHint": "Accommodation arrangements are subject to organizer confirmation and availability at Srisailam. Travel expenses are borne by participants.",
+      "consentText": "I confirm that all details entered above are true and accurate, consent to organizer verification for Shankhanaadam 2027, and accept the event guidelines.",
+      "fixErrorsTitle": "Please fix the highlighted fields before previewing:",
+      "nextHint": "Next: Preview your details & confirmation slip before final submission.",
+      "previewBtn": "Preview Registration",
+      "validation": {
+        "photoType": "Only PNG or JPG/JPEG image files are accepted.",
+        "photoSize": "Image size must be 5 MB or smaller.",
+        "photoRequired": "Please upload a recent passport-style photo (PNG or JPG).",
+        "surname": "Please enter your surname (family name).",
+        "fullName": "Please enter your full name.",
+        "dob": "Please select your date of birth.",
+        "age": "Participant age must be 10+ years.",
+        "gender": "Please select your gender.",
+        "aadhaar": "Please enter a valid 12-digit Aadhaar number.",
+        "mobile": "Please enter a valid 10-digit mobile number.",
+        "email": "Please enter a valid email address.",
+        "physicallyFit": "Please confirm that you are physically fit to participate in traditional conch blowing.",
+        "ownRiskRequired": "Please confirm voluntary participation at your own risk.",
+        "ownRiskYes": "Confirming voluntary participation at your own risk is required to proceed.",
+        "state": "Please select your state or union territory.",
+        "district": "Please enter your district.",
+        "city": "Please enter your city or town.",
+        "address": "Please enter your complete postal address.",
+        "experienceLevel": "Please select your conch-blowing experience profile.",
+        "yearsOfExperience": "Please enter valid years of experience (0–100).",
+        "emergencyContactName": "Please enter an emergency contact person name.",
+        "emergencyContactPhone": "Please enter a valid 10-digit emergency contact number.",
+        "consent": "Please acknowledge the privacy notice and provisional guidelines consent."
+      },
+      "termsHeading": "Terms and Conditions",
+      "bloodGroupLabel": "Blood Group (Optional)",
+      "bloodGroupHint": "Optional — helpful for medical coordination during the festival",
+      "bloodGroupPlaceholder": "Select blood group (Optional)",
+      "validationModal": {
+        "eyebrow": "Required Field",
+        "otherSingle": "1 other required field also needs attention.",
+        "otherPlural": "{{count}} other required fields also need attention.",
+        "fillBtn": "Fill This Field"
+      }
+    }
+  },
+  "portal": {
+    "banner": {
+      "eyebrow": "Participant Self-Service",
+      "title": "Participant Status & Query Portal",
+      "subtitle": "Check your Shankhanaadam 2027 registration status, re-download your official confirmation PDF, check verified attendance, or track organizer replies to your queries.",
+      "breadcrumb": "Participant Portal"
+    },
+    "tabs": {
+      "registration": "Registration Status & Slip",
+      "query": "Track Query & Replies"
+    },
+    "reg": {
+      "title": "Verify Your Registration",
+      "subtitle": "Enter all three fields to securely view your registration record.",
+      "idLabel": "Unique Participant ID *",
+      "idPlaceholder": "e.g. SN27-A0001",
+      "mobileLabel": "Registered Mobile Number *",
+      "mobilePlaceholder": "10-digit mobile",
+      "dobLabel": "Date of Birth *",
+      "submitBtn": "Check Status",
+      "notFoundError": "Unable to locate registration record.",
+      "idPrefix": "Participant ID",
+      "ageGender": "Age & Gender",
+      "location": "Location",
+      "experience": "Conch Experience",
+      "accommodation": "Accommodation Request",
+      "attendanceTitle": "Verified Venue Attendance",
+      "attendancePresent": "Marked Present on: {{days}}",
+      "attendanceEmpty": "Attendance has not been recorded yet. Marked at the Srisailam venue during 05–06 Jan 2027.",
+      "reDownloadPdf": "Re-Download Confirmation PDF",
+      "certPdfBtn": "Certificate PDF",
+      "emptyTitle": "Instant Participant Lookup",
+      "emptyBody": "Use your Unique Participant ID (e.g., SN27-A0001), registered mobile number, and date of birth to confirm your registration status, view venue attendance, and re-download your A4 confirmation slip.",
+      "daysVerified2": "2/2 Days Verified",
+      "daysVerifiedCount": "{{count}}/2 Days Verified",
+      "qrPassTitle": "Attendance QR Pass ({{status}})",
+      "qrPassHint": "Present this QR pass at the festival desk on 5 & 6 Jan 2027.",
+      "downloadQrBtn": "Download QR"
+    },
+    "query": {
+      "title": "Track Query Status",
+      "subtitle": "Enter the Query Reference Number received upon submission and your email address.",
+      "refLabel": "Query Reference Number *",
+      "refPlaceholder": "e.g. QRY27-00001",
+      "emailLabel": "Email Address *",
+      "emailPlaceholder": "you@example.com",
+      "submitBtn": "Track Query",
+      "notFoundError": "Unable to locate query record.",
+      "newQuestion": "Have a new question?",
+      "submitContactLink": "Submit on Contact Page",
+      "yourQuery": "Your Query ({{date}})",
+      "repliesTitle": "Organizer Replies ({{count}})",
+      "noReplies": "Your inquiry is currently queued with the coordination desk. Check back shortly for an official response.",
+      "emptyTitle": "Query Reply Tracker",
+      "emptyBody": "Look up any query submitted via the Contact page using your reference number (e.g., QRY27-00001) and email address to read organizer updates and replies."
+    }
+  },
+  "verify": {
+    "banner": {
+      "eyebrow": "Phase 4 • Official Credential Verification",
+      "title": "Participation Certificate & QR Verification",
+      "subtitle": "Verify the authenticity of an issued Shankhanaadam 2027 participation certificate or download your attendance-verified certificate PDF.",
+      "breadcrumb": "Verify Certificate"
+    },
+    "modes": {
+      "verify": "Verify QR / Certificate",
+      "download": "Download Certificate"
+    },
+    "verifyPlaceholder": "Enter Certificate No. (SN27-CERT-00001) or QR Code",
+    "verifyBtn": "Verify",
+    "notVerifiedTitle": "Certificate Not Verified",
+    "notVerifiedFallback": "No participation certificate found for this code.",
+    "authenticBadge": "Authentic Participation Certificate",
+    "statusLabel": "Certificate Status: {{status}}",
+    "revocationNotice": "Revocation Notice:",
+    "fields": {
+      "name": "Participant Name",
+      "id": "Unique Participant ID",
+      "stateDistrict": "State & District",
+      "attendedDates": "Verified Attendance Date(s)",
+      "event": "Event",
+      "issuedDate": "Issued Date"
+    },
+    "downloadTitle": "Download Participation Certificate",
+    "downloadSubtitle": "Available to attendance-verified participants after organizer issuance.",
+    "lookupErrorFallback": "Unable to locate an issued certificate.",
+    "idLabel": "Unique Participant ID *",
+    "idPlaceholder": "e.g. SN27-A0001",
+    "mobileLabel": "Registered Mobile Number *",
+    "mobilePlaceholder": "10-digit registered mobile",
+    "dobLabel": "Date of Birth *",
+    "findBtn": "Find My Certificate",
+    "certReady": "Certificate Ready: {{certNo}}",
+    "attendedPrefix": "Attended:",
+    "downloadPdfBtn": "Download A4 Certificate PDF",
+    "lockBadge": "Opens 06 Jan 2027 • 12:00 PM",
+    "lockMessage": "Certificate download is disabled until 06 January 2027 at 12:00 PM IST.",
+    "missingFieldsError": "Please enter your Unique Participant ID, 10-digit Registered Mobile Number, and Date of Birth."
+  },
+  "adminLogin": {
+    "badge": "Official Command Desk",
+    "governanceTitle": "Centralized Festival Governance",
+    "governanceDesc": "Manage participant registries, day-wise attendance check-ins, organizer query responses, and QR-verified participation certificates from one secure console.",
+    "tiles": {
+      "registryTitle": "Registry",
+      "registryDesc": "Participant & Excel Export",
+      "opsTitle": "Operations",
+      "opsDesc": "Attendance & Query Desk",
+      "certTitle": "Certificates",
+      "certDesc": "QR Issuance & Audit"
+    },
+    "welcomeBack": "Welcome Back",
+    "portalSubtitle": "Administrator Portal",
+    "secureBadge": "Secure",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "admin@gmail.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "rememberEmail": "Remember my email",
+    "tabSession": "Tab session",
+    "signInBtn": "Sign In",
+    "authenticatingBtn": "Authenticating...",
+    "authenticatedBtn": "Authenticated",
+    "securityTitle": "Role-Based Access & Audit Logging Active",
+    "securityDesc": "Protected with encrypted JWT sessions. Contact a Super Admin if you require a credential reset.",
+    "toasts": {
+      "emailRequired": "Administrator email is required.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordRequired": "Password is required.",
+      "validationTitle": "Validation Required",
+      "validationMsg": "Please enter your email and password.",
+      "successTitle": "Login Successful!",
+      "successMsg": "Welcome to the Admin Portal.",
+      "networkTitle": "Unable to connect to the server.",
+      "networkMsg": "Please check your connection and try again.",
+      "failedTitle": "Login Failed",
+      "invalidCredsMsg": "Invalid email or password.",
+      "authFailedFallback": "Authentication failed. Please try again.",
+      "sessionTimeoutTitle": "Session Timed Out",
+      "sessionTimeoutMsg": "Your admin session expired after 15 minutes of inactivity. Please sign in again."
+    }
+  },
+  "admin": {
+    "header": {
+      "eyebrow": "Shankhanaadam 2027 • Organizer Dashboard",
+      "welcome": "Welcome, {{name}}",
+      "roleLabel": "Role:",
+      "changePassword": "Change Password",
+      "signOut": "Sign Out",
+      "sectionLabel": "Dashboard Section"
+    },
+    "tabs": {
+      "overview": "Overview & Reports",
+      "participants": "Participants",
+      "attendance": "Attendance",
+      "certificates": "Certificates",
+      "queries": "Queries",
+      "gallery": "Gallery",
+      "operations": "Announcements & Events",
+      "staff": "Staff & Roles",
+      "audit": "Audit Logs",
+      "registrations": "Registration & Exports",
+      "xlExport": "XL EXPORT"
+    },
+    "overview": {
+      "title": "Live Event Analytics",
+      "exportCsv": "Export Summary Report (CSV)",
+      "kpis": {
+        "totalRegistrations": "Total Registrations",
+        "maleFemale": "Male / Female",
+        "uniqueAttendance": "Unique Attendance",
+        "openQueries": "Open Queries",
+        "publishedGallery": "Published Gallery",
+        "accommodationRequested": "Accommodation Requested",
+        "todayRegistrations": "Today's Registrations",
+        "verifiedRegistrations": "Verified Registrations",
+        "pendingRegistrations": "Pending Registrations",
+        "expectedParticipants": "Expected Participants",
+        "checkedInParticipants": "Checked-In Participants",
+        "day1Attendance": "Day 1 Attendance",
+        "day2Attendance": "Day 2 Attendance",
+        "bothDaysPresent": "Both Days Present",
+        "oneDayOnly": "1 Day Only (Partial)",
+        "absentBothDays": "Absent Both Days",
+        "certificateEligible": "Certificate Eligible",
+        "certificatesIssued": "Certificates Issued",
+        "certificatesDownloaded": "Certificates Downloaded",
+        "emailDeliveryRate": "Email Delivery Rate"
+      },
+      "byStateTitle": "Registrations by State",
+      "byExperienceTitle": "By Conch Experience Category",
+      "loading": "Loading live analytics...",
+      "filtersTitle": "Interactive Analytics Filters",
+      "multiSheetExcel": "Multi-Sheet Excel",
+      "csvReport": "CSV Report",
+      "allEditions": "All Event Editions",
+      "allStates": "All States / UTs",
+      "allStatuses": "All Statuses",
+      "statuses": {
+        "Confirmed": "Confirmed",
+        "Pending Review": "Pending Review",
+        "Rejected": "Rejected",
+        "Cancelled": "Cancelled"
+      },
+      "apply": "Apply",
+      "resetTitle": "Reset Filters",
+      "dateFromLabel": "From",
+      "dateToLabel": "To",
+      "charts": {
+        "registrationsOverTime": "Registrations Over Time",
+        "noTimeSeries": "No registration time-series entries match the current filters.",
+        "daysCount": "{{count}} day(s)",
+        "regCountTitle": "{{date}}: {{count}} registrations",
+        "certIssuanceProgress": "Certificate Issuance Progress",
+        "issuedBadge": "Issued",
+        "eligible": "Eligible",
+        "issued": "Issued",
+        "pending": "Pending",
+        "revoked": "Revoked",
+        "notEligible": "Not Eligible",
+        "downloads": "Downloads",
+        "byState": "Registrations by State / UT",
+        "statesCount": "{{count}} states",
+        "noStateRecords": "No state registration records yet.",
+        "topDistricts": "Top Districts",
+        "geographicalReach": "Geographical reach",
+        "noDistrictRecords": "No district records yet.",
+        "categoryDist": "Participation Category Distribution",
+        "experienceLevel": "Experience level",
+        "noCategoryData": "No category data yet.",
+        "dayWiseAttendance": "Day-wise Attendance & Registration vs Attendance",
+        "noAttendanceYet": "No attendance recorded yet.",
+        "presentCount": "{{count}} Present",
+        "qrScans": "QR Scans: {{count}}",
+        "manual": "Manual: {{count}}",
+        "excelImport": "Excel Import: {{count}}",
+        "regVsCheckedIn": "Registered vs Checked-In (Top States)",
+        "checkedInRatio": "{{attended}} / {{registered}} checked-in"
+      }
+    },
+    "participants": {
+      "title": "Filter Participants",
+      "resetFilters": "Reset Filters",
+      "exportExcel": "Export Filtered Excel",
+      "exportingExcel": "Generating Excel...",
+      "filters": {
+        "id": "Participant ID (e.g., SN27-A0001)",
+        "keyword": "Keyword search (name, mobile, city)",
+        "genderAll": "Gender (All)",
+        "exactAge": "Age =",
+        "minAge": "Min Age",
+        "maxAge": "Max Age",
+        "fitAll": "3. Physically Fit (All)",
+        "fitYes": "Physically Fit: Yes",
+        "fitNo": "Physically Fit: No",
+        "riskAll": "4. Own Risk (All)",
+        "riskYes": "Own Risk: Yes",
+        "riskNo": "Own Risk: No",
+        "stateAll": "State (All)",
+        "districtAll": "District (All)",
+        "exactExp": "7. Exp =",
+        "minExp": "Min Exp (yrs)",
+        "maxExp": "Max Exp (yrs)",
+        "applyBtn": "Apply Combined Filters"
+      },
+      "columns": {
+        "id": "ID",
+        "name": "Name",
+        "ageGender": "Age / Gender",
+        "mobile": "Mobile",
+        "location": "State / District",
+        "exp": "Exp (yrs)",
+        "fitRisk": "Fit / Risk",
+        "registered": "Registered",
+        "action": "Action"
+      },
+      "viewBtn": "View",
+      "empty": "No participants match the selected filter criteria.",
+      "totalShowing": "Total: {{total}} matching participants (Page {{page}} / {{totalPages}})",
+      "modal": {
+        "title": "Participant Full Profile",
+        "close": "Close modal",
+        "statusLabel": "Registration Status",
+        "downloadPdf": "Download PDF",
+        "dobAge": "DOB / Age:",
+        "gender": "Gender:",
+        "mobile": "Mobile:",
+        "email": "Email:",
+        "aadhaar": "Aadhaar:",
+        "location": "Location:",
+        "address": "Address:",
+        "experience": "Experience:",
+        "accommodation": "Accommodation:",
+        "emergency": "Emergency:",
+        "attendance": "Attendance:"
+      },
+      "columnsBtn": "Columns ({{count}})",
+      "toggleColumns": "Toggle Columns",
+      "exportXlsx": "Export XLSX",
+      "actionsHeader": "Actions",
+      "profileBtn": "Profile",
+      "downloadPdfTitle": "Download Individual Record PDF",
+      "notCheckedIn": "Not Checked In",
+      "pendingCert": "Pending",
+      "selectedCount": "{{count}} participant(s) selected",
+      "bulk": {
+        "approve": "Approve",
+        "reject": "Reject",
+        "markCertEligible": "Mark Cert Eligible",
+        "exportSelected": "Export Selected",
+        "actionCompleted": "Bulk action \"{{action}}\" completed ({{affected}} updated)."
+      },
+      "tableColumns": {
+        "participantId": "Registration ID",
+        "fullName": "Full Name",
+        "mobileNumber": "Mobile",
+        "email": "Email",
+        "state": "State",
+        "district": "District",
+        "registrationDate": "Reg. Date",
+        "registrationStatus": "Status",
+        "experienceLevel": "Category",
+        "attendanceStatus": "Attendance",
+        "certificateStatus": "Certificate"
+      }
+    },
+    "attendance": {
+      "markTitle": "Mark Participant Attendance",
+      "idPlaceholder": "Enter ID (e.g., SN27-A0001 or 1)",
+      "lookupBtn": "Lookup",
+      "day1Option": "Day 1 — 05 January 2027",
+      "day2Option": "Day 2 — 06 January 2027",
+      "notesPlaceholder": "Optional check-in notes",
+      "markBtn": "Mark Attended",
+      "registerTitle": "Attendance Register",
+      "entrySingular": "entry",
+      "entryPlural": "entries",
+      "allDatesOption": "All Event Dates",
+      "swipeHint": "Swipe horizontally to view the complete attendance register →",
+      "columns": {
+        "participant": "Participant",
+        "date": "Date",
+        "status": "Status",
+        "markedBy": "Marked By",
+        "action": "Action"
+      },
+      "empty": "No attendance records found for the selected filter.",
+      "revoke": "Revoke",
+      "restore": "Restore",
+      "markedToast": "Marked Present for {{id}} on {{date}}.",
+      "methods": {
+        "qr": "QR",
+        "manual": "Manual",
+        "excel": "Excel"
+      },
+      "sessionBarTitle": "Active Check-In Session",
+      "sessionBarHint": "Applies to QR Scanner, Manual ID Entry, Search Check-In, and Excel Import below.",
+      "day1Label": "Day 1 (2027-01-05)",
+      "day2Label": "Day 2 (2027-01-06)",
+      "methodATitle": "Method A • QR Scanner Check-In",
+      "qrPlaceholder": "Scan QR credential (SNQR:SN27:...)...",
+      "scanCheckInBtn": "Scan Check-In",
+      "openCamera": "Open Camera QR Scanner",
+      "stopCamera": "Stop Camera",
+      "statusPrefix": "Status:",
+      "methodBTitle": "Method B • Manual Participant ID & Search",
+      "manualIdPlaceholder": "Enter Participant ID (e.g. SN27-A0001)",
+      "markPresentBtn": "Mark Present",
+      "searchPlaceholder": "Or search by name, mobile, email, or ID...",
+      "findBtn": "Find",
+      "presentBtn": "Present",
+      "methodCTitle": "Method C • Excel Attendance Import",
+      "uploadExcelBtn": "Upload .XLSX / .CSV",
+      "previewTitle": "Preview: {{filename}}",
+      "dataRows": "{{count}} data row(s)",
+      "ready": "Ready",
+      "alreadyIn": "Already In",
+      "issuesDup": "Issues/Dup",
+      "issuesBreakdown": "Unknown IDs: {{unknown}} • Invalid rows: {{invalid}} • Duplicates in sheet: {{dup}}",
+      "confirmImportBtn": "Confirm Import ({{count}} Ready)",
+      "importSummary": "Import Summary",
+      "importStats": "Processed: {{total}} • Created: {{created}} • Updated: {{updated}} • Already Checked In: {{already}} • Skipped: {{skipped}}",
+      "batchId": "Batch ID: {{id}}",
+      "pastePlaceholder": "Or paste Participant IDs directly (comma/newline separated), e.g. SN27-A0001, SN27-A0002",
+      "importPastedBtn": "Import Pasted IDs for {{date}}",
+      "dayWiseRegisterTitle": "Day-wise Attendance Register",
+      "entriesPill": "{{count}} entries",
+      "allDates": "All Dates",
+      "xlsx": "XLSX",
+      "csv": "CSV",
+      "colMethod": "Method",
+      "colVerifiedBy": "Verified By",
+      "colCorrection": "Correction",
+      "restorePresent": "Restore Present"
+    },
+    "certificates": {
+      "subTabs": {
+        "registry": "Issued Certificates",
+        "template": "Certificate PDF File"
+      },
+      "template": {
+        "badge": "Participant Certificate PDF",
+        "title": "Certificate PDF Sent to Participants",
+        "description": "Preview the exact Certificate PDF that participants receive when downloading their issued certificate, or reupload a custom PDF file to replace it.",
+        "customActive": "Custom Reuploaded PDF Active",
+        "defaultActive": "Default Auto-Generated PDF Active",
+        "activeFile": "Active File:",
+        "uploadedBy": "Uploaded by {{name}} on {{date}}",
+        "viewBtn": "View Certificate PDF",
+        "loadingViewBtn": "Opening PDF...",
+        "reuploadBtn": "Reupload Certificate PDF",
+        "uploadingBtn": "Uploading PDF...",
+        "restoreBtn": "Restore Default PDF",
+        "invalidPdfToast": "Please select a valid PDF (.pdf) file.",
+        "previewTitle": "Certificate PDF Preview",
+        "defaultSubtitle": "Default Auto-Generated Certificate Template",
+        "openTab": "Open Tab",
+        "download": "Download",
+        "closePreview": "Close Preview",
+        "zoomIn": "Zoom In",
+        "zoomOut": "Zoom Out",
+        "resetZoom": "Reset Zoom",
+        "pinchHint": "Pinch with fingers or tap +/- to zoom"
+      },
+      "kpis": {
+        "eligible": "Eligible Attended",
+        "issued": "Issued Certificates",
+        "pending": "Pending Issuance",
+        "revoked": "Revoked"
+      },
+      "issuePlaceholder": "Participant ID (e.g. SN27-A0001 or 1)",
+      "issueBtn": "Issue Certificate",
+      "eligibilityNote": "Only participants with verified Present attendance are eligible.",
+      "bulkBtn": "Issue All Eligible ({{count}})",
+      "batchBadge": "One-Click Batch Issuance",
+      "batchTitle": "Issue Certificates to All Eligible Members",
+      "singleTitle": "Issue to Individual Participant",
+      "allIssuedBadge": "All eligible participants already have certificates",
+      "eligiblePill": "Eligible",
+      "issuedPill": "Issued",
+      "pendingPill": "Pending",
+      "rosterTitle": "Present Participants (From Attendance) ({{count}})",
+      "pendingOption": "Pending Issuance",
+      "issuedOption": "Issued",
+      "revokedOption": "Revoked",
+      "notIssuedYet": "Not issued yet",
+      "issueNowBtn": "Issue Now",
+      "noPresentEmpty": "No participants are marked Present in the Attendance tab yet. Mark Day 1 / Day 2 attendance first to list eligible participants here.",
+      "searchPlaceholder": "Search certificate no. or SN27 ID...",
+      "allStatuses": "All Statuses",
+      "columns": {
+        "certNo": "Certificate No.",
+        "participant": "Participant",
+        "attendedDates": "Attended Dates",
+        "status": "Status",
+        "qrCode": "QR Code",
+        "actions": "Actions"
+      },
+      "empty": "No participation certificates issued yet. Mark Day 1 / Day 2 attendance first, then issue certificates above.",
+      "attendedMobileLabel": "Attended",
+      "pdfBtn": "PDF",
+      "qrLinkBtn": "QR Link",
+      "revoke": "Revoke",
+      "restore": "Restore",
+      "issuedToast": "Issued certificate {{certNo}} for {{id}}.",
+      "bulkToast": "Bulk issuance complete: {{issued}} newly issued, {{skipped}} already existed.",
+      "statusToast": "Certificate {{certNo}} marked {{status}}.",
+      "copiedToast": "Copied verification link for {{certNo}}.",
+      "viewBtn": "View"
+    },
+    "queries": {
+      "title": "Participant Queries",
+      "allStatuses": "All Statuses",
+      "from": "From:",
+      "replyPlaceholder": "Write official organizer response...",
+      "sendReply": "Send Reply",
+      "replyToast": "Reply sent to participant query.",
+      "statuses": {
+        "Open": "Open",
+        "In Progress": "In Progress",
+        "Answered": "Answered",
+        "Closed": "Closed"
+      }
+    },
+    "gallery": {
+      "title": "Add Gallery Media",
+      "editVideoTitle": "Edit YouTube Video",
+      "cancelEdit": "Cancel Edit",
+      "mediaTypeImage": "Image",
+      "mediaTypeYoutube": "YouTube Video",
+      "titlePlaceholder": "Title",
+      "captionPlaceholder": "Caption / Description",
+      "videoTitleLabel": "Video Title",
+      "videoTitlePlaceholder": "Enter YouTube video title",
+      "youtubeUrlLabel": "YouTube URL",
+      "youtubeSupportedFormats": "Supports youtube.com/watch?v=, youtu.be/, /embed/, and /shorts/ links.",
+      "youtubeIdDetected": "Valid YouTube video detected",
+      "invalidYoutubeUrl": "Please enter a valid YouTube URL (watch?v=, youtu.be/, /embed/, or /shorts/).",
+      "videoDescLabel": "Description (Optional)",
+      "categoryLabel": "Category",
+      "eventYearLabel": "Event Year",
+      "featuredLabel": "Featured Video",
+      "statusLabel": "Publish Status",
+      "videoLinkPlaceholder": "Optional YouTube / Video URL (if not uploading file)",
+      "publishCheck": "Publish to Gallery page",
+      "consentCheck": "Consent verified for publication",
+      "uploadBtn": "Upload Image",
+      "addVideoBtn": "Add YouTube Video",
+      "saveVideoBtn": "Save Video Changes",
+      "selectImageToast": "Please choose an image file to upload.",
+      "uploadedToast": "Gallery item uploaded.",
+      "videoCreatedToast": "YouTube video added to gallery.",
+      "videoUpdatedToast": "YouTube video updated successfully.",
+      "deletedToast": "Gallery entry removed from website.",
+      "deleteSafeNote": "Deleting removes entries from the website only (YouTube videos stay intact).",
+      "editBtn": "Edit",
+      "feature": "Feature",
+      "unfeature": "Featured",
+      "deleteAria": "Delete gallery item",
+      "videoLinkBadge": "Video Link",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "hidden": "Hidden",
+      "publish": "Publish",
+      "hide": "Hide"
+    },
+    "operations": {
+      "announcementsTitle": "Announcements & Scroll Banner",
+      "annTitlePlaceholder": "Announcement title",
+      "annMsgPlaceholder": "Announcement message",
+      "publishImmediate": "Publish immediately",
+      "createNoticeBtn": "Create Notice",
+      "saveNoticeBtn": "Save Changes",
+      "cancelEdit": "Cancel Edit",
+      "annTranslationsToggle": "Multilingual Translations (te, hi, kn, ta)",
+      "annTranslationsHint": "Leave blank to auto-translate and store all 5 languages when saving.",
+      "createdToast": "Announcement created.",
+      "updatedToast": "Announcement updated.",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "eventsTitle": "Event Editions Management",
+      "createNewTitle": "Create New Event Edition (e.g. 2028)",
+      "eventNamePlaceholder": "Event Name",
+      "eventCodePlaceholder": "Code (SN28)",
+      "yearPlaceholder": "Year",
+      "venuePlaceholder": "Venue",
+      "markCurrent": "Mark as Current Active Edition",
+      "createEventBtn": "Create Event",
+      "eventCreatedToast": "New event edition created.",
+      "currentBadge": "Current",
+      "addToBannerBtn": "Add to Scroll Banner",
+      "restoreDefaultBannerBtn": "Restore Dates & Venue",
+      "editingBannerBadge": "Editing Scroll Banner Item",
+      "livePreviewLabel": "Live Scroll Banner Preview",
+      "liveCountText": "{{count}} live in banner",
+      "emptyBannerPreview": "No published announcements. Add or publish an item below to display the scroll banner.",
+      "deletedToast": "Announcement removed from scroll banner.",
+      "editBtn": "Edit",
+      "deleteBtn": "Delete",
+      "categoryLabel": "Category",
+      "priorityLabel": "Priority",
+      "priorityNormal": "Normal",
+      "priorityImportant": "Important (Pinned First)",
+      "liveBadge": "Live in Banner",
+      "draftBadge": "Hidden Draft",
+      "yearLabel": "Year",
+      "statusLabel": "Status:",
+      "activeEdition": "ACTIVE EDITION",
+      "eventStatuses": {
+        "upcoming": "upcoming",
+        "open": "open",
+        "ongoing": "ongoing",
+        "completed": "completed",
+        "archived": "archived"
+      }
+    },
+    "staff": {
+      "createTitle": "Create Staff Admin",
+      "fullName": "Full Name",
+      "namePlaceholder": "Staff member name",
+      "email": "Email Address",
+      "assignedRole": "Assigned Role",
+      "initialPw": "Initial Password (min 8 chars)",
+      "pwPlaceholder": "Strong temporary password",
+      "createBtn": "Create Admin Account",
+      "directoryTitle": "Registered Organizer Accounts ({{count}})",
+      "columns": {
+        "nameEmail": "Name & Email",
+        "role": "Role",
+        "status": "Status",
+        "lastLogin": "Last Login",
+        "actions": "Actions"
+      },
+      "youBadge": "You",
+      "active": "Active",
+      "inactive": "Inactive",
+      "never": "Never",
+      "resetPw": "Reset PW",
+      "disable": "Disable",
+      "enable": "Enable",
+      "resetModalTitle": "Reset Staff Password",
+      "newPwPlaceholder": "New password (min 8 chars)",
+      "updatePwBtn": "Update Password",
+      "roles": {
+        "Super Admin": "Full access: Participants, Attendance, Queries, Gallery, Announcements, Events, Staff & Audit Logs.",
+        "Registration Admin": "Participant listing/filtering/export/updates, Queries, Announcements & Event view.",
+        "Attendance Coordinator": "Day 1 & Day 2 Attendance marking/corrections, Participant lookup & Queries.",
+        "Gallery Manager": "Media uploads, publishing/unpublishing Gallery items & Announcements view."
+      }
+    },
+    "audit": {
+      "title": "Administrative Audit Trail",
+      "searchPlaceholder": "Search actor, resource ID, summary...",
+      "allActions": "All Actions",
+      "allResources": "All Resources",
+      "columns": {
+        "timestamp": "Timestamp",
+        "actor": "Actor",
+        "action": "Action",
+        "resource": "Resource",
+        "summary": "Summary"
+      },
+      "empty": "No audit log entries match the current filter.",
+      "totalEvents": "Total events:",
+      "pageOf": "Page {{page}} / {{totalPages}}"
+    },
+    "pwModal": {
+      "title": "Change Your Admin Password",
+      "currentLabel": "Current Password",
+      "newLabel": "New Password (min 8 characters)",
+      "submitBtn": "Update Password",
+      "updatedToast": "Your password has been updated."
+    },
+    "toasts": {
+      "statusUpdated": "Registration status updated to {{status}}.",
+      "excelSuccess": "Participant Excel (.xlsx) with photos downloaded.",
+      "csvSuccess": "Participant CSV downloaded.",
+      "exportFailed": "Export failed.",
+      "sessionExpired": "Admin session expired. Please sign in again."
+    },
+    "registrations": {
+      "configTitle": "Registration Control & Event Configuration ({{code}})",
+      "saveSettings": "Save Settings",
+      "savedToast": "Registration & event configuration saved.",
+      "enablePublicReg": "Enable Public Registration",
+      "requireAdminApproval": "Require Admin Approval",
+      "editionStatus": "Edition Status",
+      "participantLimit": "Participant Limit (0 = Unlimited)",
+      "openDate": "Registration Open Date",
+      "closeDate": "Registration Deadline",
+      "eventDatesLabel": "Event Dates (comma-separated)",
+      "venueLabel": "Venue",
+      "formFieldsTitle": "Form Fields & Required Rules",
+      "showFlag": "Show",
+      "reqFlag": "Req",
+      "pendingQueueTitle": "Pending Review / Approval Queue ({{count}})",
+      "refresh": "Refresh",
+      "noPending": "No registrations are currently awaiting review.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "mergeTitle": "Merge Duplicate Records",
+      "mergeHint": "Transfers non-conflicting attendance to the primary record, marks duplicate as Merged, and writes an audit entry.",
+      "primaryIdPlaceholder": "Primary Participant ID (e.g. SN27-A0001)",
+      "duplicateIdPlaceholder": "Duplicate Participant ID to Merge",
+      "reasonPlaceholder": "Reason / Verification Note",
+      "executeMerge": "Execute Controlled Merge",
+      "exportCenterTitle": "Excel (.xlsx) & CSV Export Center",
+      "includeSensitive": "Include Sensitive Fields (Aadhaar, Address, Emergency Phone)",
+      "sensitiveExcluded": "Sensitive fields excluded by default policy",
+      "xlsx": "XLSX",
+      "csv": "CSV",
+      "reports": {
+        "comprehensive": "Comprehensive Multi-Sheet Workbook",
+        "participants": "All / Filtered Participants",
+        "attendance": "Attendance Report",
+        "certificates": "Certificates & Delivery Report",
+        "state-wise": "State-wise Report",
+        "day-wise": "Day-wise Report",
+        "accommodation": "Accommodation Report"
+      }
+    },
+    "profileModal": {
+      "eyebrow": "Participant Profile • {{id}}",
+      "closeModal": "Close modal",
+      "editDetails": "Edit Details",
+      "cancelEdit": "Cancel Edit",
+      "approve": "Approve",
+      "reject": "Reject",
+      "verifyAttendance": "Verify Attendance",
+      "clearCertOverride": "Clear Cert Override",
+      "markCertEligible": "Mark Cert Eligible",
+      "recordPdf": "Record PDF",
+      "registeredOn": "Registered {{date}}",
+      "accommodation": "Accommodation:",
+      "physicallyFit": "Physically Fit:",
+      "ownRisk": "Own Risk:",
+      "aadhaar": "Aadhaar:",
+      "qrPass": "QR Pass:",
+      "revokeQr": "Revoke QR",
+      "regenerateQr": "Regenerate QR",
+      "fields": {
+        "surname": "Surname",
+        "fullName": "Full Name",
+        "mobileNumber": "Mobile Number",
+        "email": "Email",
+        "state": "State",
+        "district": "District",
+        "city": "City",
+        "experienceLevel": "Category",
+        "accommodationNeed": "Accommodation",
+        "yearsOfExperience": "Experience (Yrs)",
+        "address": "Postal Address"
+      },
+      "notRequired": "Not Required",
+      "requestedAccommodation": "Requested (Subject to Availability)",
+      "saveChanges": "Save Participant Changes",
+      "labels": {
+        "fullName": "Full Name",
+        "ageGender": "Age / Gender",
+        "mobile": "Mobile Number",
+        "email": "Email Address",
+        "location": "State / District / City",
+        "categoryExp": "Category & Experience",
+        "address": "Address",
+        "emergencyContact": "Emergency Contact",
+        "yrs": "yrs"
+      },
+      "attHistoryTitle": "Attendance History",
+      "noAtt": "No attendance check-ins recorded yet.",
+      "byPrefix": "By",
+      "certStatusTitle": "Certificate Status",
+      "status": "Status:",
+      "approval": "Approval:",
+      "emailDelivery": "Email Delivery:",
+      "downloadCertPdf": "Download Certificate PDF",
+      "noCertYet": "No certificate issued yet. Eligibility override:",
+      "markedEligible": "Marked Eligible",
+      "withheld": "Withheld",
+      "autoAttendance": "Auto (Attendance-Based)",
+      "emailHistoryTitle": "Email Communication History",
+      "noEmails": "No emails logged for this participant yet.",
+      "adminNotesTitle": "Admin Notes",
+      "notePlaceholder": "Add internal verification or accommodation note...",
+      "addBtn": "Add",
+      "noNotes": "No internal notes yet.",
+      "auditHistoryTitle": "Audit History",
+      "noAudit": "No audit entries recorded for this record yet."
+    },
+    "xlExport": {
+      "title": "XL Export — Custom Registration Fields",
+      "subtitle": "Select the registration form fields you need below and download an Excel (.xlsx) workbook with matching participant records.",
+      "selectedBadge": "{{selected}} / {{total}} fields selected",
+      "selectAll": "Select All",
+      "clearAll": "Clear All",
+      "previewHeading": "Selected Excel Columns (in order)",
+      "emptySelectionHint": "Select one or more registration form fields above to include them in your Excel download.",
+      "exportBtn": "Export & Download Excel (.xlsx)",
+      "exportingBtn": "Generating Excel...",
+      "selectAtLeastOne": "Please select at least one field to export.",
+      "successToast": "Downloaded Excel workbook with {{count}} selected column(s).",
+      "failedToast": "Could not export selected fields.",
+      "groups": {
+        "personal": "Personal",
+        "contact": "Contact",
+        "location": "Location",
+        "experience": "Experience",
+        "logistics": "Declarations",
+        "registration": "Registration"
+      },
+      "fields": {
+        "participantId": "Participant ID",
+        "surname": "Surname / Family Name",
+        "fullName": "Full Name",
+        "dateOfBirth": "Date of Birth",
+        "age": "Age",
+        "gender": "Gender",
+        "bloodGroup": "Blood Group",
+        "aadhaarMasked": "Aadhaar Number (Masked)",
+        "mobileNumber": "Mobile Number",
+        "email": "Email Address",
+        "state": "State / UT",
+        "district": "District",
+        "city": "City / Town / Village",
+        "address": "Full Postal Address",
+        "experienceLevel": "Conch Experience Level",
+        "yearsOfExperience": "Years of Experience",
+        "emergencyContactName": "Emergency Contact Name",
+        "emergencyContactPhone": "Emergency Contact Phone",
+        "accommodationNeed": "Accommodation Preference",
+        "physicallyFit": "Physically Fit",
+        "ownRiskDeclaration": "Own Risk Declaration",
+        "registrationStatus": "Registration Status",
+        "registrationDate": "Registration Date"
+      }
+    }
+  },
+  "partners": {
+    "eyebrow": "Official Organizers & Institutional Sponsors",
+    "title": "Stewardship & Sacred Collaboration",
+    "subtitle": "Shankhanaadam 2027 is organized and supported through the joint stewardship of cultural, spiritual, wellness, and heritage institutions.",
+    "footerTitle": "Organizers & Institutional Partners",
+    "items": {
+      "intach": {
+        "name": "INTACH",
+        "subtitle": "Nandyal Chapter",
+        "role": "Principal Organizer"
+      },
+      "srisaila-devasthanam": {
+        "name": "Srisaila Devasthanam",
+        "subtitle": "Sarvam • Sivam • Satyam",
+        "role": "Sacred Host & Co-Organizer"
+      },
+      "ayush": {
+        "name": "Department of AYUSH",
+        "subtitle": "Ministry of Health & Family Welfare",
+        "role": "Official Health & Wellness Partner"
+      },
+      "ap-tourism": {
+        "name": "Andhra Pradesh Tourism",
+        "subtitle": "Govt. of Andhra Pradesh",
+        "role": "Heritage & Hospitality Sponsor"
+      },
+      "ignca": {
+        "name": "IGNCA",
+        "subtitle": "Indira Gandhi National Centre for the Arts",
+        "role": "National Cultural Partner"
+      }
+    }
+  }
+}
