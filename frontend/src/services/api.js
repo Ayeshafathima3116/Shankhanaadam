@@ -161,7 +161,10 @@ export async function downloadPdfBlob(pdfPathOrUrl, filename) {
     ? pdfPathOrUrl
     : `${SERVER_ORIGIN}${pdfPathOrUrl}`;
   const fullUrl = appendLanguageQuery(rawUrl);
-  const { data } = await publicApi.get(fullUrl, { responseType: 'blob' });
+  const { data } = await publicApi.get(fullUrl, {
+    baseURL: SERVER_ORIGIN,
+    responseType: 'blob',
+  });
   triggerBlobDownload(data, filename);
 }
 
