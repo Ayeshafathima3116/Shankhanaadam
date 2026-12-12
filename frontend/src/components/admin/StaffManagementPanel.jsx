@@ -151,7 +151,7 @@ export default function StaffManagementPanel({ currentAdmin, onToast, onAuthErro
               required
               value={form.email}
               onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-              placeholder="coordinator@shankhanaadam2027.org"
+              placeholder="coordinator@shankhanaadham.com"
               className="mt-1 w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-2 text-xs"
             />
           </div>

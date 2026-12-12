@@ -46,6 +46,10 @@ export function createApp() {
 
   const defaultProdOrigins = env.isProd
     ? [
+        'https://shankhanaadham.com',
+        'https://www.shankhanaadham.com',
+        'http://shankhanaadham.com',
+        'http://www.shankhanaadham.com',
         'https://shankhanaadam.com',
         'https://www.shankhanaadam.com',
         'http://shankhanaadam.com',

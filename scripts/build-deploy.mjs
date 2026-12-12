@@ -16,7 +16,7 @@ const SPLIT_FRONTEND_DIR = path.join(DEPLOY_DIR, 'frontend-public_html');
 const SPLIT_FRONTEND_ZIP_PATH = path.join(DEPLOY_DIR, 'frontend-public_html.zip');
 
 const PRODUCTION_ORIGINS =
-  'https://shankhanaadam.com,https://www.shankhanaadam.com,http://shankhanaadam.com,http://www.shankhanaadam.com,https://api.shankhanaadam.com';
+  'https://shankhanaadham.com,https://www.shankhanaadham.com,http://shankhanaadham.com,http://www.shankhanaadham.com';
 
 const SPLIT_FRONTEND_HTACCESS = `<IfModule mod_rewrite.c>
   RewriteEngine On
@@ -39,7 +39,7 @@ const NODE_BUNDLE_HTACCESS = `# Protect backend files (.env, src, package.json) 
 `;
 
 const ENV_EXAMPLE_CONTENT = `# ==========================================================
-# Production Environment Configuration (www.shankhanaadam.com)
+# Production Environment Configuration (www.shankhanaadham.com)
 # ==========================================================
 NODE_ENV=production
 PORT=5000
@@ -68,7 +68,7 @@ PDF_TOKEN_SECRET=replace_with_long_random_pdf_qr_secret_string
 # SMTP_FROM=
 `;
 
-const README_CONTENT = `OPTION A: ALL-IN-ONE LIVE DEPLOYMENT (https://shankhanaadam.com/)
+const README_CONTENT = `OPTION A: ALL-IN-ONE LIVE DEPLOYMENT (https://shankhanaadham.com/)
 ============================================================
 
 Upload folder to use:
@@ -89,7 +89,7 @@ EXACT HOSTING STEPS (cPanel / GoDaddy / Plesk + FileZilla)
 ------------------------------------------------------------
 1. Clean Web Root (IMPORTANT - fixes blank white screen):
    In cPanel File Manager -> open your domain web root (e.g. "public_html/"
-   or "shankhanaadam.com/"):
+   or "shankhanaadham.com/"):
    - DELETE any old/dev "index.html", "src/", or old "assets/" sitting in
      public_html/ (do NOT delete the Node Passenger ".htaccess" block created by
      "Setup Node.js App"). Keeping a static "index.html" in public_html/ causes
@@ -107,7 +107,7 @@ EXACT HOSTING STEPS (cPanel / GoDaddy / Plesk + FileZilla)
    - Node.js version:        20.x (or 18.x+)
    - Application mode:       Production
    - Application root:       shankhanaadam-app
-   - Application URL:        shankhanaadam.com (and/or www.shankhanaadam.com)
+   - Application URL:        shankhanaadham.com (and/or www.shankhanaadham.com)
    - Application startup file: app.cjs
 
 4. Click "Save", click "Run NPM Install" (first time or when dependencies change),
@@ -118,9 +118,9 @@ EXACT HOSTING STEPS (cPanel / GoDaddy / Plesk + FileZilla)
    outbound IP address (or 0.0.0.0/0 if your shared hosting IP is dynamic).
 
 6. Verify Live Deployment:
-   - Open https://shankhanaadam.com/api/health
+   - Open https://shankhanaadham.com/api/health
      Expected JSON: {"success":true,"status":"ok","dbConnected":true,"environment":"production",...}
-   - Open https://shankhanaadam.com/
+   - Open https://shankhanaadham.com/
    - Test registration, confirmation slip PDF + QR pass download, and /admin/login.
 `;
 
@@ -224,19 +224,20 @@ async function buildDeployPackage() {
     '            rel = os.path.relpath(full, src).replace(os.sep, "/")',
     '            zf.write(full, rel)',
   ].join('\n');
-  execFileSync('python', ['-c', pyScript, APP_BUNDLE_DIR, APP_ZIP_PATH], {
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  execFileSync(pyBin, ['-c', pyScript, APP_BUNDLE_DIR, APP_ZIP_PATH], {
     stdio: 'inherit',
   });
   const zipStat = await fs.stat(APP_ZIP_PATH);
   const zipSizeMb = (zipStat.size / (1024 * 1024)).toFixed(2);
 
-  console.log('[Deploy] Building split static frontend for public_html (VITE_API_BASE_URL=https://api.shankhanaadam.com/api)...');
+  console.log('[Deploy] Building split static frontend for public_html (VITE_API_BASE_URL=https://api.shankhanaadham.com/api)...');
   execSync(`npx vite build --outDir "${SPLIT_FRONTEND_DIR}" --emptyOutDir`, {
     cwd: FRONTEND_DIR,
     stdio: 'inherit',
     env: {
       ...process.env,
-      VITE_API_BASE_URL: 'https://api.shankhanaadam.com/api',
+      VITE_API_BASE_URL: 'https://api.shankhanaadham.com/api',
     },
   });
   await fs.writeFile(path.join(SPLIT_FRONTEND_DIR, '.htaccess'), SPLIT_FRONTEND_HTACCESS, 'utf8');
@@ -251,7 +252,7 @@ async function buildDeployPackage() {
     '            rel = os.path.relpath(full, src).replace(os.sep, "/")',
     '            zf.write(full, rel)',
   ].join('\n');
-  execFileSync('python', ['-c', pySplitScript, SPLIT_FRONTEND_DIR, SPLIT_FRONTEND_ZIP_PATH], {
+  execFileSync(pyBin, ['-c', pySplitScript, SPLIT_FRONTEND_DIR, SPLIT_FRONTEND_ZIP_PATH], {
     stdio: 'inherit',
   });
   const splitZipStat = await fs.stat(SPLIT_FRONTEND_ZIP_PATH);
