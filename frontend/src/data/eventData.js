@@ -2,7 +2,7 @@ export const EVENT_INFO_CARDS = [
   {
     id: 'event',
     label: 'Event',
-    value: 'Shankhanaadam – National Conch Blowing Festival 2027',
+    value: 'Shankhanaadham – National Conch Blowing Festival 2027',
     note: 'A national-level cultural and spiritual congregation dedicated to traditional conch-blowing heritage.',
   },
   {
@@ -38,7 +38,7 @@ export const EVENT_HIGHLIGHTS = [
     title: 'Traditional Conch-Blowing Performances',
     tag: 'Sacred Resonance',
     description:
-      'Features solo, ensemble, and ceremonial Shankhanaadam renditions rooted in classical temple traditions and Vedic acoustic practices.',
+      'Features solo, ensemble, and ceremonial Shankhanaadham renditions rooted in classical temple traditions and Vedic acoustic practices.',
   },
   {
     id: 'cultural-heritage',
@@ -59,7 +59,7 @@ export const EVENT_HIGHLIGHTS = [
     title: 'Proposed India Book of Records Attempt',
     tag: 'Proposed Milestone',
     description:
-      'A proposed collective Shankhanaadam attempt for entry into the India Book of Records. Participation protocols and verification criteria are subject to official confirmation.',
+      'A proposed collective Shankhanaadham attempt for entry into the India Book of Records. Participation protocols and verification criteria are subject to official confirmation.',
   },
   {
     id: 'ayush-wellness',

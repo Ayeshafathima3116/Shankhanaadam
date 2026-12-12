@@ -5,7 +5,7 @@ import apTourismLogo from '../assets/partners/ap-tourism.jpg';
 import igncaLogo from '../assets/partners/ignca.jpg';
 
 export const EVENT_META = {
-  title: 'SHANKHANAADAM',
+  title: 'SHANKHANAADHAM',
   subtitle: 'National Conch Blowing Festival 2027',
   teluguTitle: 'శంఖనాదం – శ్రీశైలం',
   teluguSubtitle: 'శ్రీ భ్రమరాంబ సమేత శ్రీ మల్లికార్జున స్వామి దేవస్థానం',

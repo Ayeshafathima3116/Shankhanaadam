@@ -226,7 +226,7 @@ export default function HeroSection() {
     <section
       id="hero"
       className="relative overflow-hidden bg-[#3B1D14] text-[#F7F1E5]"
-      aria-label="Shankhanaadam Hero Showcase"
+      aria-label="Shankhanaadham Hero Showcase"
     >
       {/* Full-Bleed Temple Dawn Atmosphere Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

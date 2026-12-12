@@ -44,7 +44,7 @@ export const SRISAILAM_PILLARS = [
     id: 'cultural',
     title: 'Centuries of Sacred Tradition',
     description:
-      'Steeped in Shaivite philosophy, classical literature, and temple architecture, the kshetra offers an unmatched spiritual setting for Shankhanaadam.',
+      'Steeped in Shaivite philosophy, classical literature, and temple architecture, the kshetra offers an unmatched spiritual setting for Shankhanaadham.',
   },
   {
     id: 'tourism',

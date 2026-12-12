@@ -1,6 +1,6 @@
 {
   "common": {
-    "eventTitle": "SHANKHANAADAM",
+    "eventTitle": "SHANKHANAADHAM",
     "eventSubtitle": "National Conch Blowing Festival 2027",
     "teluguTitle": "శంఖనాదం – శ్రీశైలం",
     "teluguSubtitle": "శ్రీ భ్రమరాంబ సమేత శ్రీ మల్లికార్జున స్వామి దేవస్థానం",
@@ -53,7 +53,7 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "languageLabel": "Language",
-    "defaultAnnouncementTitle": "Participant Registration Open — Shankhanaadam 2027",
+    "defaultAnnouncementTitle": "Participant Registration Open — Shankhanaadham 2027",
     "defaultAnnouncementMsg": "All conch-blowing devotees and participants aged 10+ years (beginners and experienced practitioners alike) from across India can submit participant details and download their registration confirmation slip for 05–06 January 2027 at Srisailam.",
     "topDatesSummary": "5–6 January 2027 (2 Days)",
     "initiativeTag": "INTACH Nandyal Chapter Initiative",
@@ -78,7 +78,7 @@
     "explorePages": "Explore Pages",
     "coordinationDesk": "Coordination Desk",
     "officialChannels": "Official Channels",
-    "copyright": "© 2027 Shankhanaadam – National Conch Blowing Festival. Official Digital Heritage Platform.",
+    "copyright": "© 2027 Shankhanaadham – National Conch Blowing Festival. Official Digital Heritage Platform.",
     "privacyPolicy": "Privacy Policy",
     "termsConditions": "Terms & Conditions",
     "participantPortal": "Participant Portal",
@@ -87,18 +87,18 @@
     "privacyTitle": "Privacy Policy (Frontend Draft)",
     "privacyBody": "This portal collects participant registration details strictly for event coordination, verification, attendance tracking, and participation certificate issuance with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA.",
     "termsTitle": "Terms & Participation Notice",
-    "termsBody": "Event schedule, venue zones, accommodation availability, and associated cultural activities for Shankhanaadam 2027 are provisional and subject to official confirmation by the organizers.",
+    "termsBody": "Event schedule, venue zones, accommodation availability, and associated cultural activities for Shankhanaadham 2027 are provisional and subject to official confirmation by the organizers.",
     "designedBy": "Designed and Developed by"
   },
   "home": {
-    "pageTitle": "Shankhanaadam – National Conch Blowing Festival 2027 | Srisailam",
+    "pageTitle": "Shankhanaadham – National Conch Blowing Festival 2027 | Srisailam",
     "hero": {
       "eyebrow": "Proposed National Cultural Congregation",
-      "artworkAlt": "Shankhanaadam Srisailam traditional artwork depicting Lord Shiva and Lord Krishna blowing the conch flanking the golden Srisailam temple gopuram",
+      "artworkAlt": "Shankhanaadham Srisailam traditional artwork depicting Lord Shiva and Lord Krishna blowing the conch flanking the golden Srisailam temple gopuram",
       "registerCta": "Register as a Participant",
       "exploreCta": "Explore the Festival",
       "topEyebrow": "శ్రీశైలం శంఖనాదం • Sri Bhramaramba Mallikarjuna Swamy Devasthanam",
-      "titleLine1": "SHANKHANAADAM",
+      "titleLine1": "SHANKHANAADHAM",
       "titleLine2": "FESTIVAL 2027",
       "subtitleLine": "A Celebration of Sacred Conch Tradition. A National Sacred Conch Blowing Gathering.",
       "daysTitle": "2 Days Event",
@@ -120,8 +120,8 @@
     },
     "resonance": {
       "eyebrow": "Nada Brahma • Sacred Acoustic Tradition",
-      "title": "The Sacred Call of Shankhanaadam",
-      "description": "In Indian cultural and temple heritage, blowing the Shankha heralds auspiciousness, clarity of breath, and collective spiritual harmony. Shankhanaadam 2027 welcomes everyone aged 10+ years nationwide—both beginners and experienced practitioners—to Srisailam.",
+      "title": "The Sacred Call of Shankhanaadham",
+      "description": "In Indian cultural and temple heritage, blowing the Shankha heralds auspiciousness, clarity of breath, and collective spiritual harmony. Shankhanaadham 2027 welcomes everyone aged 10+ years nationwide—both beginners and experienced practitioners—to Srisailam.",
       "stats": {
         "datesLabel": "Proposed Dates",
         "datesValue": "05–06 Jan 2027",
@@ -152,12 +152,12 @@
     ],
     "directory": {
       "eyebrow": "Official Festival Portal",
-      "title": "Explore Shankhanaadam 2027",
+      "title": "Explore Shankhanaadham 2027",
       "subtitle": "Each area of the festival has its own dedicated page with structured information for participants, cultural delegates, and visitors.",
       "cards": {
         "about": {
           "title": "About the Festival",
-          "summary": "Explore the cultural roots of Shankhanaadam, pan-India cultural exchange, and Srisailam’s sacred heritage.",
+          "summary": "Explore the cultural roots of Shankhanaadham, pan-India cultural exchange, and Srisailam’s sacred heritage.",
           "cta": "Read Heritage Story"
         },
         "event-details": {
@@ -177,7 +177,7 @@
         },
         "gallery": {
           "title": "Festival Gallery",
-          "summary": "View the official Shankhanaadam visual artwork and authorized media showcase placeholders.",
+          "summary": "View the official Shankhanaadham visual artwork and authorized media showcase placeholders.",
           "cta": "Explore Gallery"
         },
         "contact": {
@@ -198,7 +198,7 @@
   "about": {
     "banner": {
       "eyebrow": "Cultural Heritage & Vision",
-      "title": "About Shankhanaadam 2027",
+      "title": "About Shankhanaadham 2027",
       "subtitle": "Discover the cultural significance of traditional conch blowing and the spiritual setting of Srisailam, Andhra Pradesh.",
       "breadcrumb": "About",
       "templeImageAlt": "Sri Bhramaramba Mallikarjuna Swamy Temple, Srisailam",
@@ -239,7 +239,7 @@
       "eyebrow": "Host Destination",
       "title": "Srisailam — The Sacred Kshetra",
       "p1": "Nestled in the serene Nallamala hill range along the banks of the Krishna River in Andhra Pradesh, Srisailam is among India’s most revered spiritual and cultural destinations.",
-      "p2": "Hosting Shankhanaadam at Srisailam connects traditional conch-blowing heritage with a centuries-old centre of devotion, classical temple culture, and natural beauty.",
+      "p2": "Hosting Shankhanaadham at Srisailam connects traditional conch-blowing heritage with a centuries-old centre of devotion, classical temple culture, and natural beauty.",
       "visitorNoteLabel": "Visitor Note:",
       "visitorNote": "Details regarding darshan arrangements, local stay options, and festival hospitality are subject to official announcements by the organizers. Travel arrangements are borne by participants.",
       "pillars": {
@@ -249,7 +249,7 @@
         },
         "cultural": {
           "title": "Centuries of Sacred Tradition",
-          "description": "Steeped in Shaivite philosophy, classical literature, and temple architecture, the kshetra offers an unmatched spiritual setting for Shankhanaadam."
+          "description": "Steeped in Shaivite philosophy, classical literature, and temple architecture, the kshetra offers an unmatched spiritual setting for Shankhanaadham."
         },
         "tourism": {
           "title": "Nallamala Hills & River Krishna",
@@ -266,7 +266,7 @@
     "banner": {
       "eyebrow": "05–06 January 2027 • Srisailam",
       "title": "Event Details & Highlights",
-      "subtitle": "Explore key festival particulars, coordination details, and the six primary cultural dimensions of Shankhanaadam 2027.",
+      "subtitle": "Explore key festival particulars, coordination details, and the six primary cultural dimensions of Shankhanaadham 2027.",
       "breadcrumb": "Event Details"
     },
     "infoHeading": {
@@ -277,7 +277,7 @@
     "infoCards": {
       "event": {
         "label": "Event",
-        "value": "Shankhanaadam – National Conch Blowing Festival 2027",
+        "value": "Shankhanaadham – National Conch Blowing Festival 2027",
         "note": "A national-level cultural and spiritual congregation dedicated to traditional conch-blowing heritage."
       },
       "dates": {
@@ -298,7 +298,7 @@
     },
     "highlightsHeading": {
       "eyebrow": "Festival Highlights",
-      "title": "Dimensions of Shankhanaadam 2027",
+      "title": "Dimensions of Shankhanaadham 2027",
       "subtitle": "Blending traditional cultural expression, collective resonance, spiritual tourism, and holistic breath awareness."
     },
     "highlights": {
@@ -310,7 +310,7 @@
       "traditional-performances": {
         "title": "Traditional Conch-Blowing Performances",
         "tag": "Sacred Resonance",
-        "description": "Features solo, ensemble, and ceremonial Shankhanaadam renditions rooted in classical temple traditions and Vedic acoustic practices."
+        "description": "Features solo, ensemble, and ceremonial Shankhanaadham renditions rooted in classical temple traditions and Vedic acoustic practices."
       },
       "cultural-heritage": {
         "title": "Indian Cultural Heritage",
@@ -325,7 +325,7 @@
       "limca-attempt": {
         "title": "Proposed India Book of Records Attempt",
         "tag": "Proposed Milestone",
-        "description": "A proposed collective Shankhanaadam attempt for entry into the India Book of Records. Participation protocols and verification criteria are subject to official confirmation."
+        "description": "A proposed collective Shankhanaadham attempt for entry into the India Book of Records. Participation protocols and verification criteria are subject to official confirmation."
       },
       "ayush-wellness": {
         "title": "AYUSH Wellness Awareness Activities",
@@ -343,12 +343,12 @@
     "banner": {
       "eyebrow": "05–06 January 2027 • Programme Outline",
       "title": "Festival Schedule",
-      "subtitle": "Explore the two-day Shankhanaadam Conch Blowing Festival programme at Srisailam, including hospitality arrangements and parallel activities.",
+      "subtitle": "Explore the two-day Shankhanaadham Conch Blowing Festival programme at Srisailam, including hospitality arrangements and parallel activities.",
       "breadcrumb": "Schedule"
     },
     "heading": {
       "eyebrow": "Two-Day Programme",
-      "title": "Shankhanaadam Festival Schedule",
+      "title": "Shankhanaadham Festival Schedule",
       "subtitle": "Tentative programme sequence for 5th & 6th January 2027, including temple darshan, INTACH Festival, IGNCA seminar, and the India Book of Records attempt."
     },
     "disclaimerLabel": "Note:",
@@ -433,7 +433,7 @@
     ],
     "regIntro": {
       "eyebrow": "Participant Enrollment",
-      "title": "Join Shankhanaadam 2027",
+      "title": "Join Shankhanaadham 2027",
       "subtitle": "Everyone aged 10+ years from across India—both beginners and experienced conch-blowing practitioners—is invited to review the participant registration process.",
       "registerNow": "Register Now",
       "readGuidelines": "Read Participant Guidelines",
@@ -504,7 +504,7 @@
     "heading": {
       "eyebrow": "Participant Instructions",
       "title": "Festival Guidelines",
-      "subtitle": "Indicative participant instructions for Shankhanaadam 2027. Items marked as provisional are subject to official organizer circulars."
+      "subtitle": "Indicative participant instructions for Shankhanaadham 2027. Items marked as provisional are subject to official organizer circulars."
     },
     "sections": {
       "eligibility": {
@@ -551,7 +551,7 @@
     },
     "faqs": [
       {
-        "question": "Who can participate in Shankhanaadam 2027?",
+        "question": "Who can participate in Shankhanaadham 2027?",
         "answer": "Everyone aged 10+ years from across India is welcome to participate—not only experienced conch-blowing practitioners, but also beginners, devotees, learners, and cultural heritage enthusiasts."
       },
       {
@@ -580,13 +580,13 @@
     "banner": {
       "eyebrow": "Visual & Media Archive",
       "title": "Festival Gallery",
-      "subtitle": "Official artwork showcase and curated photo and video layout slots for Shankhanaadam 2027.",
+      "subtitle": "Official artwork showcase and curated photo and video layout slots for Shankhanaadham 2027.",
       "breadcrumb": "Gallery"
     },
     "heading": {
       "eyebrow": "Visual Archive",
       "title": "Festival Gallery & Media Showcase",
-      "subtitle": "Official Shankhanaadam artwork alongside published festival photographs and video highlights."
+      "subtitle": "Official Shankhanaadham artwork alongside published festival photographs and video highlights."
     },
     "categories": {
       "All": "All",
@@ -615,7 +615,7 @@
     "closePreview": "Close artwork preview",
     "items": {
       "mural-2027": {
-        "title": "Shankhanaadam Srisailam – Official Visual Artwork",
+        "title": "Shankhanaadham Srisailam – Official Visual Artwork",
         "year": "2027 Preview",
         "caption": "Traditional devotional illustration depicting Lord Shiva and Lord Krishna sounding the sacred Shankha flanking the golden Srisailam temple gopuram."
       },
@@ -681,7 +681,7 @@
         "caption": "Divine Shakti Peetha darshan of Goddess Sri Bhramarambika Devi adorned in traditional silk and golden ornaments."
       },
       "mass-shankhanaadam-ensemble": {
-        "title": "Collective Shankhanaadam Ensemble Invocation",
+        "title": "Collective Shankhanaadham Ensemble Invocation",
         "year": "2027 Preview",
         "caption": "Practitioners and devotees sounding sacred conches together in front of the temple rajagopuram."
       }
@@ -775,7 +775,7 @@
     "banner": {
       "eyebrow": "07/01/2027 • Attendance-Verified Certificates",
       "title": "Participation Certificate",
-      "subtitle": "Download your official Shankhanaadam 2027 participation certificate using your Unique Participant ID after attendance verification.",
+      "subtitle": "Download your official Shankhanaadham 2027 participation certificate using your Unique Participant ID after attendance verification.",
       "breadcrumb": "Certificate"
     },
     "checkStatusCta": "Check Certificate Status",
@@ -785,7 +785,7 @@
     "banner": {
       "eyebrow": "Official Participant Enrollment • 05–06 January 2027",
       "title": "Participant Registration",
-      "subtitle": "Complete your participant registration for Shankhanaadam – National Conch Blowing Festival 2027 at Srisailam, preview your details, and download your official confirmation slip.",
+      "subtitle": "Complete your participant registration for Shankhanaadham – National Conch Blowing Festival 2027 at Srisailam, preview your details, and download your official confirmation slip.",
       "breadcrumb": "Registration"
     },
     "sidebar": {
@@ -929,7 +929,7 @@
       "emergencyPhonePlaceholder": "10-digit emergency number",
       "accommodationLabel": "Accommodation Requirements (Subject to availability)",
       "accommodationHint": "Accommodation arrangements are subject to organizer confirmation and availability at Srisailam. Travel expenses are borne by participants.",
-      "consentText": "I confirm that all details entered above are true and accurate, consent to organizer verification for Shankhanaadam 2027, and accept the event guidelines.",
+      "consentText": "I confirm that all details entered above are true and accurate, consent to organizer verification for Shankhanaadham 2027, and accept the event guidelines.",
       "fixErrorsTitle": "Please fix the highlighted fields before previewing:",
       "nextHint": "Next: Preview your details & confirmation slip before final submission.",
       "previewBtn": "Preview Registration",
@@ -974,7 +974,7 @@
     "banner": {
       "eyebrow": "Participant Self-Service",
       "title": "Participant Status & Query Portal",
-      "subtitle": "Check your Shankhanaadam 2027 registration status, re-download your official confirmation PDF, check verified attendance, or track organizer replies to your queries.",
+      "subtitle": "Check your Shankhanaadham 2027 registration status, re-download your official confirmation PDF, check verified attendance, or track organizer replies to your queries.",
       "breadcrumb": "Participant Portal"
     },
     "tabs": {
@@ -1031,7 +1031,7 @@
     "banner": {
       "eyebrow": "Phase 4 • Official Credential Verification",
       "title": "Participation Certificate & QR Verification",
-      "subtitle": "Verify the authenticity of an issued Shankhanaadam 2027 participation certificate or download your attendance-verified certificate PDF.",
+      "subtitle": "Verify the authenticity of an issued Shankhanaadham 2027 participation certificate or download your attendance-verified certificate PDF.",
       "breadcrumb": "Verify Certificate"
     },
     "modes": {
@@ -1116,7 +1116,7 @@
   },
   "admin": {
     "header": {
-      "eyebrow": "Shankhanaadam 2027 • Organizer Dashboard",
+      "eyebrow": "Shankhanaadham 2027 • Organizer Dashboard",
       "welcome": "Welcome, {{name}}",
       "roleLabel": "Role:",
       "changePassword": "Change Password",
@@ -1771,7 +1771,7 @@
   "partners": {
     "eyebrow": "Official Organizers & Institutional Sponsors",
     "title": "Stewardship & Sacred Collaboration",
-    "subtitle": "Shankhanaadam 2027 is organized and supported through the joint stewardship of cultural, spiritual, wellness, and heritage institutions.",
+    "subtitle": "Shankhanaadham 2027 is organized and supported through the joint stewardship of cultural, spiritual, wellness, and heritage institutions.",
     "footerTitle": "Organizers & Institutional Partners",
     "items": {
       "intach": {

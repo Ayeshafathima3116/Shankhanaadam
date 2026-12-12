@@ -71,7 +71,7 @@ export const SRISAILAM_TEMPLE_GALLERY_ITEMS = [
   },
   {
     id: 'mass-shankhanaadam-ensemble',
-    title: 'Collective Shankhanaadam Ensemble Invocation',
+    title: 'Collective Shankhanaadham Ensemble Invocation',
     category: 'Conch Tradition',
     year: '2027 Preview',
     type: 'image',

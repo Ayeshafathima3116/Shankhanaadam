@@ -55,7 +55,7 @@ export default function EmailCenterPanel({
   const [selectedTemplateId, setSelectedTemplateId] = useState('');
   const [templateName, setTemplateName] = useState('');
   const [category, setCategory] = useState(initialCategory || 'General');
-  const [subject, setSubject] = useState('Shankhanaadam 2027 — Important Update ({{participantId}})');
+  const [subject, setSubject] = useState('Shankhanaadham 2027 — Important Update ({{participantId}})');
   const [htmlBody, setHtmlBody] = useState(
     '<p>Namaste <strong>{{fullName}}</strong>,</p><p>Greetings from <strong>{{eventName}}</strong> at Srisailam.</p><p>Your Participant ID: <strong>{{participantId}}</strong></p>'
   );

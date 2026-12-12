@@ -43,7 +43,7 @@ export const GUIDELINES_SECTIONS = [
 
 export const FAQ_ITEMS = [
   {
-    question: 'Who can participate in Shankhanaadam 2027?',
+    question: 'Who can participate in Shankhanaadham 2027?',
     answer:
       'Not limited to experienced practitioners—everyone aged 10+ years from across India, including beginners, devotees, learners, and seasoned performers, is welcome to participate.',
   },

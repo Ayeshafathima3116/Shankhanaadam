@@ -1,8 +1,8 @@
 export const HOME_RESONANCE_DATA = {
   eyebrow: 'Nada Brahma • Sacred Acoustic Tradition',
-  title: 'The Sacred Call of Shankhanaadam',
+  title: 'The Sacred Call of Shankhanaadham',
   description:
-    'In Indian cultural and temple heritage, blowing the Shankha heralds auspiciousness, clarity of breath, and collective spiritual harmony. Shankhanaadam 2027 welcomes everyone aged 10+ years nationwide—both beginners and experienced practitioners—to Srisailam.',
+    'In Indian cultural and temple heritage, blowing the Shankha heralds auspiciousness, clarity of breath, and collective spiritual harmony. Shankhanaadham 2027 welcomes everyone aged 10+ years nationwide—both beginners and experienced practitioners—to Srisailam.',
   stats: [
     { label: 'Proposed Dates', value: '05–06 Jan 2027' },
     { label: 'Sacred Venue', value: 'Srisailam, AP' },
@@ -35,7 +35,7 @@ export const HOME_PORTAL_CARDS = [
     index: '01',
     title: 'About the Festival',
     summary:
-      'Explore the cultural roots of Shankhanaadam, pan-India cultural exchange, and Srisailam’s sacred heritage.',
+      'Explore the cultural roots of Shankhanaadham, pan-India cultural exchange, and Srisailam’s sacred heritage.',
     to: '/about',
     cta: 'Read Heritage Story',
   },
@@ -71,7 +71,7 @@ export const HOME_PORTAL_CARDS = [
     index: '05',
     title: 'Festival Gallery',
     summary:
-      'View the official Shankhanaadam visual artwork and authorized media showcase placeholders.',
+      'View the official Shankhanaadham visual artwork and authorized media showcase placeholders.',
     to: '/gallery',
     cta: 'Explore Gallery',
   },
