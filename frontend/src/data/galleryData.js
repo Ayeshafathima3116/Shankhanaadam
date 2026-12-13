@@ -79,6 +79,26 @@ export const SRISAILAM_TEMPLE_GALLERY_ITEMS = [
     caption:
       'Practitioners and devotees sounding sacred conches together in front of the temple rajagopuram.',
   },
+  {
+    id: 'sri-mallikarjuna-jyotirlinga-abode',
+    title: 'Sri Mallikarjuna Jyotirlinga — The Sacred Abode at Srisailam',
+    category: 'Srisailam',
+    year: 'Srisailam Heritage',
+    type: 'image',
+    objectPosition: 'object-[50%_30%]',
+    caption:
+      'Sacred sanctum of Sri Mallikarjuna Jyotirlinga adorned with golden floral garlands, silver canopy, and traditional oil lamps.',
+  },
+  {
+    id: 'sri-bramarambika-ammavaru-shrine',
+    title: 'Sri Bhramarambika Ammavaru — Shakti Peetha Darshan',
+    category: 'Srisailam',
+    year: 'Srisailam Heritage',
+    type: 'image',
+    objectPosition: 'object-[50%_25%]',
+    caption:
+      'Divine darshan of Goddess Sri Bhramarambika Ammavaru adorned in golden arch, sacred garlands, and traditional temple ornaments.',
+  },
 ];
 
 export const GALLERY_ITEMS = [...SRISAILAM_TEMPLE_GALLERY_ITEMS];
