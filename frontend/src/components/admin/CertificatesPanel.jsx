@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Award,
   CheckCircle2,
@@ -1175,14 +1176,16 @@ export default function CertificatesPanel({ onToast, onAuthError }) {
       )}
 
       {/* Popup Modal for Viewing Certificate PDF */}
-      {isPreviewOpen && previewBlobUrl && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-pdf-modal-title"
-          onClick={closePreviewModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/80 p-2 backdrop-blur-sm sm:p-6"
-        >
+      {isPreviewOpen &&
+        previewBlobUrl &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cert-pdf-modal-title"
+            onClick={closePreviewModal}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-navy-950/85 p-2 backdrop-blur-sm sm:p-6"
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             className="flex max-h-[92vh] w-full max-w-[calc(100vw-1rem)] flex-col overflow-hidden rounded-2xl border border-gold-300/60 bg-white shadow-elevated sm:max-w-4xl sm:rounded-3xl"
@@ -1256,8 +1259,9 @@ export default function CertificatesPanel({ onToast, onAuthError }) {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </div>
   );
 }
