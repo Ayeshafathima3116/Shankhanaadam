@@ -1098,6 +1098,10 @@ export async function ensureDefaultScrollBannerItems() {
           title: 'நிகழ்வு தேதிகள் & இடம்',
           message: '05–06 ஜனவரி 2027 • ஸ்ரீசைலம், ஆந்திரப் பிரதேசம், இந்தியா',
         },
+        mr: {
+          title: 'महोत्सव तारखा व स्थळ',
+          message: '05–06 जानेवारी 2027 • श्रीशैलम, आंध्र प्रदेश, भारत',
+        },
       },
       category: 'Venue',
       priority: 'important',
@@ -1130,7 +1134,7 @@ export const getPublishedAnnouncements = asyncHandler(async (_req, res) => {
         item.message,
         item.translations || {}
       );
-      const hasTranslatedText = ['te', 'hi', 'kn', 'ta'].some(
+      const hasTranslatedText = ['te', 'hi', 'kn', 'ta', 'mr'].some(
         (lang) =>
           (generated[lang]?.title && generated[lang].title !== item.title) ||
           (generated[lang]?.message && generated[lang].message !== item.message)

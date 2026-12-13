@@ -177,6 +177,7 @@ function createEmptyAnnForm() {
       hi: { title: '', message: '' },
       kn: { title: '', message: '' },
       ta: { title: '', message: '' },
+      mr: { title: '', message: '' },
     },
   };
 }
@@ -1390,6 +1391,10 @@ export default function AdminDashboardPage() {
                                 title: 'நிகழ்வு தேதிகள் & இடம்',
                                 message: '05–06 ஜனவரி 2027 • ஸ்ரீசைலம், ஆந்திரப் பிரதேசம், இந்தியா',
                               },
+                              mr: {
+                                title: 'महोत्सव तारखा व स्थळ',
+                                message: '05–06 जानेवारी 2027 • श्रीशैलम, आंध्र प्रदेश, भारत',
+                              },
                             },
                           });
                           showToast('success', t('admin.operations.createdToast'));
@@ -1481,7 +1486,7 @@ export default function AdminDashboardPage() {
                   e.preventDefault();
                   try {
                     const cleanedTranslations = {};
-                    ['te', 'hi', 'kn', 'ta'].forEach((langCode) => {
+                    ['te', 'hi', 'kn', 'ta', 'mr'].forEach((langCode) => {
                       const entry = annForm.translations?.[langCode];
                       if (entry?.title?.trim() || entry?.message?.trim()) {
                         cleanedTranslations[langCode] = {
@@ -1608,6 +1613,7 @@ export default function AdminDashboardPage() {
                         { code: 'hi', label: 'हिन्दी (Hindi)' },
                         { code: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
                         { code: 'ta', label: 'தமிழ் (Tamil)' },
+                        { code: 'mr', label: 'मराठी (Marathi)' },
                       ].map(({ code, label }) => (
                         <div key={code} className="space-y-1 rounded-lg border border-ivory-200 bg-ivory-50/70 p-2">
                           <span className="block text-[10px] font-bold text-navy-800">{label}</span>
@@ -1752,6 +1758,10 @@ export default function AdminDashboardPage() {
                                   ta: {
                                     title: a.translations?.ta?.title || '',
                                     message: a.translations?.ta?.message || '',
+                                  },
+                                  mr: {
+                                    title: a.translations?.mr?.title || '',
+                                    message: a.translations?.mr?.message || '',
                                   },
                                 },
                               });

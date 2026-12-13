@@ -156,6 +156,7 @@ export const announcementSchema = z.object({
       hi: announcementTranslationItemSchema,
       kn: announcementTranslationItemSchema,
       ta: announcementTranslationItemSchema,
+      mr: announcementTranslationItemSchema,
     })
     .optional(),
   category: z

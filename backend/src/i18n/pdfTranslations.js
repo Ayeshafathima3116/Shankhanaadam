@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-export const SUPPORTED_PDF_LANGUAGES = ['en', 'te', 'hi', 'kn', 'ta'];
+export const SUPPORTED_PDF_LANGUAGES = ['en', 'te', 'hi', 'kn', 'ta', 'mr'];
 
 const WINDOWS_NIRMALA_FONT = 'C:\\Windows\\Fonts\\Nirmala.ttc';
 
@@ -277,6 +277,88 @@ export const PDF_TRANSLATIONS = {
       signatory1: 'संयोजक, इंटैक नंद्याल चैप्टर',
       signatory2: 'सांस्कृतिक प्रभाग प्रतिनिधि, श्रीशैल देवस्थानम',
       footerVerify: 'जारी तिथि {{date}}  •  ऑनलाइन सत्यापन: /verify-certificate/{{code}}',
+    },
+  },
+  mr: {
+    locale: 'mr-IN',
+    eventTitle: 'शंखनाद (SHANKHA NAADAM)',
+    eventSubtitle: 'राष्ट्रीय शंख महोत्सव २०२७',
+    eventDates: '०५–०६ जानेवारी २०२७',
+    eventVenue: 'श्रीशैलम, आंध्र प्रदेश, भारत',
+    coordinatedLine: 'इंटॅक नंद्याल चॅप्टर, श्रीशैल देवस्थानम् व आंध्र प्रदेश आयुष विभाग यांच्या सहकार्याने',
+    common: {
+      yes: 'होय',
+      no: 'नाही',
+      male: 'पुरुष',
+      female: 'स्त्री',
+      other: 'इतर',
+      years: 'वर्षे',
+      notRequired: 'आवश्यक नाही',
+      accommodationRequested: 'निवास विनंती (उपलब्धतेनुसार)',
+      confirmed: 'निश्चित',
+      pendingReview: 'पडताळणी प्रलंबित',
+      cancelled: 'रद्द',
+    },
+    experienceLevels: {
+      'Experienced Traditional Practitioner': 'अनुभवी पारंपरिक साधक',
+      'Temple / Vaidika Ceremonial Performer': 'मंदिर / वैदिक विधी वादक',
+      'Cultural / Ensemble Artist': 'सांस्कृतिक / समूह कलाकार',
+      'Devotional Enthusiast (Regular Practice)': 'भक्ती साधक (नियमित सराव)',
+    },
+    reg: {
+      docTitle: 'नोंदणी पुष्टीकरण पत्र',
+      docSubject: 'अधिकृत सहभागी नोंदणी पुष्टीकरण',
+      uniqueIdLabel: 'विशिष्ट सहभागी आयडी',
+      statusPrefix: 'स्थिती:',
+      ribbonTitle: 'अधिकृत नोंदणी पुष्टीकरण पत्र',
+      photoUnavailable: 'छायाचित्र उपलब्ध नाही',
+      photoLabel: 'सहभागी छायाचित्र',
+      fields: {
+        surname: 'आडनाव',
+        fullName: 'पूर्ण नाव',
+        dobAge: 'जन्मतारीख / वय',
+        gender: 'लिंग',
+        mobile: 'मोबाईल क्रमांक',
+        email: 'ईमेल पत्ता',
+        aadhaar: 'आधार (आंशिक)',
+        location: 'ठिकाण',
+        address: 'पत्रव्यवहाराचा पत्ता',
+        experience: 'शंखवादन अनुभव',
+        emergency: 'आपत्कालीन संपर्क',
+        accommodation: 'निवास व्यवस्था',
+        physicallyFit: 'शारीरिकदृष्ट्या सक्षम',
+        ownRisk: 'स्व-जबाबदारी घोषणा',
+        registeredOn: 'नोंदणी दिनांक',
+      },
+      boxHeading: 'नोंदणी निश्चित — अहवाल व सहभागी सूचना',
+      welcomeBody:
+        'श्री / श्रीमती {{name}} यांचे श्रीशैलम, आंध्र प्रदेश येथे आयोजित शंखनाद – राष्ट्रीय शंख महोत्सव २०२७ (०५–०६ जानेवारी २०२७) मध्ये मनःपूर्वक स्वागत आहे. कृपया नोंदणी डेस्कशी संबंधित सर्व व्यवहारांसाठी आपला विशिष्ट सहभागी आयडी ({{id}}) जतन करून ठेवा.',
+      instruction1:
+        '• कृपया या मुद्रित किंवा डिजिटल पुष्टीकरण पत्रासोबत मूळ शासकीय फोटो ओळखपत्र व आपला वैयक्तिक शंख सोबत आणावा.',
+      instruction2:
+        '• सूचना: हा दस्तऐवज केवळ नोंदणी पुष्टीकरण पत्र असून यास सहभाग प्रमाणपत्र समजू नये. प्रत्यक्ष उपस्थिती पडताळणीनंतर प्रमाणपत्र स्वतंत्रपणे दिले जाईल.',
+      footerBanner: '॥ शुभं भूयात् ॥  शंखनाद – राष्ट्रीय शंख महोत्सव २०२७ | श्रीशैलम',
+      generatedFor: 'सहभागी आयडी {{id}} साठी {{date}} रोजी संगणकीय प्रणालीद्वारे निर्मित',
+    },
+    cert: {
+      docTitle: 'सहभाग प्रमाणपत्र',
+      docSubject: 'अधिकृत सहभाग प्रमाणपत्र',
+      heldAtPrefix: 'ठिकाण:',
+      certNoLabel: 'प्रमाणपत्र क्रमांक',
+      idPrefix: 'आयडी:',
+      ribbonTitle: 'सहभाग प्रमाणपत्र',
+      photoUnavailable: 'छायाचित्र उपलब्ध नाही',
+      certifyIntro: 'याद्वारे सन्मानपूर्वक प्रमाणित करण्यात येते की',
+      representing: '{{district}}, {{state}} यांचे प्रतिनिधित्व करत',
+      citationBody:
+        '{{venue}} येथे आयोजित {{event}} या पारंपरिक शंखनाद सोहळ्यात {{dates}} रोजी प्रत्यक्ष उपस्थिती पडताळणीसह सक्रिय सहभाग नोंदवला.',
+      recognitionLine:
+        'भारताच्या पवित्र शंखनाद परंपरेच्या संवर्धनातील त्यांच्या योगदानाबद्दल विशेष सन्मान.',
+      scanToVerify: 'पडताळणीसाठी QR स्कॅन करा',
+      codePrefix: 'कोड:',
+      signatory1: 'संयोजक, इंटॅक नंद्याल चॅप्टर',
+      signatory2: 'सांस्कृतिक विभाग प्रतिनिधी, श्रीशैल देवस्थानम्',
+      footerVerify: 'वितरण दिनांक {{date}}  •  ऑनलाइन पडताळणी: /verify-certificate/{{code}}',
     },
   },
   kn: {

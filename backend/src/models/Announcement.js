@@ -18,6 +18,7 @@ const announcementSchema = new mongoose.Schema(
       hi: { type: translationEntrySchema, default: () => ({}) },
       kn: { type: translationEntrySchema, default: () => ({}) },
       ta: { type: translationEntrySchema, default: () => ({}) },
+      mr: { type: translationEntrySchema, default: () => ({}) },
     },
     category: {
       type: String,

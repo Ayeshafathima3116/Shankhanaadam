@@ -63,7 +63,12 @@
   html[lang='hi'] h1,
   html[lang='hi'] h2,
   html[lang='hi'] h3,
-  html[lang='hi'] .font-display {
+  html[lang='hi'] .font-display,
+  html[lang='mr'] body,
+  html[lang='mr'] h1,
+  html[lang='mr'] h2,
+  html[lang='mr'] h3,
+  html[lang='mr'] .font-display {
     font-family: 'Noto Sans Devanagari', 'Cinzel', 'Plus Jakarta Sans', sans-serif;
     letter-spacing: normal;
   }
@@ -92,6 +97,9 @@
   html[lang='hi'] h1,
   html[lang='hi'] h2,
   html[lang='hi'] h3,
+  html[lang='mr'] h1,
+  html[lang='mr'] h2,
+  html[lang='mr'] h3,
   html[lang='kn'] h1,
   html[lang='kn'] h2,
   html[lang='kn'] h3,

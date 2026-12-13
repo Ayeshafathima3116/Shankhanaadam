@@ -6,6 +6,7 @@ import te from './locales/te.json';
 import hi from './locales/hi.json';
 import kn from './locales/kn.json';
 import ta from './locales/ta.json';
+import mr from './locales/mr.json';
 
 export const LANGUAGE_STORAGE_KEY = 'sn27_language';
 
@@ -15,6 +16,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'hi', label: 'Hindi', nativeLabel: 'हिन्दी', shortLabel: 'हि' },
   { code: 'kn', label: 'Kannada', nativeLabel: 'ಕನ್ನಡ', shortLabel: 'ಕ' },
   { code: 'ta', label: 'Tamil', nativeLabel: 'தமிழ்', shortLabel: 'த' },
+  { code: 'mr', label: 'Marathi', nativeLabel: 'मराठी', shortLabel: 'म' },
 ];
 
 export const VALID_LANGUAGE_CODES = SUPPORTED_LANGUAGES.map((l) => l.code);
@@ -56,6 +58,7 @@ i18n.use(initReactI18next).init({
     hi: { translation: hi },
     kn: { translation: kn },
     ta: { translation: ta },
+    mr: { translation: mr },
   },
   lng: initialLanguage,
   fallbackLng: 'en',
