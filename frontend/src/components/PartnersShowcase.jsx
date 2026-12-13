@@ -26,7 +26,7 @@ export default function PartnersShowcase({ compact = false, title, subtitle }) {
           <div className="gold-hairline mx-auto mt-4 w-40" />
         </div>
 
-        <div className="mt-9 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+        <div className="mx-auto mt-9 grid max-w-5xl grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {ORGANIZER_PARTNERS.map((partner) => {
             const partnerName = t(`partners.items.${partner.id}.name`, { defaultValue: partner.name });
             const partnerRole = t(`partners.items.${partner.id}.role`, { defaultValue: partner.role });
@@ -34,7 +34,7 @@ export default function PartnersShowcase({ compact = false, title, subtitle }) {
             return (
               <article
                 key={partner.id}
-                className="group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#C49B43]/40 bg-gradient-to-b from-[#F7F1E5]/90 via-white to-[#F7F1E5]/85 p-4 text-center shadow-[0_10px_28px_-14px_rgba(113,53,45,0.18)] ring-1 ring-inset ring-[#E8D5B5]/70 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C49B43] hover:shadow-[0_20px_40px_-15px_rgba(113,53,45,0.28)] sm:p-5 [&:last-child]:col-span-2 [&:last-child]:mx-auto [&:last-child]:w-full [&:last-child]:max-w-[calc(50%-0.4375rem)] sm:[&:last-child]:col-span-1 sm:[&:last-child]:max-w-none"
+                className="group relative flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-[#C49B43]/40 bg-gradient-to-b from-[#F7F1E5]/90 via-white to-[#F7F1E5]/85 p-4 text-center shadow-[0_10px_28px_-14px_rgba(113,53,45,0.18)] ring-1 ring-inset ring-[#E8D5B5]/70 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C49B43] hover:shadow-[0_20px_40px_-15px_rgba(113,53,45,0.28)] sm:p-5"
               >
                 {/* Refined Top Gold Hairline Accent */}
                 <span
