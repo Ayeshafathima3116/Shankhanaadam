@@ -112,7 +112,7 @@ export const PARALLEL_ACTIVITIES = [
   {
     number: '02',
     title: 'Departmental Exhibition Stalls',
-    detail: 'AYUSH Department • INTACH • Tourism Department',
+    detail: 'INTACH • Srisaila Devasthanam • AYUSH • IGNCA',
   },
   {
     number: '03',

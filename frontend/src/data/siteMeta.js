@@ -1,7 +1,6 @@
 import intachLogo from '../assets/partners/intach.jpg';
 import srisailaLogo from '../assets/partners/srisaila-devasthanam.jpg';
 import ayushLogo from '../assets/partners/ayush.jpg';
-import apTourismLogo from '../assets/partners/ap-tourism.jpg';
 import igncaLogo from '../assets/partners/ignca.jpg';
 
 export const EVENT_META = {
@@ -12,7 +11,7 @@ export const EVENT_META = {
   dates: '05–06 January 2027',
   location: 'Srisailam, Andhra Pradesh, India',
   coordination:
-    'INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA',
+    'INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA',
   tagline:
     'Resonating the sacred primordial call of the Shankha across Srisailam — uniting India’s classical conch-blowing heritage, devotion, and cultural fellowship.',
 };
@@ -38,13 +37,6 @@ export const ORGANIZER_PARTNERS = [
     subtitle: 'Ministry of Health & Family Welfare',
     role: 'Official Health & Wellness Partner',
     logo: ayushLogo,
-  },
-  {
-    id: 'ap-tourism',
-    name: 'Andhra Pradesh Tourism',
-    subtitle: 'Govt. of Andhra Pradesh',
-    role: 'Heritage & Hospitality Sponsor',
-    logo: apTourismLogo,
   },
   {
     id: 'ignca',

@@ -8,7 +8,7 @@
     "location": "Srisailam, Andhra Pradesh, India",
     "venueShort": "Srisailam, Andhra Pradesh",
     "venueFull": "Srisailam, Nandyal District, Andhra Pradesh, India",
-    "coordination": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA",
+    "coordination": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA",
     "tagline": "Resonating the sacred primordial call of the Shankha across Srisailam — uniting India’s classical conch-blowing heritage, devotion, and cultural fellowship.",
     "home": "Home",
     "yes": "Yes",
@@ -73,7 +73,7 @@
     "updatesLabel": "Updates"
   },
   "footer": {
-    "description": "A national spiritual and cultural congregation celebrating India’s sacred conch-blowing heritage at Srisailam, organized in collaboration with INTACH (Nandyal Chapter), Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism, and IGNCA.",
+    "description": "A national spiritual and cultural congregation celebrating India’s sacred conch-blowing heritage at Srisailam, organized in collaboration with INTACH (Nandyal Chapter), Srisaila Devasthanam, Department of AYUSH, and IGNCA.",
     "portalNotice": "Portal Notice: Programme details, timings, and participation protocols are subject to official organizer confirmation.",
     "explorePages": "Explore Pages",
     "coordinationDesk": "Coordination Desk",
@@ -85,7 +85,7 @@
     "verifyCertificate": "Verify Certificate",
     "organizerPortal": "Organizer Portal",
     "privacyTitle": "Privacy Policy (Frontend Draft)",
-    "privacyBody": "This portal collects participant registration details strictly for event coordination, verification, attendance tracking, and participation certificate issuance with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA.",
+    "privacyBody": "This portal collects participant registration details strictly for event coordination, verification, attendance tracking, and participation certificate issuance with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA.",
     "termsTitle": "Terms & Participation Notice",
     "termsBody": "Event schedule, venue zones, accommodation availability, and associated cultural activities for Shankhanaadham 2027 are provisional and subject to official confirmation by the organizers.",
     "designedBy": "Designed and Developed by"
@@ -142,7 +142,7 @@
       {
         "number": "02",
         "title": "Coordinated Institutional Stewardship",
-        "text": "Planned in coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA with temple-sanctity protocols."
+        "text": "Planned in coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA with temple-sanctity protocols."
       },
       {
         "number": "03",
@@ -162,7 +162,7 @@
         },
         "event-details": {
           "title": "Event Details & Highlights",
-          "summary": "Review coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA, plus 6 key festival dimensions.",
+          "summary": "Review coordination with INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA, plus 6 key festival dimensions.",
           "cta": "View Event Details"
         },
         "schedule": {
@@ -292,7 +292,7 @@
       },
       "coordination": {
         "label": "Organized in Coordination With",
-        "value": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA",
+        "value": "INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA",
         "note": "Coordinated cultural initiative celebrating Indian heritage and Srisailam’s sacred traditions."
       }
     },
@@ -496,7 +496,7 @@
         {
           "number": "02",
           "title": "Departmental Exhibition Stalls",
-          "detail": "INTACH • Srisaila Devasthanam • AYUSH • AP Tourism • IGNCA"
+          "detail": "INTACH • Srisaila Devasthanam • AYUSH • IGNCA"
         },
         {
           "number": "03",
@@ -1815,11 +1815,6 @@
         "name": "Department of AYUSH",
         "subtitle": "Ministry of Health & Family Welfare",
         "role": "Official Health & Wellness Partner"
-      },
-      "ap-tourism": {
-        "name": "Andhra Pradesh Tourism",
-        "subtitle": "Govt. of Andhra Pradesh",
-        "role": "Heritage & Hospitality Sponsor"
       },
       "ignca": {
         "name": "IGNCA",

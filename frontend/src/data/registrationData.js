@@ -850,7 +850,7 @@ export const STATE_DISTRICTS = {
 };
 
 export const CONTACT_PLACEHOLDERS = {
-  coordination: 'INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH, Andhra Pradesh Tourism & IGNCA',
+  coordination: 'INTACH Nandyal Chapter, Srisaila Devasthanam, Department of AYUSH & IGNCA',
   venue: 'Srisailam, Nandyal District, Andhra Pradesh, India',
   email: 'shankhanaadamteam@gmail.com',
   contactPerson: 'Chitte Sridhar',
