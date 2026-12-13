@@ -355,153 +355,153 @@
     "disclaimerText": "वरील वेळापत्रक आणि समांतर उपक्रम तात्पुरते असून अंतिम पुष्टीनुसार बदलू शकतात.",
     "days": [
       {
-        "day": "Day 1",
-        "date": "05 January 2027 (Tuesday)",
-        "theme": "Registration, Festival, IGNCA Seminar & Cultural Programmes",
-        "statusNote": "Tentative programme — subject to final confirmation",
+        "day": "दिवस १",
+        "date": "०५ जानेवारी २०२७ (मंगळवार)",
+        "theme": "नोंदणी, महोत्सव, IGNCA परिसंवाद आणि सांस्कृतिक कार्यक्रम",
+        "statusNote": "तात्पुरते वेळापत्रक — अंतिम पुष्टीच्या अधीन",
         "sessions": [
           {
-            "slot": "7:00 AM – 8:00 AM",
-            "title": "Registration Start",
-            "detail": "Registration of participants; issuing of ID cards and brochures.",
-            "status": "Morning"
+            "slot": "सकाळी ७:०० – ८:००",
+            "title": "नोंदणी प्रारंभ",
+            "detail": "सहभागींची नोंदणी; ओळखपत्रे व माहितीपुस्तिकांचे वितरण.",
+            "status": "सकाळ"
           },
           {
-            "slot": "7:00 AM – 7:30 AM",
-            "title": "Breakfast",
-            "detail": "Morning breakfast served for registered participants before assembling.",
-            "status": "Breakfast"
+            "slot": "सकाळी ७:०० – ७:३०",
+            "title": "न्याहारी (नाश्ता)",
+            "detail": "एकत्रित होण्यापूर्वी नोंदणीकृत सहभागींसाठी सकाळची न्याहारी.",
+            "status": "भोजन"
           },
           {
-            "slot": "8:00 AM",
-            "title": "Assemble at Venue",
-            "detail": "All participants assemble at the main venue for seating and alignment.",
-            "status": "Reporting"
+            "slot": "सकाळी ८:००",
+            "title": "कार्यक्रम स्थळी एकत्रीकरण",
+            "detail": "आसनव्यवस्था व रांगेसाठी सर्व सहभागींनी मुख्य स्थळी एकत्रित यावे.",
+            "status": "रिपोर्टिंग"
           },
           {
-            "slot": "9:00 AM – 10:00 AM",
-            "title": "Jyothi Prajwalana",
-            "detail": "Traditional ceremonial lamp lighting and inaugural invocation.",
-            "status": "Inaugural"
+            "slot": "सकाळी ९:०० – १०:००",
+            "title": "ज्योती प्रज्वलन",
+            "detail": "पारंपरिक दीपप्रज्वलन आणि उद्घाटन प्रार्थना.",
+            "status": "उद्घाटन"
           },
           {
-            "slot": "10:00 AM",
-            "title": "Programme Starts",
-            "detail": "Official commencement of the Conch Blowing Festival (INTACH) and Seminar on Conch (IGNCA).",
-            "status": "Main Programme"
+            "slot": "सकाळी १०:००",
+            "title": "कार्यक्रम प्रारंभ",
+            "detail": "शंखनाद महोत्सव (INTACH) आणि शंख विषयावरील परिसंवाद (IGNCA) यांचा अधिकृत शुभारंभ.",
+            "status": "मुख्य कार्यक्रम"
           },
           {
-            "slot": "5:00 PM – 7:00 PM",
-            "title": "Temple Darshan",
-            "detail": "Special darshan arrangements for all registered participants.",
-            "status": "Darshan"
+            "slot": "सायंकाळी ५:०० – ७:००",
+            "title": "मंदिर दर्शन",
+            "detail": "सर्व नोंदणीकृत सहभागींसाठी विशेष दर्शन व्यवस्था.",
+            "status": "दर्शन"
           },
           {
-            "slot": "5:00 PM – 8:00 PM",
-            "title": "Cultural Programmes",
-            "detail": "Tribal dances and other cultural performances.",
-            "status": "Cultural"
+            "slot": "सायंकाळी ५:०० – ८:००",
+            "title": "सांस्कृतिक कार्यक्रम",
+            "detail": "आदिवासी नृत्ये आणि इतर सांस्कृतिक सादरीकरणे.",
+            "status": "सांस्कृतिक"
           }
         ]
       },
       {
-        "day": "Day 2",
-        "date": "06 January 2027 (Wednesday)",
-        "theme": "Mass Conch Blowing, India Book of Records & Closing Ceremony",
-        "statusNote": "Tentative programme — subject to final confirmation",
+        "day": "दिवस २",
+        "date": "०६ जानेवारी २०२७ (बुधवार)",
+        "theme": "सामूहिक शंखनाद, इंडिया बुक ऑफ रेकॉर्ड्स आणि समारोप सोहळा",
+        "statusNote": "तात्पुरते वेळापत्रक — अंतिम पुष्टीच्या अधीन",
         "sessions": [
           {
-            "slot": "4:00 AM – 5:00 AM",
-            "title": "Conch Blowing Starts",
-            "detail": "All registered participants will participate in a collective mass conch-blowing event at the Temple. Coordinator: Chitte Sridhar (9949625407).",
-            "status": "Temple Event"
+            "slot": "पहाटे ४:०० – ५:००",
+            "title": "शंखनाद प्रारंभ",
+            "detail": "सर्व नोंदणीकृत सहभागी मंदिरात सामूहिक शंखनाद उपक्रमात सहभागी होतील. समन्वयक: चिट्टे श्रीधर (9949625407).",
+            "status": "मंदिर कार्यक्रम"
           },
           {
-            "slot": "9:00 AM",
-            "title": "India Book of Records",
-            "detail": "Record attempt by the registered participants.",
-            "status": "Record Attempt"
+            "slot": "सकाळी ९:००",
+            "title": "इंडिया बुक ऑफ रेकॉर्ड्स",
+            "detail": "नोंदणीकृत सहभागींद्वारे विक्रम प्रयत्न.",
+            "status": "विक्रम प्रयत्न"
           },
           {
-            "slot": "11:00 AM",
-            "title": "Certificate Presentation & Press Meet",
-            "detail": "Receiving the India Book of Records certificate on the dais, followed by a press meet.",
-            "status": "Ceremony"
+            "slot": "सकाळी ११:००",
+            "title": "प्रमाणपत्र वितरण व पत्रकार परिषद",
+            "detail": "व्यासपीठावर इंडिया बुक ऑफ रेकॉर्ड्स प्रमाणपत्र स्वीकारणे व त्यानंतर पत्रकार परिषद.",
+            "status": "सोहळा"
           },
           {
-            "slot": "11:30 AM",
-            "title": "Prize Distribution",
-            "detail": "Distribution of prizes to the festival winners.",
-            "status": "Awards"
+            "slot": "सकाळी ११:३०",
+            "title": "बक्षीस वितरण",
+            "detail": "महोत्सवातील विजेत्यांना बक्षिसांचे वितरण.",
+            "status": "पुरस्कार"
           },
           {
-            "slot": "12:00 Noon – 1:30 PM",
-            "title": "Concluding Ceremony",
-            "detail": "Official closing ceremony of the festival.",
-            "status": "Closing"
+            "slot": "दुपारी १२:०० – १:३०",
+            "title": "समारोप सोहळा",
+            "detail": "महोत्सवाचा अधिकृत समारोप समारंभ.",
+            "status": "समारोप"
           }
         ]
       }
     ],
     "regIntro": {
-      "eyebrow": "Participant Enrollment",
-      "title": "Join Shankhanaadham 2027",
-      "subtitle": "Everyone aged 10+ years from across India—both beginners and experienced conch-blowing practitioners—is invited to review the participant registration process.",
-      "registerNow": "Register Now",
-      "readGuidelines": "Read Participant Guidelines",
+      "eyebrow": "सहभागी नोंदणी",
+      "title": "शंखनादम २०२७ मध्ये सहभागी व्हा",
+      "subtitle": "भारतभरातील १०+ वर्षे वयोगटातील सर्वांना — नवशिक्या तसेच अनुभवी शंखनाद साधकांना — नोंदणी प्रक्रियेत सहभागी होण्याचे आवाहन.",
+      "registerNow": "आता नोंदणी करा",
+      "readGuidelines": "सहभागी मार्गदर्शक सूचना वाचा",
       "steps": [
         {
-          "title": "Who Can Participate",
-          "text": "Everyone aged 10+ years across India—beginners, learners, devotees, cultural artists, and experienced conch-blowing practitioners alike."
+          "title": "कोण सहभागी होऊ शकते",
+          "text": "भारतभरातील १०+ वर्षे वयोगटातील सर्वजण — नवशिक्या, विद्यार्थी, भाविक, सांस्कृतिक कलाकार आणि अनुभवी शंखनाद साधक."
         },
         {
-          "title": "Unique Participant ID",
-          "text": "Approved registrants will be issued a unique Participant ID for venue reporting, coordination, and batch scheduling."
+          "title": "युनिक सहभागी आयडी",
+          "text": "मंजूर नोंदणीधारकांना कार्यक्रम स्थळी रिपोर्टिंग, समन्वय आणि गट वेळापत्रकासाठी युनिक सहभागी आयडी दिला जाईल."
         },
         {
-          "title": "Participation Certificates",
-          "text": "Official participation certificates will be issued to eligible participants following physical attendance verification at the venue."
+          "title": "सहभाग प्रमाणपत्रे",
+          "text": "कार्यक्रम स्थळी प्रत्यक्ष उपस्थिती पडताळणीनंतर पात्र सहभागींना अधिकृत सहभाग प्रमाणपत्रे दिली जातील."
         }
       ]
     },
-    "footerLink": "Check Reporting Guidelines & FAQs",
+    "footerLink": "रिपोर्टिंग मार्गदर्शक सूचना व प्रश्नोत्तरे पहा",
     "hospitality": {
-      "title": "Hospitality & Food Schedule",
-      "detail": "Breakfast, lunch, Day 1 dinner and accommodation will be provided to all participants by the Temple. Note: Food availability is strictly only till Jan 6 afternoon lunch — dinner will NOT be served on Jan 6.",
+      "title": "आतिथ्य व भोजन वेळापत्रक",
+      "detail": "मंदिराच्या वतीने सर्व सहभागींना न्याहारी, दुपारचे जेवण, दिवस १ चे रात्रीचे जेवण आणि निवास व्यवस्था दिली जाईल. टीप: भोजन व्यवस्था केवळ ६ जानेवारी दुपारच्या जेवणापर्यंतच उपलब्ध राहील — ६ जानेवारीला रात्रीचे जेवण नसेल.",
       "meals": [
         {
-          "name": "Breakfast",
-          "time": "7:00 AM – 7:30 AM"
+          "name": "न्याहारी",
+          "time": "सकाळी ७:०० – ७:३०"
         },
         {
-          "name": "Lunch",
-          "time": "1:00 PM – 2:30 PM (Till Jan 6)"
+          "name": "दुपारचे जेवण",
+          "time": "दुपारी १:०० – २:३० (६ जानेवारीपर्यंत)"
         },
         {
-          "name": "Dinner",
-          "time": "Jan 5 Only (No Dinner Jan 6)"
+          "name": "रात्रीचे जेवण",
+          "time": "केवळ ५ जानेवारी (६ जानेवारीला नाही)"
         }
       ]
     },
     "parallel": {
-      "eyebrow": "Alongside Main Programme",
-      "title": "Parallel Activities (Tentative)",
-      "subtitle": "The following activities will be organized alongside the main programme:",
+      "eyebrow": "मुख्य कार्यक्रमासोबत",
+      "title": "समांतर उपक्रम (तात्पुरते)",
+      "subtitle": "मुख्य कार्यक्रमासोबत खालील उपक्रम आयोजित केले जातील:",
       "items": [
         {
           "number": "01",
-          "title": "Conch Exhibition",
-          "detail": "Display of different types of conches."
+          "title": "शंख प्रदर्शन",
+          "detail": "विविध प्रकारच्या शंखांचे प्रदर्शन."
         },
         {
           "number": "02",
-          "title": "Departmental Exhibition Stalls",
+          "title": "विभागीय प्रदर्शन स्टॉल्स",
           "detail": "INTACH • श्रीशैल देवस्थानम • आयुष • IGNCA"
         },
         {
           "number": "03",
-          "title": "Cultural Programmes",
-          "detail": "Tribal dances and traditional cultural performances on the evening of 5th January."
+          "title": "सांस्कृतिक कार्यक्रम",
+          "detail": "५ जानेवारी रोजी सायंकाळी आदिवासी नृत्ये आणि पारंपरिक सांस्कृतिक सादरीकरणे."
         }
       ]
     }
