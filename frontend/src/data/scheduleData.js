@@ -6,22 +6,35 @@ export const SCHEDULE_DAYS = [
     statusNote: 'Tentative programme — subject to final confirmation',
     sessions: [
       {
-        slot: '8:00 AM – 10:00 AM',
-        title: 'Registration',
+        slot: '7:00 AM – 8:00 AM',
+        title: 'Registration Start',
         detail: 'Registration of participants; issuing of ID cards and brochures.',
         status: 'Morning',
       },
       {
-        slot: '10:00 AM – 5:00 PM',
-        title: 'Conch Blowing Festival',
-        detail: 'Festival conducted by INTACH, organized according to different age groups.',
-        status: 'INTACH',
+        slot: '7:00 AM – 7:30 AM',
+        title: 'Breakfast',
+        detail: 'Morning breakfast served for registered participants before assembling.',
+        status: 'Breakfast',
       },
       {
-        slot: '10:30 AM – 5:00 PM',
-        title: 'Seminar on Conch',
-        detail: 'A seminar conducted by IGNCA.',
-        status: 'IGNCA',
+        slot: '8:00 AM',
+        title: 'Assemble at Venue',
+        detail: 'All participants assemble at the main venue for seating and alignment.',
+        status: 'Reporting',
+      },
+      {
+        slot: '9:00 AM – 10:00 AM',
+        title: 'Jyothi Prajwalana',
+        detail: 'Traditional ceremonial lamp lighting and inaugural invocation.',
+        status: 'Inaugural',
+      },
+      {
+        slot: '10:00 AM',
+        title: 'Programme Starts',
+        detail:
+          'Official commencement of the Conch Blowing Festival (INTACH) and Seminar on Conch (IGNCA).',
+        status: 'Main Programme',
       },
       {
         slot: '5:00 PM – 7:00 PM',
@@ -44,10 +57,10 @@ export const SCHEDULE_DAYS = [
     statusNote: 'Tentative programme — subject to final confirmation',
     sessions: [
       {
-        slot: '3:00 AM',
-        title: 'Mass Conch Blowing',
+        slot: '4:00 AM – 5:00 AM',
+        title: 'Conch Blowing Starts',
         detail:
-          'All registered participants will participate in a collective conch-blowing event at the Temple.',
+          'All registered participants will participate in a collective mass conch-blowing event at the Temple. Coordinator: Chitte Sridhar (9949625407).',
         status: 'Temple Event',
       },
       {
@@ -82,11 +95,11 @@ export const SCHEDULE_DAYS = [
 export const HOSPITALITY_INFO = {
   title: 'Hospitality & Food Schedule',
   detail:
-    'Breakfast, lunch, dinner and accommodation will be provided to all participants by the Temple.',
+    'Breakfast, lunch, Day 1 dinner and accommodation will be provided to all participants by the Temple. Note: Food availability is strictly only till Jan 6 afternoon lunch — dinner will NOT be served on Jan 6.',
   meals: [
-    { name: 'Breakfast', time: '8:00 AM – 9:00 AM' },
-    { name: 'Lunch', time: '1:00 PM – 2:30 PM' },
-    { name: 'Dinner', time: '8:00 PM – 9:00 PM' },
+    { name: 'Breakfast', time: '7:00 AM – 7:30 AM' },
+    { name: 'Lunch', time: '1:00 PM – 2:30 PM (Till Jan 6)' },
+    { name: 'Dinner', time: 'Jan 5 Only (No Dinner Jan 6)' },
   ],
 };
 
