@@ -60,7 +60,7 @@ export default function AnnouncementTicker() {
                 {announcements.map((ann) => {
                   const activeLang = (i18n.language || 'en').split('-')[0];
                   const isDefaultSeeded =
-                    ann.title === 'Participant Registration Open — Shankhanaadam 2027' ||
+                    ann.title === 'Participant Registration Open — Shankhanaadham 2027' ||
                     ann.title === 'Participant Registration Open — Shankhanaadham 2027';
                   const localizedEntry = ann.translations?.[activeLang];
                   const displayTitle = isDefaultSeeded

@@ -47,7 +47,7 @@ export async function ensureDefaultEmailTemplates() {
       name: 'Registration Confirmation',
       slug: 'registration-confirmation',
       category: 'Registration',
-      subject: 'Shankha Naadam 2027 — Registration Confirmed ({{participantId}})',
+      subject: 'Shankhanaadham 2027 — Registration Confirmed ({{participantId}})',
       htmlBody:
         '<p>Namaste <strong>{{fullName}}</strong>,</p><p>Your registration for <strong>{{eventName}}</strong> at Srisailam is confirmed.</p><p><strong>Participant ID:</strong> {{participantId}}<br/><strong>State / District:</strong> {{state}} / {{district}}</p><p>Please keep your Participant ID ready for check-in on 05–06 January 2027.</p>',
       isSystem: true,
@@ -56,7 +56,7 @@ export async function ensureDefaultEmailTemplates() {
       name: 'Event & Reporting Reminder',
       slug: 'event-reminder',
       category: 'Reminder',
-      subject: 'Reminder: Shankha Naadam 2027 Reporting Details ({{participantId}})',
+      subject: 'Reminder: Shankhanaadham 2027 Reporting Details ({{participantId}})',
       htmlBody:
         '<p>Namaste <strong>{{fullName}}</strong>,</p><p>We look forward to welcoming you to <strong>{{eventName}}</strong> at Srisailam.</p><p><strong>Participant ID:</strong> {{participantId}}<br/><strong>Accommodation Status:</strong> {{accommodationNeed}}</p><p>Please carry your valid photo ID and arrive 45 minutes prior to the morning session.</p>',
       isSystem: true,
@@ -65,7 +65,7 @@ export async function ensureDefaultEmailTemplates() {
       name: 'Participation Certificate Issued',
       slug: 'certificate-issued',
       category: 'Certificate',
-      subject: 'Your Shankha Naadam 2027 Participation Certificate ({{certificateNumber}})',
+      subject: 'Your Shankhanaadham 2027 Participation Certificate ({{certificateNumber}})',
       htmlBody:
         '<p>Namaste <strong>{{fullName}}</strong>,</p><p>Thank you for your sacred participation in <strong>{{eventName}}</strong>.</p><p><strong>Certificate Number:</strong> {{certificateNumber}}<br/><strong>Participant ID:</strong> {{participantId}}</p><p>You may download and verify your official digital certificate on the portal using your Participant ID or Certificate Number.</p>',
       isSystem: true,
@@ -94,7 +94,7 @@ export async function dispatchEmailLog(logDoc, attachments = []) {
     }
 
     const info = await transporter.sendMail({
-      from: `"Shankha Naadam 2027" <${fromAddress}>`,
+      from: `"Shankhanaadham 2027" <${fromAddress}>`,
       to: logDoc.recipientEmail,
       subject: logDoc.subject,
       html: logDoc.htmlBody,
@@ -136,7 +136,7 @@ export async function sendBulkOrScheduledEmails({
   category = 'General',
   templateId = null,
   scheduledFor = null,
-  eventName = 'Shankha Naadam – National Conch Blowing Festival 2027',
+  eventName = 'Shankhanaadham – National Conch Blowing Festival 2027',
   sentBy = null,
   sentByName = 'Admin',
   attachmentsBuilder = null,

@@ -57,11 +57,11 @@ const eventSchema = new mongoose.Schema(
     },
     certificateTemplateConfig: {
       heading: { type: String, default: 'CERTIFICATE OF SACRED PARTICIPATION' },
-      subheading: { type: String, default: 'Shankha Naadam – National Conch Blowing Festival 2027' },
+      subheading: { type: String, default: 'Shankhanaadham – National Conch Blowing Festival 2027' },
       signatoryName: { type: String, default: 'Festival Organizing Committee' },
       signatoryTitle: { type: String, default: 'Srisailam, Andhra Pradesh' },
       sealText: { type: String, default: 'OFFICIAL SEAL • SN27' },
-      footerNote: { type: String, default: 'Verified digital credential issued by Shankha Naadam.' },
+      footerNote: { type: String, default: 'Verified digital credential issued by Shankhanaadham.' },
     },
     eventDatesList: {
       type: [String],

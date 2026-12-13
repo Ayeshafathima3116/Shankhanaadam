@@ -35,7 +35,7 @@ export function registerPdfFonts(doc) {
 export const PDF_TRANSLATIONS = {
   en: {
     locale: 'en-IN',
-    eventTitle: 'SHANKHA NAADAM',
+    eventTitle: 'SHANKHANAADHAM',
     eventSubtitle: 'National Conch Blowing Festival 2027',
     eventDates: '05–06 January 2027',
     eventVenue: 'Srisailam, Andhra Pradesh, India',
@@ -86,12 +86,12 @@ export const PDF_TRANSLATIONS = {
       },
       boxHeading: 'REGISTRATION CONFIRMED — REPORTING & PARTICIPANT INSTRUCTIONS',
       welcomeBody:
-        'Sri / Smt. {{name}} is respectfully welcomed to Shankha Naadam – National Conch Blowing Festival 2027 (05–06 January 2027) at Srisailam, Andhra Pradesh. Please retain your Unique Participant ID ({{id}}) for all reporting desk communications.',
+        'Sri / Smt. {{name}} is respectfully welcomed to Shankhanaadham – National Conch Blowing Festival 2027 (05–06 January 2027) at Srisailam, Andhra Pradesh. Please retain your Unique Participant ID ({{id}}) for all reporting desk communications.',
       instruction1:
         '• Please carry this printed or digital confirmation slip along with an original government-issued photo ID and your personal Shankha (conch).',
       instruction2:
         '• Notice: This document is a Registration Confirmation Slip only and does not constitute a Participation Certificate. Participation certificates are issued separately after physical attendance verification at the venue.',
-      footerBanner: '॥ శుభం భూయాత్ ॥  Shankha Naadam – National Conch Blowing Festival 2027 | Srisailam',
+      footerBanner: '॥ శుభం భూయాత్ ॥  Shankhanaadham – National Conch Blowing Festival 2027 | Srisailam',
       generatedFor: 'Generated electronically for Participant ID {{id}} on {{date}}',
     },
     cert: {
@@ -107,7 +107,7 @@ export const PDF_TRANSLATIONS = {
       citationBody:
         'actively participated in the traditional conch-blowing gathering of {{event}}, held at {{venue}}, with verified physical attendance on {{dates}}.',
       recognitionLine:
-        'In recognition of their contribution to preserving India’s sacred Shankha Naadam heritage.',
+        'In recognition of their contribution to preserving India’s sacred Shankhanaadham heritage.',
       scanToVerify: 'SCAN QR TO VERIFY',
       codePrefix: 'Code:',
       signatory1: 'Convener, INTACH Nandyal Chapter',
@@ -117,7 +117,7 @@ export const PDF_TRANSLATIONS = {
   },
   te: {
     locale: 'te-IN',
-    eventTitle: 'శంఖనాదం (SHANKHA NAADAM)',
+    eventTitle: 'శంఖనాదం (SHANKHANAADHAM)',
     eventSubtitle: 'జాతీయ శంఖ మహోత్సవం 2027',
     eventDates: '05–06 జనవరి 2027',
     eventVenue: 'శ్రీశైలం, ఆంధ్రప్రదేశ్, భారతదేశం',
@@ -199,7 +199,7 @@ export const PDF_TRANSLATIONS = {
   },
   hi: {
     locale: 'hi-IN',
-    eventTitle: 'शंखनाद (SHANKHA NAADAM)',
+    eventTitle: 'शंखनाद (SHANKHANAADHAM)',
     eventSubtitle: 'राष्ट्रीय शंख महोत्सव 2027',
     eventDates: '05–06 जनवरी 2027',
     eventVenue: 'श्रीशैलम, आंध्र प्रदेश, भारत',
@@ -281,7 +281,7 @@ export const PDF_TRANSLATIONS = {
   },
   mr: {
     locale: 'mr-IN',
-    eventTitle: 'शंखनाद (SHANKHA NAADAM)',
+    eventTitle: 'शंखनाद (SHANKHANAADHAM)',
     eventSubtitle: 'राष्ट्रीय शंख महोत्सव २०२७',
     eventDates: '०५–०६ जानेवारी २०२७',
     eventVenue: 'श्रीशैलम, आंध्र प्रदेश, भारत',
@@ -363,7 +363,7 @@ export const PDF_TRANSLATIONS = {
   },
   kn: {
     locale: 'kn-IN',
-    eventTitle: 'ಶಂಖನಾದ (SHANKHA NAADAM)',
+    eventTitle: 'ಶಂಖನಾದ (SHANKHANAADHAM)',
     eventSubtitle: 'ರಾಷ್ಟ್ರೀಯ ಶಂಖ ಉತ್ಸವ 2027',
     eventDates: '05–06 ಜನವರಿ 2027',
     eventVenue: 'ಶ್ರೀಶೈಲಂ, ಆಂಧ್ರಪ್ರದೇಶ, ಭಾರತ',
@@ -445,7 +445,7 @@ export const PDF_TRANSLATIONS = {
   },
   ta: {
     locale: 'ta-IN',
-    eventTitle: 'சங்கநாதம் (SHANKHA NAADAM)',
+    eventTitle: 'சங்கநாதம் (SHANKHANAADHAM)',
     eventSubtitle: 'தேசிய சங்கு திருவிழா 2027',
     eventDates: '05–06 ஜனவரி 2027',
     eventVenue: 'ஸ்ரீசைலம், ஆந்திரப் பிரதேசம், இந்தியா',

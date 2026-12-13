@@ -1,10 +1,10 @@
 const TARGET_LANGS = ['en', 'te', 'hi', 'kn', 'ta', 'mr'];
 
 const SEEDED_DEFAULT_ANNOUNCEMENT = {
-  matchTitle: 'Participant Registration Open — Shankha Naadam 2027',
+  matchTitle: 'Participant Registration Open — Shankhanaadham 2027',
   translations: {
     en: {
-      title: 'Participant Registration Open — Shankha Naadam 2027',
+      title: 'Participant Registration Open — Shankhanaadham 2027',
       message:
         'All conch-blowing devotees and participants aged 10+ years (beginners and experienced practitioners alike) from across India can submit participant details and download their registration confirmation slip for 05–06 January 2027 at Srisailam.',
     },

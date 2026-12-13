@@ -181,7 +181,7 @@ export async function checkInByQrCredential({
   const parsedToken = parseQrTokenPayload(qrPayload);
   if (!parsedToken) {
     throw new AppError(
-      'Invalid QR code format. Please scan an official Shankha Naadam participant QR pass.',
+      'Invalid QR code format. Please scan an official Shankhanaadham participant QR pass.',
       400,
       'INVALID_QR_CODE'
     );

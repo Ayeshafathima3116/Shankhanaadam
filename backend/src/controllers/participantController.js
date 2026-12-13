@@ -420,7 +420,7 @@ export const lookupRegistrationStatus = asyncHandler(async (req, res) => {
       qrIssuedAt: participant.qrIssuedAt,
       qrImageDataUrl,
       eventName:
-        eventInfo?.eventName || 'Shankha Naadam – National Conch Blowing Festival 2027',
+        eventInfo?.eventName || 'Shankhanaadham – National Conch Blowing Festival 2027',
       venue: eventInfo?.venue || 'Srisailam, Andhra Pradesh, India',
       attendanceDays: attendanceDates,
       certificateEligibility: {

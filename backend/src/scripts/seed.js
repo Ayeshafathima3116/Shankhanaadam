@@ -12,7 +12,7 @@ async function runSeed() {
   const existingEvent = await Event.findOne({ eventCode: 'SN27' });
   if (!existingEvent) {
     await Event.create({
-      eventName: 'Shankha Naadam – National Conch Blowing Festival 2027',
+      eventName: 'Shankhanaadham – National Conch Blowing Festival 2027',
       eventCode: 'SN27',
       year: 2027,
       startDate: new Date('2027-01-05T06:00:00+05:30'),
@@ -26,7 +26,7 @@ async function runSeed() {
       isCurrent: true,
       eventDatesList: ['2027-01-05', '2027-01-06'],
     });
-    console.log('[Seed] Created initial event SN27 (Shankha Naadam 2027).');
+    console.log('[Seed] Created initial event SN27 (Shankhanaadham 2027).');
   } else {
     console.log('[Seed] Event SN27 already exists.');
   }
