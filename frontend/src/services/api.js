@@ -238,7 +238,10 @@ async function adminFetchBlob(path) {
     path.includes('/pdf') || path.includes('registration-pdf')
       ? appendLanguageQuery(path)
       : path;
-  const { data } = await adminApi.get(targetPath, { responseType: 'blob' });
+  const { data } = await adminApi.get(targetPath, {
+    responseType: 'blob',
+    timeout: 120_000,
+  });
   return data;
 }
 

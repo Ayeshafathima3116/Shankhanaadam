@@ -639,19 +639,30 @@ export const exportParticipantsCsv = asyncHandler(async (req, res) => {
       };
     });
 
-    if (photoBuf && photoBuf.length > 0) {
-      const ext = p.photo?.mimeType === 'image/png' ? 'png' : 'jpeg';
-      try {
-        const imgId = workbook.addImage({
-          buffer: photoBuf,
-          extension: ext,
-        });
-        worksheet.addImage(imgId, {
-          tl: { col: 1.08, row: i + 1.08 },
-          ext: { width: 64, height: 76 },
-          editAs: 'oneCell',
-        });
-      } catch {
+    if (photoBuf && photoBuf.length > 8) {
+      const isPng =
+        photoBuf[0] === 0x89 &&
+        photoBuf[1] === 0x50 &&
+        photoBuf[2] === 0x4e &&
+        photoBuf[3] === 0x47;
+      const isJpeg =
+        photoBuf[0] === 0xff && photoBuf[1] === 0xd8 && photoBuf[2] === 0xff;
+      const ext = isPng ? 'png' : isJpeg ? 'jpeg' : null;
+      if (ext) {
+        try {
+          const imgId = workbook.addImage({
+            buffer: photoBuf,
+            extension: ext,
+          });
+          worksheet.addImage(imgId, {
+            tl: { col: 1.08, row: i + 1.08 },
+            ext: { width: 64, height: 76 },
+            editAs: 'oneCell',
+          });
+        } catch {
+          row.getCell('photo').value = 'Unavailable';
+        }
+      } else {
         row.getCell('photo').value = 'Unavailable';
       }
     }
