@@ -167,25 +167,25 @@ export async function generateRegistrationPdfBuffer(
       .join(', ');
 
     const slipRows = [
-      { y: 155, val: participant.surname || '—' },
-      { y: 170.5, val: participant.fullName || '—' },
-      { y: 186, val: dobAgeText },
-      { y: 201.5, val: genderText },
-      { y: 217, val: participant.mobileNumber || '—' },
-      { y: 232.5, val: participant.email || '—' },
-      { y: 248, val: locationText || '—' },
+      { y: 163.5, val: participant.surname || '—' },
+      { y: 179.0, val: participant.fullName || '—' },
+      { y: 194.5, val: dobAgeText },
+      { y: 210.5, val: genderText },
+      { y: 226.0, val: participant.mobileNumber || '—' },
+      { y: 241.5, val: participant.email || '—' },
+      { y: 257.0, val: locationText || '—' },
     ];
 
     doc.fillColor('#2B160C');
     for (const row of slipRows) {
-      drawFittedText(doc, row.val, px(244), px(row.y), px(248), fonts.regular, 8.2, 5.8);
+      drawFittedText(doc, row.val, px(245), px(row.y), px(270), fonts.regular, 8.0, 5.6);
     }
 
-    // 4. Participant Photograph inside Gold Frame (x=537..697, y=158..248)
+    // 4. Participant Photograph inside Gold Frame
     if (photoBuffer) {
       try {
-        doc.image(photoBuffer, px(543), px(162), {
-          fit: [px(148), px(82)],
+        doc.image(photoBuffer, px(543), px(166), {
+          fit: [px(148), px(86)],
           align: 'center',
           valign: 'center',
         });
@@ -194,7 +194,7 @@ export async function generateRegistrationPdfBuffer(
           .fillColor('#691726')
           .font(fonts.regular)
           .fontSize(7.5)
-          .text(tr.reg.photoUnavailable, px(543), px(198), {
+          .text(tr.reg.photoUnavailable, px(543), px(202), {
             width: px(148),
             align: 'center',
           });
@@ -204,7 +204,7 @@ export async function generateRegistrationPdfBuffer(
         .fillColor('#691726')
         .font(fonts.regular)
         .fontSize(7.5)
-        .text(tr.reg.photoUnavailable, px(543), px(198), {
+        .text(tr.reg.photoUnavailable, px(543), px(202), {
           width: px(148),
           align: 'center',
         });
@@ -213,36 +213,36 @@ export async function generateRegistrationPdfBuffer(
     // 5. Day - 2 & Day - 1 Attendance Tickets
     const tickets = [
       {
-        rowsStartY: 699,
-        qrX: 606,
-        qrY: 642,
-        pillY: 704,
+        rowYs: [717.0, 729.0, 740.0, 751.5],
+        qrX: 606.5,
+        qrY: 652.0,
+        pillY: 716.5,
       },
       {
-        rowsStartY: 851,
-        qrX: 606,
-        qrY: 797,
-        pillY: 858,
+        rowYs: [872.0, 883.5, 895.0, 906.5],
+        qrX: 607.0,
+        qrY: 806.5,
+        pillY: 870.5,
       },
     ];
 
     for (const ticket of tickets) {
       const ticketRows = [
-        { y: ticket.rowsStartY, val: fullDisplayName || participant.fullName || '—' },
-        { y: ticket.rowsStartY + 12, val: participant.mobileNumber || '—' },
-        { y: ticket.rowsStartY + 24, val: dobAgeText },
-        { y: ticket.rowsStartY + 36, val: locationText || '—' },
+        { y: ticket.rowYs[0], val: fullDisplayName || participant.fullName || '—' },
+        { y: ticket.rowYs[1], val: participant.mobileNumber || '—' },
+        { y: ticket.rowYs[2], val: dobAgeText },
+        { y: ticket.rowYs[3], val: locationText || '—' },
       ];
 
       doc.fillColor('#2B160C');
       for (const r of ticketRows) {
-        drawFittedText(doc, r.val, px(326), px(r.y), px(190), fonts.regular, 7.8, 5.5);
+        drawFittedText(doc, r.val, px(332), px(r.y), px(184), fonts.regular, 7.4, 5.2);
       }
 
       if (qrBuffer) {
         try {
           doc.image(qrBuffer, px(ticket.qrX), px(ticket.qrY), {
-            fit: [px(49), px(49)],
+            fit: [px(50), px(50)],
             align: 'center',
             valign: 'center',
           });
@@ -257,10 +257,10 @@ export async function generateRegistrationPdfBuffer(
         participant.participantId,
         px(570),
         px(ticket.pillY),
-        px(123),
+        px(125),
         fonts.bold,
-        10.0,
-        7.0,
+        8.5,
+        6.5,
         { align: 'center' }
       );
     }
