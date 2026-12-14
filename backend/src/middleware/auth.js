@@ -45,34 +45,9 @@ export const requireAdminAuth = asyncHandler(async (req, _res, next) => {
     throw new AppError('Admin account is inactive or no longer exists.', 401, 'UNAUTHORIZED');
   }
 
-  // Enforce single active session / invalidation after logout or timeout
+  // Enforce single active session / invalidation only after explicit logout
   if (!admin.sessionId || decoded.sid !== admin.sessionId) {
-    throw new AppError('Session expired. Please sign in again.', 401, 'SESSION_TIMEOUT');
-  }
-
-  // Enforce 15-minute server-side inactivity timeout
-  const now = Date.now();
-  const lastActivityMs = new Date(admin.lastActivityAt || admin.lastLoginAt || 0).getTime();
-  if (!lastActivityMs || now - lastActivityMs > env.adminIdleTimeoutMs) {
-    await Admin.updateOne(
-      { _id: admin._id, sessionId: admin.sessionId },
-      { $set: { sessionId: '', lastActivityAt: null } }
-    );
-    throw new AppError(
-      'Session timed out after 15 minutes of inactivity. Please sign in again.',
-      401,
-      'SESSION_TIMEOUT'
-    );
-  }
-
-  // Throttle activity timestamp updates to avoid redundant writes on burst dashboard calls
-  if (now - lastActivityMs >= 15000) {
-    const activityDate = new Date(now);
-    admin.lastActivityAt = activityDate;
-    await Admin.updateOne(
-      { _id: admin._id, sessionId: admin.sessionId },
-      { $set: { lastActivityAt: activityDate } }
-    );
+    throw new AppError('Session expired. Please sign in again.', 401, 'UNAUTHORIZED');
   }
 
   req.admin = admin;

@@ -35,38 +35,24 @@ function triggerBlobDownload(blob, filename) {
 const ADMIN_TOKEN_KEY = 'sn27_admin_token';
 const ADMIN_USER_KEY = 'sn27_admin_user';
 const ADMIN_LAST_ACTIVITY_KEY = 'sn27_admin_last_activity';
-export const ADMIN_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+export const ADMIN_IDLE_TIMEOUT_MS = 0;
 
 export function getAdminLastActivity() {
   const raw = Number(sessionStorage.getItem(ADMIN_LAST_ACTIVITY_KEY) || 0);
   return Number.isFinite(raw) ? raw : 0;
 }
 
-export function isAdminSessionExpired(now = Date.now()) {
-  const rawToken = sessionStorage.getItem(ADMIN_TOKEN_KEY);
-  if (!rawToken) return false;
-  const lastActivity = getAdminLastActivity();
-  if (!lastActivity) return false;
-  return now - lastActivity >= ADMIN_IDLE_TIMEOUT_MS;
+export function isAdminSessionExpired() {
+  return false;
 }
 
 export function touchAdminActivity(now = Date.now()) {
   if (!sessionStorage.getItem(ADMIN_TOKEN_KEY)) return;
-  if (isAdminSessionExpired(now)) {
-    clearAdminSession();
-    return;
-  }
   sessionStorage.setItem(ADMIN_LAST_ACTIVITY_KEY, String(now));
 }
 
 export function getAdminToken() {
-  const token = sessionStorage.getItem(ADMIN_TOKEN_KEY) || '';
-  if (!token) return '';
-  if (isAdminSessionExpired()) {
-    clearAdminSession();
-    return '';
-  }
-  return token;
+  return sessionStorage.getItem(ADMIN_TOKEN_KEY) || '';
 }
 
 export function getStoredAdmin() {

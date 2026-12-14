@@ -26,11 +26,8 @@ export const env = {
     process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/shankha_naadam_2027',
   jwtSecret:
     process.env.JWT_SECRET || 'dev_only_fallback_jwt_secret_change_immediately',
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '8h',
-  adminIdleTimeoutMs:
-    Number(process.env.ADMIN_IDLE_TIMEOUT_MS) > 0
-      ? Number(process.env.ADMIN_IDLE_TIMEOUT_MS)
-      : 15 * 60 * 1000,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '30d',
+  adminIdleTimeoutMs: 0,
   aadhaarPepper:
     process.env.AADHAAR_PEPPER || 'dev_only_aadhaar_pepper_change_immediately',
   pdfTokenSecret:
