@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import jsQR from 'jsqr';
 import {
   AlertCircle,
   Camera,
@@ -46,9 +47,12 @@ export default function AttendanceManagementPanel({
   const [qrLoading, setQrLoading] = useState(false);
   const [lastScanResult, setLastScanResult] = useState(null);
 
-  // Camera BarcodeDetector state
+  // Camera QR Scanner state (cross-browser via jsQR)
   const videoRef = useRef(null);
+  const canvasRef = useRef(null);
   const streamRef = useRef(null);
+  const rafRef = useRef(null);
+  const scanLockRef = useRef(false);
   const [cameraActive, setCameraActive] = useState(false);
 
   // Method B: Manual ID & Search check-in
@@ -75,10 +79,18 @@ export default function AttendanceManagementPanel({
   }, [events, selectedEventCode]);
 
   const stopCamera = useCallback(() => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((tr) => tr.stop());
       streamRef.current = null;
     }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    scanLockRef.current = false;
     setCameraActive(false);
   }, []);
 
@@ -129,42 +141,104 @@ export default function AttendanceManagementPanel({
     [attDate, selectedEventCode, onReloadAttendance, onToast]
   );
 
+  useEffect(() => {
+    if (!cameraActive || !streamRef.current || !videoRef.current) return undefined;
+
+    let cancelled = false;
+    const videoEl = videoRef.current;
+    videoEl.srcObject = streamRef.current;
+    videoEl.setAttribute('playsinline', 'true');
+
+    const startPlaybackAndScan = async () => {
+      try {
+        await videoEl.play();
+      } catch {
+        // Ignore autoplay promise rejection if user interacted
+      }
+
+      const scanFrame = () => {
+        if (cancelled || !streamRef.current || !videoRef.current) return;
+        const vid = videoRef.current;
+
+        if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0 && !scanLockRef.current) {
+          if (!canvasRef.current) {
+            canvasRef.current = document.createElement('canvas');
+          }
+          const canvas = canvasRef.current;
+          if (canvas.width !== vid.videoWidth || canvas.height !== vid.videoHeight) {
+            canvas.width = vid.videoWidth;
+            canvas.height = vid.videoHeight;
+          }
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (ctx) {
+            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const decoded = jsQR(imageData.data, imageData.width, imageData.height, {
+              inversionAttempts: 'attemptBoth',
+            });
+            if (decoded?.data) {
+              scanLockRef.current = true;
+              const scannedValue = decoded.data.trim();
+              setQrInput(scannedValue);
+              stopCamera();
+              processQrCheckIn(scannedValue);
+              return;
+            }
+          }
+        }
+
+        if (!cancelled && streamRef.current) {
+          rafRef.current = requestAnimationFrame(scanFrame);
+        }
+      };
+
+      rafRef.current = requestAnimationFrame(scanFrame);
+    };
+
+    startPlaybackAndScan();
+
+    return () => {
+      cancelled = true;
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [cameraActive, processQrCheckIn, stopCamera]);
+
   const startCameraScan = async () => {
-    if (!('BarcodeDetector' in window)) {
+    if (!navigator?.mediaDevices?.getUserMedia) {
       onToast(
         'error',
-        'Live camera BarcodeDetector is unavailable in this browser. Paste or scan into the QR input box below.'
+        'Camera access is not supported in this browser or requires HTTPS. Paste the QR code below.'
       );
       return;
     }
+
+    stopCamera();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'environment' },
-      });
-      streamRef.current = stream;
-      setCameraActive(true);
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false,
+        });
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false,
+        });
       }
-      const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      const scanTick = async () => {
-        if (!streamRef.current || !videoRef.current) return;
-        try {
-          const codes = await detector.detect(videoRef.current);
-          if (codes.length > 0 && codes[0].rawValue) {
-            stopCamera();
-            await processQrCheckIn(codes[0].rawValue);
-            return;
-          }
-        } catch {
-          // ignore frame error
-        }
-        if (streamRef.current) requestAnimationFrame(scanTick);
-      };
-      requestAnimationFrame(scanTick);
+      streamRef.current = stream;
+      scanLockRef.current = false;
+      setCameraActive(true);
     } catch (err) {
-      onToast('error', err.message || 'Could not access camera.');
+      onToast(
+        'error',
+        err?.name === 'NotAllowedError'
+          ? 'Camera permission was denied. Please allow camera access in your browser settings.'
+          : err?.message || 'Could not access camera.'
+      );
       stopCamera();
     }
   };
@@ -424,8 +498,14 @@ export default function AttendanceManagementPanel({
             </div>
 
             {cameraActive && (
-              <div className="mt-3 overflow-hidden rounded-xl border-2 border-[#C49B43] bg-black">
-                <video ref={videoRef} className="h-48 w-full object-cover" muted playsInline />
+              <div className="relative mt-3 overflow-hidden rounded-xl border-2 border-[#C49B43] bg-black">
+                <video ref={videoEl => { videoRef.current = videoEl; }} className="h-56 w-full object-cover" muted playsInline autoPlay />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="h-36 w-36 rounded-2xl border-2 border-[#F2DFB0]/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]" />
+                </div>
+                <p className="bg-[#461E19]/90 py-1.5 text-center text-[11px] font-semibold text-[#F7F1E5]">
+                  Point camera at participant QR pass to mark attendance automatically
+                </p>
               </div>
             )}
 
