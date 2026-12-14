@@ -6,7 +6,6 @@ import {
   GitMerge,
   Hash,
   Loader2,
-  RotateCcw,
   Save,
   Settings2,
   ShieldAlert,
@@ -417,29 +416,11 @@ export default function RegistrationManagementPanel({
               <p className="text-[11px] text-[#4D2B1B]/75">
                 {t('admin.registrations.counterSubtitle', {
                   defaultValue:
-                    'View the live Application/Registration ID sequence, reset it back to the start, or set a custom starting count.',
+                    'View the live Application/Registration ID sequence or update the counter count.',
                 })}
               </p>
             </div>
           </div>
-
-          <button
-            type="button"
-            disabled={savingCounter || loadingCounter}
-            onClick={() => handleUpdateCounter(0)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#71352D]/35 bg-[#F7F1E5] px-4 py-1.5 text-xs font-bold text-[#71352D] transition hover:bg-[#71352D] hover:text-[#F7F1E5] disabled:opacity-60"
-          >
-            {savingCounter ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <RotateCcw className="h-3.5 w-3.5" />
-            )}
-            <span>
-              {t('admin.registrations.resetCounterBtn', {
-                defaultValue: 'Reset ID Counter to Start (0)',
-              })}
-            </span>
-          </button>
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
