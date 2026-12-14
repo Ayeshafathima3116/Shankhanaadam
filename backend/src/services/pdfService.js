@@ -167,18 +167,18 @@ export async function generateRegistrationPdfBuffer(
       .join(', ');
 
     const slipRows = [
-      { y: 163.5, val: participant.surname || '—' },
-      { y: 179.0, val: participant.fullName || '—' },
-      { y: 194.5, val: dobAgeText },
-      { y: 210.5, val: genderText },
-      { y: 226.0, val: participant.mobileNumber || '—' },
-      { y: 241.5, val: participant.email || '—' },
-      { y: 257.0, val: locationText || '—' },
+      { y: 165.0, val: participant.surname || '—' },
+      { y: 180.5, val: participant.fullName || '—' },
+      { y: 196.0, val: dobAgeText },
+      { y: 212.0, val: genderText },
+      { y: 227.5, val: participant.mobileNumber || '—' },
+      { y: 243.0, val: participant.email || '—' },
+      { y: 258.5, val: locationText || '—' },
     ];
 
     doc.fillColor('#2B160C');
     for (const row of slipRows) {
-      drawFittedText(doc, row.val, px(245), px(row.y), px(270), fonts.regular, 8.0, 5.6);
+      drawFittedText(doc, row.val, px(247), px(row.y), px(268), fonts.regular, 8.0, 5.6);
     }
 
     // 4. Participant Photograph inside Gold Frame
@@ -213,13 +213,13 @@ export async function generateRegistrationPdfBuffer(
     // 5. Day - 2 & Day - 1 Attendance Tickets
     const tickets = [
       {
-        rowYs: [717.0, 729.0, 740.0, 751.5],
+        rowYs: [718.5, 730.5, 741.5, 753.0],
         qrX: 606.5,
         qrY: 652.0,
         pillY: 716.5,
       },
       {
-        rowYs: [872.0, 883.5, 895.0, 906.5],
+        rowYs: [873.5, 885.0, 896.5, 908.0],
         qrX: 607.0,
         qrY: 806.5,
         pillY: 870.5,
@@ -236,7 +236,7 @@ export async function generateRegistrationPdfBuffer(
 
       doc.fillColor('#2B160C');
       for (const r of ticketRows) {
-        drawFittedText(doc, r.val, px(332), px(r.y), px(184), fonts.regular, 7.4, 5.2);
+        drawFittedText(doc, r.val, px(334), px(r.y), px(182), fonts.regular, 7.4, 5.2);
       }
 
       if (qrBuffer) {
