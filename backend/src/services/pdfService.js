@@ -106,11 +106,11 @@ export async function generateRegistrationPdfBuffer(
   ]);
 
   return new Promise((resolve, reject) => {
-    const templateW = 682;
-    const templateH = 1064;
+    const templateW = 733;
+    const templateH = 1024;
     const pageW = 595.28;
     const scale = pageW / templateW;
-    const pageH = Math.round(templateH * scale * 100) / 100; // 928.71
+    const pageH = Math.round(templateH * scale * 100) / 100;
     const px = (v) => v * scale;
 
     const doc = new PDFDocument({
@@ -138,30 +138,23 @@ export async function generateRegistrationPdfBuffer(
     }
 
     // 2. Top-Right Header Badge: Highlighted Unique Participant ID & Registration Status
+    // 2. Top-Right Header Badge: Highlighted Unique Participant ID
+    doc.save();
+    doc
+      .roundedRect(px(560), px(63), px(136), px(20), 4)
+      .lineWidth(0.9)
+      .fillAndStroke('#FFE066', '#C49B43');
+    doc.restore();
     doc.fillColor('#520810');
     drawFittedText(
       doc,
       participant.participantId,
-      px(541),
-      px(48.5),
-      px(116),
+      px(562),
+      px(66),
+      px(132),
       fonts.bold,
-      15.8,
-      9.0,
-      { align: 'center' }
-    );
-
-    const statusLine = `${tr.reg.statusPrefix} ${mapStatus(tr, participant.registrationStatus)}`;
-    doc.fillColor('#F7E1A0');
-    drawFittedText(
-      doc,
-      statusLine,
-      px(540),
-      px(80.5),
-      px(118),
-      fonts.regular,
+      12.5,
       8.0,
-      5.8,
       { align: 'center' }
     );
 
@@ -174,25 +167,25 @@ export async function generateRegistrationPdfBuffer(
       .join(', ');
 
     const slipRows = [
-      { y: 179, val: participant.surname || '—' },
-      { y: 200, val: participant.fullName || '—' },
-      { y: 221, val: dobAgeText },
-      { y: 242, val: genderText },
-      { y: 263, val: participant.mobileNumber || '—' },
-      { y: 284, val: participant.email || '—' },
-      { y: 305, val: locationText || '—' },
+      { y: 155, val: participant.surname || '—' },
+      { y: 170.5, val: participant.fullName || '—' },
+      { y: 186, val: dobAgeText },
+      { y: 201.5, val: genderText },
+      { y: 217, val: participant.mobileNumber || '—' },
+      { y: 232.5, val: participant.email || '—' },
+      { y: 248, val: locationText || '—' },
     ];
 
     doc.fillColor('#2B160C');
     for (const row of slipRows) {
-      drawFittedText(doc, row.val, px(239), px(row.y), px(234), fonts.regular, 8.8, 6.2);
+      drawFittedText(doc, row.val, px(244), px(row.y), px(248), fonts.regular, 8.2, 5.8);
     }
 
-    // 4. Participant Photograph inside Gold Frame (x=515..639, y=174..290)
+    // 4. Participant Photograph inside Gold Frame (x=537..697, y=158..248)
     if (photoBuffer) {
       try {
-        doc.image(photoBuffer, px(517), px(176), {
-          fit: [px(120), px(112)],
+        doc.image(photoBuffer, px(543), px(162), {
+          fit: [px(148), px(82)],
           align: 'center',
           valign: 'center',
         });
@@ -201,8 +194,8 @@ export async function generateRegistrationPdfBuffer(
           .fillColor('#691726')
           .font(fonts.regular)
           .fontSize(7.5)
-          .text(tr.reg.photoUnavailable, px(518), px(226), {
-            width: px(118),
+          .text(tr.reg.photoUnavailable, px(543), px(198), {
+            width: px(148),
             align: 'center',
           });
       }
@@ -211,65 +204,45 @@ export async function generateRegistrationPdfBuffer(
         .fillColor('#691726')
         .font(fonts.regular)
         .fontSize(7.5)
-        .text(tr.reg.photoUnavailable, px(518), px(226), {
-          width: px(118),
+        .text(tr.reg.photoUnavailable, px(543), px(198), {
+          width: px(148),
           align: 'center',
         });
     }
 
-    // 5. Instructions Bullet #3 Highlighted Inline Unique ID
-    doc.save();
-    doc
-      .roundedRect(px(274.5), px(416), px(76), px(13.5), 3)
-      .lineWidth(0.85)
-      .fillAndStroke('#FFE066', '#B57B00');
-    doc.restore();
-    doc.fillColor('#520810');
-    drawFittedText(
-      doc,
-      `(${participant.participantId})`,
-      px(276),
-      px(419),
-      px(73),
-      fonts.bold,
-      7.7,
-      5.5,
-      { align: 'center' }
-    );
-
-    // 6. Day - 2 & Day - 1 Attendance Tickets (shifted +64px to accommodate clear partner logos row)
+    // 5. Day - 2 & Day - 1 Attendance Tickets
     const tickets = [
       {
-        rowsStartY: 659,
-        qrX: 551,
-        qrY: 545,
-        pillY: 651,
+        rowsStartY: 699,
+        qrX: 606,
+        qrY: 642,
+        pillY: 704,
       },
       {
-        rowsStartY: 883,
-        qrX: 551,
-        qrY: 769,
-        pillY: 875,
+        rowsStartY: 851,
+        qrX: 606,
+        qrY: 797,
+        pillY: 858,
       },
     ];
 
     for (const ticket of tickets) {
       const ticketRows = [
         { y: ticket.rowsStartY, val: fullDisplayName || participant.fullName || '—' },
-        { y: ticket.rowsStartY + 20, val: participant.mobileNumber || '—' },
-        { y: ticket.rowsStartY + 40, val: dobAgeText },
-        { y: ticket.rowsStartY + 60, val: locationText || '—' },
+        { y: ticket.rowsStartY + 12, val: participant.mobileNumber || '—' },
+        { y: ticket.rowsStartY + 24, val: dobAgeText },
+        { y: ticket.rowsStartY + 36, val: locationText || '—' },
       ];
 
       doc.fillColor('#2B160C');
       for (const r of ticketRows) {
-        drawFittedText(doc, r.val, px(326), px(r.y), px(173), fonts.regular, 8.6, 6.0);
+        drawFittedText(doc, r.val, px(326), px(r.y), px(190), fonts.regular, 7.8, 5.5);
       }
 
       if (qrBuffer) {
         try {
           doc.image(qrBuffer, px(ticket.qrX), px(ticket.qrY), {
-            fit: [px(90), px(90)],
+            fit: [px(49), px(49)],
             align: 'center',
             valign: 'center',
           });
@@ -278,16 +251,16 @@ export async function generateRegistrationPdfBuffer(
         }
       }
 
-      doc.fillColor('#520810');
+      doc.fillColor('#FFE066');
       drawFittedText(
         doc,
         participant.participantId,
-        px(542),
+        px(570),
         px(ticket.pillY),
-        px(110),
+        px(123),
         fonts.bold,
-        11.8,
-        7.5,
+        10.0,
+        7.0,
         { align: 'center' }
       );
     }
