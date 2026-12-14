@@ -50,26 +50,6 @@ export const SRISAILAM_TEMPLE_GALLERY_ITEMS = [
       'Participants and devotees in traditional attire holding sacred Shankhas ahead of the festival invocation.',
   },
   {
-    id: 'mallikarjuna-jyotirlinga',
-    title: 'Sri Mallikarjuna Swamy Jyotirlinga Sanctum',
-    category: 'Srisailam',
-    year: 'Srisailam Heritage',
-    type: 'image',
-    objectPosition: 'object-[50%_35%]',
-    caption:
-      'Sacred Jyotirlinga of Lord Sri Mallikarjuna Swamy adorned with silver prabhavali, floral garlands, and traditional lamps.',
-  },
-  {
-    id: 'bhramarambika-devi-shrine',
-    title: 'Goddess Sri Bhramarambika Devi Shakti Peetha',
-    category: 'Srisailam',
-    year: 'Srisailam Heritage',
-    type: 'image',
-    objectPosition: 'object-[50%_20%]',
-    caption:
-      'Divine Shakti Peetha darshan of Goddess Sri Bhramarambika Devi adorned in traditional silk and golden ornaments.',
-  },
-  {
     id: 'mass-shankhanaadam-ensemble',
     title: 'Collective Shankhanaadham Ensemble Invocation',
     category: 'Conch Tradition',

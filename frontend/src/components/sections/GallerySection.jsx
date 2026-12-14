@@ -30,8 +30,6 @@ import templeImg2 from '../../assets/temple/srisailam-temple-2.png';
 import templeImg3 from '../../assets/temple/srisailam-temple-3.png';
 import templeImg4 from '../../assets/temple/srisailam-temple-4.jpg';
 import devoteesConchImg from '../../assets/temple/srisailam-devotees-conch.jpg';
-import mallikarjunaLingamImg from '../../assets/temple/srisailam-mallikarjuna-lingam.jpg';
-import bhramarambikaDeviImg from '../../assets/temple/srisailam-bhramarambika-devi.jpg';
 import massShankhanaadamImg from '../../assets/temple/srisailam-mass-shankhanaadam.jpg';
 import mallikarjunaAbodeImg from '../../assets/temple/sri-mallikarjuna-jyotirlinga-abode.jpg';
 import bramarambikaAmmavaruImg from '../../assets/temple/sri-bramarambika-ammavaru-shrine.jpg';
@@ -42,8 +40,6 @@ const LOCAL_GALLERY_IMAGES = {
   'srisailam-temple-3': templeImg3,
   'srisailam-temple-4': templeImg4,
   'devotees-conch-gathering': devoteesConchImg,
-  'mallikarjuna-jyotirlinga': mallikarjunaLingamImg,
-  'bhramarambika-devi-shrine': bhramarambikaDeviImg,
   'mass-shankhanaadam-ensemble': massShankhanaadamImg,
   'sri-mallikarjuna-jyotirlinga-abode': mallikarjunaAbodeImg,
   'sri-bramarambika-ammavaru-shrine': bramarambikaAmmavaruImg,
