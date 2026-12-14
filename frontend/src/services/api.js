@@ -159,6 +159,13 @@ export async function fetchCurrentEvent() {
   return data;
 }
 
+export async function fetchSiteViews(increment = false) {
+  const { data } = increment
+    ? await publicApi.post('/site-views')
+    : await publicApi.get('/site-views');
+  return data;
+}
+
 export async function fetchPublishedAnnouncements() {
   const { data } = await publicApi.get('/announcements');
   return data;

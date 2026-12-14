@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone, ShieldCheck, X } from 'lucide-react';
+import { Eye, Mail, MapPin, Phone, ShieldCheck, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import festivalLogo from '../assets/shankha-naadam-logo.jpg';
 import footerHeritageBg from '../assets/srisailam-temple-hero-bg.jpg';
+import { fetchSiteViews } from '../services/api';
 
 const SOCIAL_CHANNELS = [
   {
@@ -47,6 +48,25 @@ const SOCIAL_CHANNELS = [
 export default function Footer() {
   const { t } = useTranslation();
   const [policyModal, setPolicyModal] = useState(null);
+  const [siteViews, setSiteViews] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const alreadyCounted = sessionStorage.getItem('sn27_view_counted') === '1';
+    fetchSiteViews(!alreadyCounted)
+      .then((res) => {
+        if (!alreadyCounted) {
+          sessionStorage.setItem('sn27_view_counted', '1');
+        }
+        if (active && typeof res?.data?.views === 'number') {
+          setSiteViews(res.data.views);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -235,7 +255,19 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-4 text-center">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-center">
+            {siteViews !== null && (
+              <div
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#C49B43]/35 bg-[#24100C]/70 px-3.5 py-1.5 text-[11.5px] font-medium text-[#E8D5B5] backdrop-blur-sm"
+                aria-label={`Website Views: ${siteViews.toLocaleString('en-IN')}`}
+              >
+                <Eye className="h-3.5 w-3.5 text-[#E0BE71]" />
+                <span>Views:</span>
+                <span className="font-bold tabular-nums text-[#E0BE71]">
+                  {siteViews.toLocaleString('en-IN')}
+                </span>
+              </div>
+            )}
             <a
               href="https://www.gitsglobal.in/"
               target="_blank"

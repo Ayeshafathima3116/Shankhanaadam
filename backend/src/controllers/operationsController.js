@@ -1712,3 +1712,24 @@ export const exportReportsCsv = asyncHandler(async (_req, res) => {
   );
   res.send(`\uFEFF${lines.join('\r\n')}`);
 });
+
+export const getSiteViews = asyncHandler(async (_req, res) => {
+  const counter = await Counter.findById('site_views').lean();
+  res.json({
+    success: true,
+    data: { views: Number(counter?.seq || 0) },
+  });
+});
+
+export const incrementSiteViews = asyncHandler(async (_req, res) => {
+  const counter = await Counter.findOneAndUpdate(
+    { _id: 'site_views' },
+    { $inc: { seq: 1 } },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  ).lean();
+
+  res.json({
+    success: true,
+    data: { views: Number(counter?.seq || 1) },
+  });
+});

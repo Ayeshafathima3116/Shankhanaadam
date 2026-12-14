@@ -21,6 +21,8 @@ import {
   getPublicGallery,
   getPublicGalleryVideos,
   getPublishedAnnouncements,
+  getSiteViews,
+  incrementSiteViews,
   submitPublicQuery,
   trackByUniqueId,
   trackPublicQuery,
@@ -92,5 +94,9 @@ router.post('/queries/track-by-id', queryLimiter, trackByUniqueId);
 router.get('/certificates/verify/:code', verifyCertificatePublic);
 router.post('/certificates/lookup', queryLimiter, lookupParticipantCertificate);
 router.get('/certificates/:id/pdf', downloadCertificatePdf);
+
+// Website Visitor View Counter
+router.get('/site-views', getSiteViews);
+router.post('/site-views', incrementSiteViews);
 
 export default router;
