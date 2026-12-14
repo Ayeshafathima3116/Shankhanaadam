@@ -9,6 +9,7 @@ import {
 import {
   normalizePdfLang,
   PDF_TRANSLATIONS,
+  pickPdfFont,
   registerPdfFonts,
 } from '../i18n/pdfTranslations.js';
 
@@ -178,7 +179,8 @@ export async function generateRegistrationPdfBuffer(
 
     doc.fillColor('#2B160C');
     for (const row of slipRows) {
-      drawFittedText(doc, row.val, px(247), px(row.y), px(268), fonts.bold, 8.0, 5.6);
+      const fontName = pickPdfFont(row.val, fonts, true);
+      drawFittedText(doc, row.val, px(247), px(row.y), px(268), fontName, 8.0, 5.6);
     }
 
     // 4. Participant Photograph inside Gold Frame
@@ -236,7 +238,8 @@ export async function generateRegistrationPdfBuffer(
 
       doc.fillColor('#2B160C');
       for (const r of ticketRows) {
-        drawFittedText(doc, r.val, px(334), px(r.y), px(182), fonts.bold, 7.4, 5.2);
+        const fontName = pickPdfFont(r.val, fonts, true);
+        drawFittedText(doc, r.val, px(334), px(r.y), px(182), fontName, 7.4, 5.2);
       }
 
       if (qrBuffer) {

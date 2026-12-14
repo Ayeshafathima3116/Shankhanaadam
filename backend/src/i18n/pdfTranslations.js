@@ -1,15 +1,51 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { SERVER_ROOT } from '../config/env.js';
 
 export const SUPPORTED_PDF_LANGUAGES = ['en', 'te', 'hi', 'kn', 'ta', 'mr'];
 
 const WINDOWS_NIRMALA_FONT = 'C:\\Windows\\Fonts\\Nirmala.ttc';
+const FONTS_DIR = path.join(SERVER_ROOT, 'assets', 'fonts');
 
 export function normalizePdfLang(rawLang) {
   const code = String(rawLang || 'en').trim().toLowerCase().split('-')[0];
   return SUPPORTED_PDF_LANGUAGES.includes(code) ? code : 'en';
 }
 
+function registerBundledFont(doc, alias, fileName) {
+  const fullPath = path.join(FONTS_DIR, fileName);
+  if (!fs.existsSync(fullPath)) return null;
+  try {
+    doc.registerFont(alias, fullPath);
+    return alias;
+  } catch {
+    return null;
+  }
+}
+
 export function registerPdfFonts(doc) {
+  const bundledRegular = registerBundledFont(doc, 'NotoRegular', 'NotoSans-Regular.ttf');
+  const bundledBold = registerBundledFont(doc, 'NotoBold', 'NotoSans-Bold.ttf');
+  const tamil = registerBundledFont(doc, 'NotoTamilBold', 'NotoSansTamil-Bold.ttf');
+  const devanagari = registerBundledFont(doc, 'NotoDevanagariBold', 'NotoSansDevanagari-Bold.ttf');
+  const telugu = registerBundledFont(doc, 'NotoTeluguBold', 'NotoSansTelugu-Bold.ttf');
+  const kannada = registerBundledFont(doc, 'NotoKannadaBold', 'NotoSansKannada-Bold.ttf');
+  const malayalam = registerBundledFont(doc, 'NotoMalayalamBold', 'NotoSansMalayalam-Bold.ttf');
+
+  if (bundledRegular && bundledBold) {
+    return {
+      regular: bundledRegular,
+      bold: bundledBold,
+      italic: bundledRegular,
+      tamil: tamil || bundledBold,
+      devanagari: devanagari || bundledBold,
+      telugu: telugu || bundledBold,
+      kannada: kannada || bundledBold,
+      malayalam: malayalam || bundledBold,
+      hasIndicFont: Boolean(tamil || devanagari || telugu || kannada || malayalam),
+    };
+  }
+
   if (fs.existsSync(WINDOWS_NIRMALA_FONT)) {
     try {
       doc.registerFont('IndicRegular', WINDOWS_NIRMALA_FONT, 'NirmalaUI');
@@ -18,6 +54,11 @@ export function registerPdfFonts(doc) {
         regular: 'IndicRegular',
         bold: 'IndicBold',
         italic: 'IndicRegular',
+        tamil: 'IndicBold',
+        devanagari: 'IndicBold',
+        telugu: 'IndicBold',
+        kannada: 'IndicBold',
+        malayalam: 'IndicBold',
         hasIndicFont: true,
       };
     } catch {
@@ -28,8 +69,23 @@ export function registerPdfFonts(doc) {
     regular: 'Helvetica',
     bold: 'Helvetica-Bold',
     italic: 'Helvetica-Oblique',
+    tamil: 'Helvetica-Bold',
+    devanagari: 'Helvetica-Bold',
+    telugu: 'Helvetica-Bold',
+    kannada: 'Helvetica-Bold',
+    malayalam: 'Helvetica-Bold',
     hasIndicFont: false,
   };
+}
+
+export function pickPdfFont(text, fonts, preferBold = true) {
+  const s = String(text || '');
+  if (/[\u0B80-\u0BFF]/.test(s) && fonts.tamil) return fonts.tamil;
+  if (/[\u0C00-\u0C7F]/.test(s) && fonts.telugu) return fonts.telugu;
+  if (/[\u0900-\u097F]/.test(s) && fonts.devanagari) return fonts.devanagari;
+  if (/[\u0C80-\u0CFF]/.test(s) && fonts.kannada) return fonts.kannada;
+  if (/[\u0D00-\u0D7F]/.test(s) && fonts.malayalam) return fonts.malayalam;
+  return preferBold ? fonts.bold : fonts.regular;
 }
 
 export const PDF_TRANSLATIONS = {
