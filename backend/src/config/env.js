@@ -49,6 +49,19 @@ export const env = {
     'confirmation-slip-template.jpg'
   ),
   certificateTemplatePath: path.join(SERVER_ROOT, 'assets', 'certificate-template.jpg'),
+  backupsDir: path.join(SERVER_ROOT, 'backups'),
+  jsonBackupPath:
+    process.env.JSON_BACKUP_PATH ||
+    path.join(SERVER_ROOT, 'backups', 'participants-backup.json'),
+  backupRetryQueuePath: path.join(SERVER_ROOT, 'backups', 'backup-retry-queue.json'),
+  googleSheets: {
+    spreadsheetId:
+      process.env.GOOGLE_SHEET_ID || '1F9bI9JK-F1s3WrjNjHlO44j5Q6oPbtsUiQykfuU300o',
+    sheetName: process.env.GOOGLE_SHEET_NAME || 'Participants',
+    serviceAccountEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '',
+    privateKey: (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+    webhookUrl: process.env.GOOGLE_SHEETS_WEBHOOK_URL || '',
+  },
 };
 
 export const hasCloudinary = Boolean(

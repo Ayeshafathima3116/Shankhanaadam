@@ -62,6 +62,7 @@ import {
   adminCreateGalleryItem,
   adminDeleteAnnouncement,
   adminDeleteGalleryItem,
+  adminGetBackupStatus,
   adminGetQueryById,
   adminGetRegistrationCounter,
   adminListAnnouncements,
@@ -73,6 +74,7 @@ import {
   adminMarkAttendance,
   adminPreviewExcelAttendance,
   adminReplyToQuery,
+  adminSyncAllBackups,
   adminUpdateAnnouncement,
   adminUpdateAttendance,
   adminUpdateEvent,
@@ -426,5 +428,9 @@ router.post(
   requireRole('Super Admin', 'Registration Admin'),
   adminMarkEmailBounce
 );
+
+// Triple-Storage Participant Backup Status & Manual Full Sync
+router.get('/backups/status', requireRole('Super Admin'), adminGetBackupStatus);
+router.post('/backups/sync', requireRole('Super Admin'), adminSyncAllBackups);
 
 export default router;

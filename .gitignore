@@ -5,6 +5,7 @@ frontend/.env
 backend/node_modules/
 backend/.env
 backend/uploads/
+backend/backups/
 deploy-ready/
 .env
 *.log

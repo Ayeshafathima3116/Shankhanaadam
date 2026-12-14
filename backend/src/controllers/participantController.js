@@ -21,6 +21,7 @@ import {
 import { generateNextParticipantId } from '../services/idGeneratorService.js';
 import { generateRegistrationPdfBuffer } from '../services/pdfService.js';
 import { sendBulkOrScheduledEmails } from '../services/emailService.js';
+import { enqueueParticipantBackup } from '../services/backupService.js';
 import {
   ensureParticipantQrPayload,
   generateQrDataUrl,
@@ -213,6 +214,9 @@ export const registerParticipant = asyncHandler(async (req, res) => {
     eventName: event.eventName,
     sentByName: 'System',
   }).catch(() => {});
+
+  // Non-blocking backup to JSON file & Google Sheets (with automatic retry queue)
+  enqueueParticipantBackup(participant);
 
   const pdfToken = createPdfDownloadToken(participant.participantId, 3600);
   const qrImageDataUrl = await generateQrDataUrl(qrCreds.qrPayload).catch(() => '');
