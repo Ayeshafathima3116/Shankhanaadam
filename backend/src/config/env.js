@@ -50,18 +50,16 @@ export const env = {
   ),
   certificateTemplatePath: path.join(SERVER_ROOT, 'assets', 'certificate-template.jpg'),
   backupsDir: path.join(SERVER_ROOT, 'backups'),
-  jsonBackupPath:
-    process.env.JSON_BACKUP_PATH ||
+  participantBackupJsonPath:
+    process.env.PARTICIPANT_BACKUP_JSON_PATH ||
     path.join(SERVER_ROOT, 'backups', 'participants-backup.json'),
-  backupRetryQueuePath: path.join(SERVER_ROOT, 'backups', 'backup-retry-queue.json'),
+  pendingBackupQueuePath: path.join(SERVER_ROOT, 'backups', 'pending-sync-queue.json'),
   googleSheets: {
-    spreadsheetId:
-      process.env.GOOGLE_SHEET_ID || '1F9bI9JK-F1s3WrjNjHlO44j5Q6oPbtsUiQykfuU300o',
-    sheetName: process.env.GOOGLE_SHEET_NAME || 'Participants',
-    serviceAccountEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '',
-    privateKey: (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
-    webhookUrl: process.env.GOOGLE_SHEETS_WEBHOOK_URL || '',
-    managedByAtlas: process.env.GOOGLE_SHEETS_MANAGED_BY_ATLAS === 'true',
+    spreadsheetId: String(process.env.GOOGLE_SHEETS_SPREADSHEET_ID || '').trim(),
+    tabName: String(process.env.GOOGLE_SHEETS_TAB_NAME || 'Participants').trim() || 'Participants',
+    clientEmail: String(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '').trim(),
+    privateKey: String(process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+    webhookUrl: String(process.env.GOOGLE_SHEETS_WEBHOOK_URL || '').trim(),
   },
 };
 

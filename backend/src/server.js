@@ -7,14 +7,13 @@ import {
   ensureDefaultEmailTemplates,
   processDueScheduledEmails,
 } from './services/emailService.js';
-import { processBackupRetryQueue } from './services/backupService.js';
+import { initBackupWorker } from './services/backupService.js';
 
 async function initDatabaseWithRetry() {
   try {
     await connectDB();
     await ensureDefaultScrollBannerItems();
     await ensureDefaultEmailTemplates();
-    processBackupRetryQueue().catch(() => {});
   } catch (err) {
     console.error('[DB] Initial MongoDB connection failed (retrying in 15s):', err?.message || err);
     setTimeout(() => {
@@ -27,7 +26,6 @@ async function bootstrap() {
   await fs.mkdir(env.participantUploadsDir, { recursive: true });
   await fs.mkdir(env.galleryUploadsDir, { recursive: true });
   await fs.mkdir(env.certificateUploadsDir, { recursive: true });
-  await fs.mkdir(env.backupsDir, { recursive: true });
 
   const app = createApp();
   const server = app.listen(env.port, () => {
@@ -41,8 +39,9 @@ async function bootstrap() {
 
   const emailScheduler = setInterval(() => {
     processDueScheduledEmails().catch(() => {});
-    processBackupRetryQueue().catch(() => {});
   }, 60_000);
+
+  const backupScheduler = await initBackupWorker();
 
   server.on('error', async (err) => {
     if (err.code === 'EADDRINUSE') {
@@ -59,6 +58,7 @@ async function bootstrap() {
   const shutdown = async (signal) => {
     console.log(`[Server] Received ${signal}. Shutting down gracefully...`);
     clearInterval(emailScheduler);
+    clearInterval(backupScheduler);
     server.close(async () => {
       await disconnectDB();
       process.exit(0);

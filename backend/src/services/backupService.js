@@ -1,8 +1,7 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { env } from '../config/env.js';
-import Participant from '../models/Participant.js';
 
 const SHEET_HEADERS = [
   'Participant ID',
@@ -20,103 +19,113 @@ const SHEET_HEADERS = [
   'District',
   'City',
   'Address',
-  'Experience Category',
+  'Experience Level',
   'Years of Experience',
   'Emergency Contact Name',
   'Emergency Contact Phone',
+  'Accommodation Need',
+  'Registration Category',
+  'Group Name',
   'Guardian Name',
+  'Travel Mode',
+  'Arrival Date',
   'Physically Fit',
-  'Own-Risk Declaration',
-  'Photo URL',
-  'QR Status',
+  'Own Risk Declaration',
   'Registration Status',
   'Registration Date',
+  'QR Status',
+  'Photo Storage',
+  'Photo Filename / URL',
+  'Backed Up At',
 ];
+
+const RETRY_DELAYS_MS = [5_000, 15_000, 45_000, 120_000, 300_000, 600_000];
 
 let jsonWriteChain = Promise.resolve();
 let queueWriteChain = Promise.resolve();
-let cachedGoogleToken = { token: '', expiresAt: 0 };
-let headerCheckedForSheet = false;
-let processingQueue = false;
+let retryTimer = null;
+let cachedToken = { accessToken: '', expiresAtMs: 0 };
+let sheetsHeaderEnsured = false;
+let missingSheetsConfigWarned = false;
 
-function withJsonLock(fn) {
-  const next = jsonWriteChain.then(fn, fn);
+function enqueueJsonWrite(task) {
+  const next = jsonWriteChain.then(task, task);
   jsonWriteChain = next.catch(() => {});
   return next;
 }
 
-function withQueueLock(fn) {
-  const next = queueWriteChain.then(fn, fn);
+function enqueueQueueWrite(task) {
+  const next = queueWriteChain.then(task, task);
   queueWriteChain = next.catch(() => {});
   return next;
 }
 
-async function atomicWriteJson(filePath, data) {
-  await fs.mkdir(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.tmp`;
+async function atomicWriteJson(targetPath, data) {
+  const dir = path.dirname(targetPath);
+  await fs.mkdir(dir, { recursive: true });
+  const tmpPath = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
   await fs.writeFile(tmpPath, JSON.stringify(data, null, 2), 'utf8');
-  await fs.rename(tmpPath, filePath);
+  await fs.rename(tmpPath, targetPath);
 }
 
-/**
- * Resolves the best accessible URL for a participant's uploaded photograph.
- * Prefers Cloudinary secure_url when available; falls back to the admin photo route.
- */
-export function resolveParticipantPhotoUrl(participant) {
-  if (participant?.photo?.url) {
-    return participant.photo.url;
+async function readJsonSafe(filePath, fallback) {
+  try {
+    const raw = await fs.readFile(filePath, 'utf8');
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
   }
-  if (participant?._id) {
-    const base = String(env.frontendUrl || 'https://shankhanaadham.com').replace(/\/+$/, '');
-    return `${base}/api/admin/participants/${participant._id}/photo`;
-  }
-  return '';
 }
 
-/**
- * Normalizes a Mongoose Participant document or lean object for JSON & Google Sheets backup.
- */
 export function serializeParticipantForBackup(participant) {
-  const dobIso = participant.dateOfBirth
-    ? new Date(participant.dateOfBirth).toISOString().slice(0, 10)
-    : '';
-  const regIso = participant.registrationDate
-    ? new Date(participant.registrationDate).toISOString()
-    : new Date().toISOString();
-
+  const p = participant?.toObject ? participant.toObject() : participant || {};
   return {
-    participantId: participant.participantId || '',
-    eventCode: participant.eventCode || '',
-    surname: participant.surname || '',
-    fullName: participant.fullName || '',
-    dateOfBirth: dobIso,
-    age: participant.age ?? '',
-    gender: participant.gender || '',
-    bloodGroup: participant.bloodGroup || '',
-    mobileNumber: participant.mobileNumber || '',
-    email: participant.email || '',
-    aadhaarMasked: participant.aadhaarMasked || '',
-    state: participant.state || '',
-    district: participant.district || '',
-    city: participant.city || '',
-    address: participant.address || '',
-    experienceLevel: participant.experienceLevel || '',
-    yearsOfExperience: participant.yearsOfExperience ?? 0,
-    emergencyContactName: participant.emergencyContactName || '',
-    emergencyContactPhone: participant.emergencyContactPhone || '',
-    guardianName: participant.guardianName || '',
-    physicallyFit: participant.physicallyFit || 'Yes',
-    ownRiskDeclaration: participant.ownRiskDeclaration || 'Yes',
-    photoUrl: resolveParticipantPhotoUrl(participant),
-    photoStorageType: participant.photo?.storageType || '',
-    qrStatus: participant.qrStatus || 'Active',
-    registrationStatus: participant.registrationStatus || 'Confirmed',
-    registrationDate: regIso,
+    participantId: p.participantId || '',
+    eventCode: p.eventCode || 'SN27',
+    surname: p.surname || '',
+    fullName: p.fullName || '',
+    dateOfBirth: p.dateOfBirth ? new Date(p.dateOfBirth).toISOString().slice(0, 10) : '',
+    age: Number(p.age || 0),
+    gender: p.gender || '',
+    bloodGroup: p.bloodGroup || '',
+    mobileNumber: p.mobileNumber || '',
+    email: p.email || '',
+    aadhaarMasked: p.aadhaarMasked || '',
+    state: p.state || '',
+    district: p.district || '',
+    city: p.city || '',
+    address: p.address || '',
+    experienceLevel: p.experienceLevel || '',
+    yearsOfExperience: Number(p.yearsOfExperience || 0),
+    emergencyContactName: p.emergencyContactName || '',
+    emergencyContactPhone: p.emergencyContactPhone || '',
+    accommodationNeed: p.accommodationNeed || 'Not Required',
+    registrationCategory: p.registrationCategory || 'Individual',
+    groupName: p.groupName || '',
+    guardianName: p.guardianName || '',
+    travelMode: p.travelMode || '',
+    arrivalDate: p.arrivalDate || '',
+    physicallyFit: p.physicallyFit || 'Yes',
+    ownRiskDeclaration: p.ownRiskDeclaration || 'Yes',
+    consentAccepted: Boolean(p.consentAccepted),
+    consentTimestamp: p.consentTimestamp ? new Date(p.consentTimestamp).toISOString() : '',
+    registrationStatus: p.registrationStatus || 'Confirmed',
+    registrationDate: p.registrationDate
+      ? new Date(p.registrationDate).toISOString()
+      : new Date().toISOString(),
+    qrStatus: p.qrStatus || 'Active',
+    photo: p.photo
+      ? {
+          storageType: p.photo.storageType || 'local',
+          filename: p.photo.filename || '',
+          url: p.photo.url || '',
+        }
+      : null,
     backedUpAt: new Date().toISOString(),
   };
 }
 
-function recordToSheetRow(record) {
+function toSheetRow(record) {
   return [
     record.participantId,
     record.eventCode,
@@ -137,52 +146,43 @@ function recordToSheetRow(record) {
     record.yearsOfExperience,
     record.emergencyContactName,
     record.emergencyContactPhone,
+    record.accommodationNeed,
+    record.registrationCategory,
+    record.groupName,
     record.guardianName,
+    record.travelMode,
+    record.arrivalDate,
     record.physicallyFit,
     record.ownRiskDeclaration,
-    record.photoUrl,
-    record.qrStatus,
     record.registrationStatus,
     record.registrationDate,
+    record.qrStatus,
+    record.photo?.storageType || '',
+    record.photo?.url || record.photo?.filename || '',
+    record.backedUpAt,
   ];
 }
 
-/**
- * Upserts a participant record into the structured JSON backup file atomically.
- */
-export async function upsertJsonBackupRecord(record) {
-  return withJsonLock(async () => {
-    let payload = {
-      event: 'Shankha Naadam 2027',
-      updatedAt: new Date().toISOString(),
+export async function upsertParticipantJsonBackup(record) {
+  return enqueueJsonWrite(async () => {
+    const current = await readJsonSafe(env.participantBackupJsonPath, {
+      updatedAt: null,
       totalRecords: 0,
-      participants: [],
-    };
-
-    try {
-      const raw = await fs.readFile(env.jsonBackupPath, 'utf8');
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.participants)) {
-        payload = parsed;
-      }
-    } catch {
-      // File does not exist yet or is empty; start fresh
-    }
-
-    const idx = payload.participants.findIndex(
-      (item) => item.participantId === record.participantId
-    );
+      records: [],
+    });
+    const records = Array.isArray(current?.records) ? current.records : [];
+    const idx = records.findIndex((item) => item.participantId === record.participantId);
     if (idx >= 0) {
-      payload.participants[idx] = record;
+      records[idx] = record;
     } else {
-      payload.participants.push(record);
+      records.push(record);
     }
 
-    payload.updatedAt = new Date().toISOString();
-    payload.totalRecords = payload.participants.length;
-
-    await atomicWriteJson(env.jsonBackupPath, payload);
-    return { totalRecords: payload.totalRecords };
+    await atomicWriteJson(env.participantBackupJsonPath, {
+      updatedAt: new Date().toISOString(),
+      totalRecords: records.length,
+      records,
+    });
   });
 }
 
@@ -195,24 +195,19 @@ function base64UrlEncode(input) {
 }
 
 async function getGoogleAccessToken() {
-  const now = Math.floor(Date.now() / 1000);
-  if (cachedGoogleToken.token && cachedGoogleToken.expiresAt - 60 > now) {
-    return cachedGoogleToken.token;
+  if (cachedToken.accessToken && Date.now() < cachedToken.expiresAtMs) {
+    return cachedToken.accessToken;
   }
 
-  const { serviceAccountEmail, privateKey } = env.googleSheets;
-  if (!serviceAccountEmail || !privateKey) {
-    throw new Error('Google Service Account credentials are not configured.');
-  }
-
+  const nowSec = Math.floor(Date.now() / 1000);
   const header = base64UrlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const claimSet = base64UrlEncode(
     JSON.stringify({
-      iss: serviceAccountEmail,
+      iss: env.googleSheets.clientEmail,
       scope: 'https://www.googleapis.com/auth/spreadsheets',
       aud: 'https://oauth2.googleapis.com/token',
-      exp: now + 3600,
-      iat: now,
+      exp: nowSec + 3600,
+      iat: nowSec,
     })
   );
 
@@ -220,323 +215,270 @@ async function getGoogleAccessToken() {
   const signer = crypto.createSign('RSA-SHA256');
   signer.update(unsignedJwt);
   signer.end();
-  const signature = base64UrlEncode(signer.sign(privateKey));
-  const assertion = `${unsignedJwt}.${signature}`;
+  const signature = signer
+    .sign(env.googleSheets.privateKey)
+    .toString('base64')
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/g, '');
 
-  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+  const assertion = `${unsignedJwt}.${signature}`;
+  const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
       assertion,
-    }),
+    }).toString(),
   });
 
-  const tokenJson = await tokenRes.json().catch(() => ({}));
-  if (!tokenRes.ok || !tokenJson.access_token) {
-    throw new Error(
-      `Google OAuth token exchange failed (${tokenRes.status}): ${tokenJson.error_description || tokenJson.error || 'Unknown error'}`
-    );
+  if (!response.ok) {
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Google OAuth token error (${response.status}): ${errText}`);
   }
 
-  cachedGoogleToken = {
-    token: tokenJson.access_token,
-    expiresAt: now + Number(tokenJson.expires_in || 3600),
+  const data = await response.json();
+  cachedToken = {
+    accessToken: data.access_token,
+    expiresAtMs: Date.now() + Math.max(60, Number(data.expires_in || 3600) - 300) * 1000,
   };
-  return cachedGoogleToken.token;
+  return cachedToken.accessToken;
 }
 
-async function ensureSheetHeaderRow(accessToken, spreadsheetId, sheetName) {
-  if (headerCheckedForSheet) return;
-  const range = encodeURIComponent(`${sheetName}!A1:Z1`);
-  const getRes = await fetch(
-    `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}`,
-    { headers: { Authorization: `Bearer ${accessToken}` } }
-  );
+async function ensureSheetHeaderRow(accessToken) {
+  if (sheetsHeaderEnsured) return;
 
-  if (!getRes.ok) {
-    const errText = await getRes.text().catch(() => '');
-    throw new Error(`Google Sheets header check failed (${getRes.status}): ${errText}`);
+  const { spreadsheetId, tabName } = env.googleSheets;
+  const headerRange = encodeURIComponent(`${tabName}!A1:AG1`);
+  const getUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+    spreadsheetId
+  )}/values/${headerRange}`;
+
+  const checkRes = await fetch(getUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (!checkRes.ok) {
+    const errText = await checkRes.text().catch(() => '');
+    throw new Error(`Google Sheets header check failed (${checkRes.status}): ${errText}`);
   }
 
-  const getJson = await getRes.json().catch(() => ({}));
-  const existingRow = Array.isArray(getJson.values) ? getJson.values[0] : null;
-  if (!existingRow || existingRow.length === 0) {
-    const putRes = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueInputOption=RAW`,
-      {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ values: [SHEET_HEADERS] }),
-      }
-    );
-    if (!putRes.ok) {
-      const errText = await putRes.text().catch(() => '');
-      throw new Error(`Google Sheets header write failed (${putRes.status}): ${errText}`);
+  const existing = await checkRes.json();
+  const hasHeaders = Array.isArray(existing.values) && existing.values[0]?.length > 0;
+  if (!hasHeaders) {
+    const putUrl = `${getUrl}?valueInputOption=RAW`;
+    const writeRes = await fetch(putUrl, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ values: [SHEET_HEADERS] }),
+    });
+    if (!writeRes.ok) {
+      const errText = await writeRes.text().catch(() => '');
+      throw new Error(`Google Sheets header write failed (${writeRes.status}): ${errText}`);
     }
   }
-  headerCheckedForSheet = true;
+
+  sheetsHeaderEnsured = true;
 }
 
 export function isGoogleSheetsConfigured() {
-  const { spreadsheetId, serviceAccountEmail, privateKey, webhookUrl } = env.googleSheets;
   return Boolean(
-    webhookUrl || (spreadsheetId && serviceAccountEmail && privateKey)
+    env.googleSheets.webhookUrl ||
+      (env.googleSheets.spreadsheetId &&
+        env.googleSheets.clientEmail &&
+        env.googleSheets.privateKey)
   );
 }
 
-/**
- * Appends a single participant record to Google Sheets via either Service Account API v4
- * or an Apps Script Web App webhook.
- */
-export async function appendRecordToGoogleSheet(record) {
-  const { spreadsheetId, sheetName, serviceAccountEmail, privateKey, webhookUrl } =
-    env.googleSheets;
-  const row = recordToSheetRow(record);
-
-  if (serviceAccountEmail && privateKey && spreadsheetId) {
-    const accessToken = await getGoogleAccessToken();
-    await ensureSheetHeaderRow(accessToken, spreadsheetId, sheetName);
-
-    const appendRange = encodeURIComponent(`${sheetName}!A1`);
-    const appendRes = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${appendRange}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
-      {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ values: [row] }),
-      }
-    );
-
-    if (!appendRes.ok) {
-      const errText = await appendRes.text().catch(() => '');
-      throw new Error(`Google Sheets append failed (${appendRes.status}): ${errText}`);
-    }
-    return { mode: 'service_account' };
-  }
-
-  if (webhookUrl) {
-    const hookRes = await fetch(webhookUrl, {
+export async function appendParticipantToGoogleSheets(record) {
+  if (env.googleSheets.webhookUrl) {
+    const res = await fetch(env.googleSheets.webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        spreadsheetId,
-        sheetName,
-        headers: SHEET_HEADERS,
-        row,
-        record,
-      }),
+      body: JSON.stringify({ headers: SHEET_HEADERS, row: toSheetRow(record), record }),
     });
-
-    if (!hookRes.ok) {
-      const errText = await hookRes.text().catch(() => '');
-      throw new Error(`Google Sheets webhook failed (${hookRes.status}): ${errText}`);
+    if (!res.ok) {
+      const text = await res.text().catch(() => '');
+      throw new Error(`Google Sheets webhook failed (${res.status}): ${text}`);
     }
-    return { mode: 'webhook' };
+    return { skipped: false, mode: 'webhook' };
   }
 
-  throw new Error(
-    'Google Sheets sync is not configured (set GOOGLE_SHEETS_WEBHOOK_URL or GOOGLE_SERVICE_ACCOUNT_EMAIL + GOOGLE_PRIVATE_KEY).'
-  );
-}
-
-async function readRetryQueue() {
-  try {
-    const raw = await fs.readFile(env.backupRetryQueuePath, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-async function upsertRetryQueueItem(item) {
-  return withQueueLock(async () => {
-    const queue = await readRetryQueue();
-    const idx = queue.findIndex((q) => q.participantId === item.participantId);
-    if (idx >= 0) {
-      queue[idx] = item;
-    } else {
-      queue.push(item);
-    }
-    await atomicWriteJson(env.backupRetryQueuePath, queue);
-  });
-}
-
-async function removeRetryQueueItem(participantId) {
-  return withQueueLock(async () => {
-    const queue = await readRetryQueue();
-    const filtered = queue.filter((q) => q.participantId !== participantId);
-    if (filtered.length !== queue.length) {
-      await atomicWriteJson(env.backupRetryQueuePath, filtered);
-    }
-  });
-}
-
-function nextRetryTimestampMs(attempts) {
-  const delaysMs = [10_000, 30_000, 120_000, 300_000, 600_000];
-  const delay = delaysMs[Math.min(attempts, delaysMs.length - 1)];
-  return Date.now() + delay;
-}
-
-/**
- * Attempts to sync a serialized participant record to JSON and Google Sheets.
- * Returns status flags; any failure is queued for automatic background retry.
- */
-export async function syncParticipantBackups(record, { needJson = true, needSheets = true } = {}, attempts = 0) {
-  let jsonOk = !needJson;
-  let sheetsOk = !needSheets;
-  const errors = [];
-
-  if (needJson) {
-    try {
-      await upsertJsonBackupRecord(record);
-      jsonOk = true;
-    } catch (err) {
-      errors.push(`JSON: ${err.message}`);
-      console.error(`[Backup] JSON backup failed for ${record.participantId}:`, err.message);
-    }
-  }
-
-  if (needSheets) {
-    try {
-      await appendRecordToGoogleSheet(record);
-      sheetsOk = true;
-    } catch (err) {
-      errors.push(`Sheets: ${err.message}`);
-      console.warn(`[Backup] Google Sheets backup failed for ${record.participantId}:`, err.message);
-    }
-  }
-
-  if (!jsonOk || !sheetsOk) {
-    const nextAttempts = attempts + 1;
-    await upsertRetryQueueItem({
-      participantId: record.participantId,
-      record,
-      needJson: !jsonOk,
-      needSheets: !sheetsOk,
-      attempts: nextAttempts,
-      nextRetryAt: nextRetryTimestampMs(nextAttempts),
-      lastError: errors.join(' | '),
-      updatedAt: new Date().toISOString(),
-    });
-  } else {
-    await removeRetryQueueItem(record.participantId);
-  }
-
-  return { jsonOk, sheetsOk, errors };
-}
-
-/**
- * Non-blocking fire-and-forget entry point called right after MongoDB registration save.
- * Never throws or delays the participant's confirmation PDF response.
- */
-export function enqueueParticipantBackup(participant) {
-  const record = serializeParticipantForBackup(participant);
-  const needSheets = !env.googleSheets.managedByAtlas;
-  setImmediate(() => {
-    syncParticipantBackups(record, { needJson: true, needSheets }).catch((err) => {
-      console.error('[Backup] Unexpected backup error:', err?.message || err);
-    });
-  });
-}
-
-/**
- * Processes due items in the persistent retry queue (called on startup and interval).
- */
-export async function processBackupRetryQueue() {
-  if (processingQueue) return;
-  processingQueue = true;
-  try {
-    const queue = await readRetryQueue();
-    if (queue.length === 0) return;
-
-    const now = Date.now();
-    for (const item of queue) {
-      if (item.nextRetryAt && item.nextRetryAt > now) continue;
-      if (item.needSheets && !item.needJson && !isGoogleSheetsConfigured()) continue;
-      await syncParticipantBackups(
-        item.record,
-        { needJson: item.needJson, needSheets: item.needSheets },
-        item.attempts || 0
+  if (
+    !env.googleSheets.spreadsheetId ||
+    !env.googleSheets.clientEmail ||
+    !env.googleSheets.privateKey
+  ) {
+    if (!missingSheetsConfigWarned) {
+      missingSheetsConfigWarned = true;
+      console.warn(
+        '[Backup] Google Sheets sync skipped: set GOOGLE_SHEETS_SPREADSHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, and GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY (or GOOGLE_SHEETS_WEBHOOK_URL) in backend/.env to enable.'
       );
     }
-  } catch (err) {
-    console.warn('[Backup] Retry queue sweep failed:', err?.message || err);
-  } finally {
-    processingQueue = false;
+    return { skipped: true };
   }
-}
 
-/**
- * Full backfill/re-sync of all MongoDB participants to JSON backup and (if configured) Google Sheets.
- */
-export async function syncAllParticipantsToBackups() {
-  const participants = await Participant.find({}).sort({ registrationDate: 1 }).lean();
-  const records = participants.map(serializeParticipantForBackup);
+  const accessToken = await getGoogleAccessToken();
+  await ensureSheetHeaderRow(accessToken);
 
-  await withJsonLock(async () => {
-    await atomicWriteJson(env.jsonBackupPath, {
-      event: 'Shankha Naadam 2027',
-      updatedAt: new Date().toISOString(),
-      totalRecords: records.length,
-      participants: records,
-    });
+  const range = encodeURIComponent(`${env.googleSheets.tabName}!A:AG`);
+  const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+    env.googleSheets.spreadsheetId
+  )}/values/${range}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
+
+  const res = await fetch(appendUrl, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ values: [toSheetRow(record)] }),
   });
 
-  let sheetsSynced = 0;
-  let sheetsFailed = 0;
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`Google Sheets append failed (${res.status}): ${text}`);
+  }
 
-  if (isGoogleSheetsConfigured()) {
-    for (const rec of records) {
-      try {
-        await appendRecordToGoogleSheet(rec);
-        sheetsSynced += 1;
-      } catch {
-        sheetsFailed += 1;
+  return { skipped: false, mode: 'api' };
+}
+
+async function addPendingSyncTask(target, record, errorMessage) {
+  await enqueueQueueWrite(async () => {
+    const queue = await readJsonSafe(env.pendingBackupQueuePath, []);
+    const items = Array.isArray(queue) ? queue : [];
+    const existingIdx = items.findIndex(
+      (item) => item.target === target && item.record?.participantId === record.participantId
+    );
+    const entry = {
+      target,
+      record,
+      attempts: 1,
+      nextRetryAt: Date.now() + RETRY_DELAYS_MS[0],
+      lastError: errorMessage,
+      updatedAt: new Date().toISOString(),
+    };
+    if (existingIdx >= 0) {
+      items[existingIdx] = entry;
+    } else {
+      items.push(entry);
+    }
+    await atomicWriteJson(env.pendingBackupQueuePath, items);
+  });
+  scheduleNextRetrySweep(RETRY_DELAYS_MS[0]);
+}
+
+function scheduleNextRetrySweep(delayMs = RETRY_DELAYS_MS[0]) {
+  if (retryTimer) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    processPendingBackupQueue().catch((err) => {
+      console.error('[Backup] Retry sweep failed:', err?.message || err);
+    });
+  }, delayMs);
+}
+
+export async function processPendingBackupQueue() {
+  const pending = await enqueueQueueWrite(async () => {
+    const data = await readJsonSafe(env.pendingBackupQueuePath, []);
+    return Array.isArray(data) ? data : [];
+  });
+
+  if (pending.length === 0) return { processed: 0, remaining: 0 };
+
+  const now = Date.now();
+  const nextQueue = [];
+  let nextSoonestDelay = null;
+
+  for (const item of pending) {
+    if (item.nextRetryAt && item.nextRetryAt > now) {
+      nextQueue.push(item);
+      const waitMs = item.nextRetryAt - now;
+      if (nextSoonestDelay === null || waitMs < nextSoonestDelay) {
+        nextSoonestDelay = waitMs;
+      }
+      continue;
+    }
+
+    try {
+      if (item.target === 'json') {
+        await upsertParticipantJsonBackup(item.record);
+      } else if (item.target === 'google_sheets') {
+        await appendParticipantToGoogleSheets(item.record);
+      }
+      console.log(
+        `[Backup] Retry succeeded for ${item.target} (${item.record?.participantId}).`
+      );
+    } catch (err) {
+      const nextAttempts = Number(item.attempts || 0) + 1;
+      if (nextAttempts <= RETRY_DELAYS_MS.length) {
+        const delayMs = RETRY_DELAYS_MS[Math.min(nextAttempts - 1, RETRY_DELAYS_MS.length - 1)];
+        nextQueue.push({
+          ...item,
+          attempts: nextAttempts,
+          nextRetryAt: Date.now() + delayMs,
+          lastError: err?.message || String(err),
+          updatedAt: new Date().toISOString(),
+        });
+        if (nextSoonestDelay === null || delayMs < nextSoonestDelay) {
+          nextSoonestDelay = delayMs;
+        }
+      } else {
+        console.error(
+          `[Backup] Exhausted ${RETRY_DELAYS_MS.length} retries for ${item.target} (${item.record?.participantId}):`,
+          err?.message || err
+        );
       }
     }
   }
 
-  return {
-    totalMongoRecords: records.length,
-    jsonBackupPath: env.jsonBackupPath,
-    googleSheetsConfigured: isGoogleSheetsConfigured(),
-    sheetsSynced,
-    sheetsFailed,
-  };
-}
+  await enqueueQueueWrite(async () => {
+    await atomicWriteJson(env.pendingBackupQueuePath, nextQueue);
+  });
 
-export async function getBackupStatusSummary() {
-  const [mongoCount, queue] = await Promise.all([
-    Participant.countDocuments({}),
-    readRetryQueue(),
-  ]);
-
-  let jsonCount = 0;
-  let jsonUpdatedAt = null;
-  try {
-    const raw = await fs.readFile(env.jsonBackupPath, 'utf8');
-    const parsed = JSON.parse(raw);
-    jsonCount = Array.isArray(parsed?.participants) ? parsed.participants.length : 0;
-    jsonUpdatedAt = parsed?.updatedAt || null;
-  } catch {
-    // Not created yet
+  if (nextSoonestDelay !== null) {
+    scheduleNextRetrySweep(Math.max(5_000, nextSoonestDelay));
   }
 
-  return {
-    mongoCount,
-    jsonCount,
-    jsonUpdatedAt,
-    jsonBackupPath: env.jsonBackupPath,
-    googleSheetsConfigured: isGoogleSheetsConfigured(),
-    spreadsheetId: env.googleSheets.spreadsheetId,
-    pendingRetries: queue.length,
-  };
+  return { processed: pending.length - nextQueue.length, remaining: nextQueue.length };
+}
+
+/**
+ * Triggers non-blocking JSON and Google Sheets backups after MongoDB registration succeeds.
+ * Failures are queued and retried automatically without impacting registration or PDF delivery.
+ */
+export function backupParticipantRecord(participant) {
+  const record = serializeParticipantForBackup(participant);
+
+  setImmediate(async () => {
+    const [jsonRes, sheetsRes] = await Promise.allSettled([
+      upsertParticipantJsonBackup(record),
+      appendParticipantToGoogleSheets(record),
+    ]);
+
+    if (jsonRes.status === 'rejected') {
+      const msg = jsonRes.reason?.message || String(jsonRes.reason);
+      console.error(`[Backup] JSON backup failed for ${record.participantId}:`, msg);
+      await addPendingSyncTask('json', record, msg).catch(() => {});
+    }
+
+    if (sheetsRes.status === 'rejected') {
+      const msg = sheetsRes.reason?.message || String(sheetsRes.reason);
+      console.error(`[Backup] Google Sheets sync failed for ${record.participantId}:`, msg);
+      await addPendingSyncTask('google_sheets', record, msg).catch(() => {});
+    }
+  });
+}
+
+export async function initBackupWorker() {
+  await fs.mkdir(env.backupsDir, { recursive: true });
+  await processPendingBackupQueue().catch((err) => {
+    console.warn('[Backup] Initial retry check warning:', err?.message || err);
+  });
+  const interval = setInterval(() => {
+    processPendingBackupQueue().catch(() => {});
+  }, 300_000);
+  return interval;
 }
