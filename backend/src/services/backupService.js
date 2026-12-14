@@ -505,3 +505,37 @@ export const appendRecordToGoogleSheet = appendParticipantToGoogleSheets;
 export const enqueueParticipantBackup = backupParticipantRecord;
 export const processBackupRetryQueue = processPendingBackupQueue;
 
+export function resolveParticipantPhotoUrl(participant) {
+  return participant?.photo?.url || participant?.photo?.filename || '';
+}
+
+export async function syncParticipantBackups(
+  record,
+  { needJson = true, needSheets = true } = {}
+) {
+  const normalized = record?.participantId && !record?.backedUpAt
+    ? serializeParticipantForBackup(record)
+    : record;
+  if (needJson) await upsertParticipantJsonBackup(normalized);
+  if (needSheets) await appendParticipantToGoogleSheets(normalized);
+  return { ok: true };
+}
+
+export async function syncAllParticipantsToBackups() {
+  const { default: Participant } = await import('../models/Participant.js');
+  const list = await Participant.find({}).sort({ participantId: 1 }).lean();
+  let jsonSynced = 0;
+  let sheetsSynced = 0;
+  for (const p of list) {
+    const rec = serializeParticipantForBackup(p);
+    await upsertParticipantJsonBackup(rec);
+    jsonSynced += 1;
+    if (isGoogleSheetsConfigured()) {
+      await appendParticipantToGoogleSheets(rec);
+      sheetsSynced += 1;
+    }
+  }
+  return { total: list.length, jsonSynced, sheetsSynced };
+}
+
+
