@@ -439,8 +439,9 @@ export async function syncParticipantBackups(record, { needJson = true, needShee
  */
 export function enqueueParticipantBackup(participant) {
   const record = serializeParticipantForBackup(participant);
+  const needSheets = !env.googleSheets.managedByAtlas;
   setImmediate(() => {
-    syncParticipantBackups(record).catch((err) => {
+    syncParticipantBackups(record, { needJson: true, needSheets }).catch((err) => {
       console.error('[Backup] Unexpected backup error:', err?.message || err);
     });
   });

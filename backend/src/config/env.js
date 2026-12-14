@@ -61,6 +61,7 @@ export const env = {
     serviceAccountEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || '',
     privateKey: (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
     webhookUrl: process.env.GOOGLE_SHEETS_WEBHOOK_URL || '',
+    managedByAtlas: process.env.GOOGLE_SHEETS_MANAGED_BY_ATLAS === 'true',
   },
 };
 
