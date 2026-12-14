@@ -4,6 +4,7 @@ import {
   Menu,
   X,
   Calendar,
+  CalendarCheck,
   MapPin,
   Sparkles,
   UserRound,
@@ -30,6 +31,7 @@ const NAVBAR_ITEMS = NAV_LINKS.filter((item) => item.to !== '/admin/login');
 
 const MOBILE_EXTRA_ITEMS = [
   { key: 'footer.participantPortal', defaultLabel: 'Participant Portal', to: '/participant-portal' },
+  { key: 'nav.attendance', defaultLabel: 'Attendance', to: '/attendance' },
 ];
 
 function isNavItemActive(itemTo, pathname) {
@@ -130,6 +132,15 @@ export default function Navbar() {
           {/* Right Utility & CTA Cluster: Language, Admin Login, Register Now */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguageSelector variant="desktop" />
+
+            <Link
+              to="/attendance"
+              title="Attendance Check-In"
+              className="hidden items-center gap-1 rounded-full border border-[#C49B43]/45 bg-[#E8D5B5]/45 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#71352D] transition-colors duration-200 hover:border-[#8A5A2A] hover:bg-[#E8D5B5] sm:inline-flex"
+            >
+              <CalendarCheck className="h-3.5 w-3.5 shrink-0 text-[#8A5A2A]" aria-hidden="true" />
+              <span className="hidden xl:inline">{t('nav.attendance', { defaultValue: 'Attendance' })}</span>
+            </Link>
 
             <Link
               to="/admin/login"

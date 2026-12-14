@@ -97,9 +97,15 @@ export default function AdminLoginPage() {
     });
   }, []);
 
+  const redirectParam = new URLSearchParams(location.search).get('redirect') || '';
+  const safeRedirectTarget =
+    redirectParam.startsWith('/') && !redirectParam.startsWith('//')
+      ? redirectParam
+      : '/admin';
+
   useEffect(() => {
     if (getAdminToken()) {
-      navigate('/admin', { replace: true });
+      navigate(safeRedirectTarget, { replace: true });
       return undefined;
     }
     const params = new URLSearchParams(location.search);
@@ -193,7 +199,7 @@ export default function AdminLoginPage() {
       );
 
       redirectTimerRef.current = setTimeout(() => {
-        navigate('/admin', { replace: true });
+        navigate(safeRedirectTarget, { replace: true });
       }, 950);
     } catch (err) {
       triggerShake();

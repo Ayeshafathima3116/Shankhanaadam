@@ -27,6 +27,7 @@ import VerifyCertificatePage from './pages/VerifyCertificatePage';
 import ParticipantPortalPage from './pages/ParticipantPortalPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import AttendancePortalPage from './pages/AttendancePortalPage';
 
 function AdminIdleSessionMonitor() {
   return null;
@@ -64,6 +65,7 @@ export default function App() {
             <Route path="/participant-portal" element={<ParticipantPortalPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
             <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/attendance" element={<AttendancePortalPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>

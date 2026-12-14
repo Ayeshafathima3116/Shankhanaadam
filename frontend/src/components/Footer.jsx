@@ -247,6 +247,12 @@ export default function Footer() {
                 {t('footer.verifyCertificate')}
               </Link>
               <Link
+                to="/attendance"
+                className="transition-colors hover:text-[#E0BE71]"
+              >
+                {t('nav.attendance', { defaultValue: 'Attendance' })}
+              </Link>
+              <Link
                 to="/admin/login"
                 className="transition-colors hover:text-[#E0BE71]"
               >
