@@ -4,7 +4,9 @@ import {
   Download,
   FileSpreadsheet,
   GitMerge,
+  Hash,
   Loader2,
+  RotateCcw,
   Save,
   Settings2,
   ShieldAlert,
@@ -12,11 +14,22 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
+  adminGetRegistrationCounterApi,
   adminListParticipants,
   adminMergeParticipantsApi,
   adminUpdateEventApi,
   adminUpdateParticipant,
+  adminUpdateRegistrationCounterApi,
 } from '../../services/api';
+
+function formatNextIdPreview(eventCode = 'SN27', currentSeq = 0) {
+  const num = Number(currentSeq) + 1;
+  if (!Number.isInteger(num) || num < 1 || num > 26000) return 'INVALID';
+  const blockIdx = Math.floor((num - 1) / 1000);
+  const withinBlock = ((num - 1) % 1000) + 1;
+  const letter = String.fromCharCode(65 + blockIdx);
+  return `${String(eventCode || 'SN27').toUpperCase()}-${letter}${String(withinBlock).padStart(4, '0')}`;
+}
 
 function toDateInput(val) {
   if (!val) return '';
@@ -41,6 +54,10 @@ export default function RegistrationManagementPanel({
   const [mergeForm, setMergeForm] = useState({ primaryId: '', duplicateId: '', reason: '' });
   const [merging, setMerging] = useState(false);
   const [includeSensitive, setIncludeSensitive] = useState(false);
+  const [counterInfo, setCounterInfo] = useState(null);
+  const [counterInput, setCounterInput] = useState('0');
+  const [loadingCounter, setLoadingCounter] = useState(false);
+  const [savingCounter, setSavingCounter] = useState(false);
 
   const [config, setConfig] = useState({
     registrationEnabled: true,
@@ -81,9 +98,66 @@ export default function RegistrationManagementPanel({
     }
   };
 
+  const loadRegistrationCounter = async (code) => {
+    const targetCode = String(code || activeEvent?.eventCode || 'SN27').toUpperCase();
+    setLoadingCounter(true);
+    try {
+      const res = await adminGetRegistrationCounterApi(targetCode);
+      if (res?.data) {
+        setCounterInfo(res.data);
+        setCounterInput(String(res.data.currentSeq ?? 0));
+      }
+    } catch (err) {
+      onAuthError(err);
+    } finally {
+      setLoadingCounter(false);
+    }
+  };
+
   useEffect(() => {
     loadPendingRegistrations();
   }, []);
+
+  useEffect(() => {
+    loadRegistrationCounter(activeEvent?.eventCode || 'SN27');
+  }, [activeEvent?.eventCode]);
+
+  const handleUpdateCounter = async (targetSeq) => {
+    const numericSeq = Number(targetSeq);
+    if (!Number.isInteger(numericSeq) || numericSeq < 0 || numericSeq >= 26000) {
+      onToast(
+        t('admin.registrations.counterInvalidToast', {
+          defaultValue: 'Counter sequence must be a whole number between 0 and 25999.',
+        }),
+        'error'
+      );
+      return;
+    }
+    setSavingCounter(true);
+    try {
+      const res = await adminUpdateRegistrationCounterApi({
+        eventCode: activeEvent?.eventCode || 'SN27',
+        seq: numericSeq,
+      });
+      if (res?.data) {
+        setCounterInfo(res.data);
+        setCounterInput(String(res.data.currentSeq ?? numericSeq));
+        onToast(
+          t('admin.registrations.counterUpdatedToast', {
+            seq: res.data.currentSeq,
+            nextId: res.data.nextParticipantId,
+            defaultValue: `Registration ID counter set to ${res.data.currentSeq} (Next ID: ${res.data.nextParticipantId}).`,
+          }),
+          'success'
+        );
+      }
+    } catch (err) {
+      onAuthError(err);
+      onToast(err.message || 'Unable to update registration ID counter.', 'error');
+    } finally {
+      setSavingCounter(false);
+    }
+  };
 
   const handleSaveConfig = async (e) => {
     e.preventDefault();
@@ -328,6 +402,114 @@ export default function RegistrationManagementPanel({
         )}
       </form>
 
+      {/* Registration ID Counter & Sequence Control */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
+        <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8D5B5] pb-3">
+          <div className="flex items-center gap-2">
+            <Hash className="h-4 w-4 text-[#71352D]" />
+            <div>
+              <h2 className="font-display text-base font-bold text-[#361E13]">
+                {t('admin.registrations.counterTitle', {
+                  defaultValue: 'Registration ID Sequence & Counter',
+                })}
+              </h2>
+              <p className="text-[11px] text-[#4D2B1B]/75">
+                {t('admin.registrations.counterSubtitle', {
+                  defaultValue:
+                    'View the live Application/Registration ID sequence, reset it back to the start, or set a custom starting count.',
+                })}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={savingCounter || loadingCounter}
+            onClick={() => handleUpdateCounter(0)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#71352D]/35 bg-[#F7F1E5] px-4 py-1.5 text-xs font-bold text-[#71352D] transition hover:bg-[#71352D] hover:text-[#F7F1E5] disabled:opacity-60"
+          >
+            {savingCounter ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <RotateCcw className="h-3.5 w-3.5" />
+            )}
+            <span>
+              {t('admin.registrations.resetCounterBtn', {
+                defaultValue: 'Reset ID Counter to Start (0)',
+              })}
+            </span>
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.currentSeqLabel', { defaultValue: 'Current Counter Count' })}
+            </p>
+            <p className="mt-1 font-display text-2xl font-bold text-[#361E13]">
+              {loadingCounter ? '—' : counterInfo?.currentSeq ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#C49B43]/50 bg-gradient-to-br from-[#FBF6ED] to-white p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.nextIdLabel', { defaultValue: 'Next Registration ID' })}
+            </p>
+            <p className="mt-1 font-display text-xl font-bold text-[#71352D]">
+              {loadingCounter
+                ? '—'
+                : counterInfo?.nextParticipantId ||
+                  formatNextIdPreview(activeEvent?.eventCode || 'SN27', 0)}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.totalRegLabel', {
+                defaultValue: 'Registered Participants',
+              })}
+            </p>
+            <p className="mt-1 font-display text-2xl font-bold text-[#361E13]">
+              {loadingCounter ? '—' : counterInfo?.totalParticipants ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.setSeqLabel', {
+                defaultValue: 'Update Counter Count',
+              })}
+            </label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                max="25999"
+                value={counterInput}
+                onChange={(e) => setCounterInput(e.target.value)}
+                className="w-full rounded-lg border border-[#C49B43]/50 bg-white px-2.5 py-1.5 text-xs font-bold text-[#361E13]"
+              />
+              <button
+                type="button"
+                disabled={savingCounter || loadingCounter}
+                onClick={() => handleUpdateCounter(counterInput)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#71352D] to-[#8A5A2A] px-3.5 py-1.5 text-[11px] font-bold text-[#F7F1E5] shadow-sm hover:brightness-110 disabled:opacity-60"
+              >
+                <Save className="h-3 w-3" />
+                <span>{t('admin.registrations.updateCounterBtn', { defaultValue: 'Update' })}</span>
+              </button>
+            </div>
+            <p className="mt-1 text-[10px] text-[#4D2B1B]/75">
+              Next ID will be:{' '}
+              <strong className="text-[#71352D]">
+                {formatNextIdPreview(activeEvent?.eventCode || 'SN27', Number(counterInput))}
+              </strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Pending / Incomplete Approval Queue + Controlled Duplicate Merge */}
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card lg:col-span-7">
@@ -438,6 +620,114 @@ export default function RegistrationManagementPanel({
             </button>
           </div>
         </form>
+
+      {/* Registration ID Counter & Sequence Control */}
+      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
+        <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" />
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8D5B5] pb-3">
+          <div className="flex items-center gap-2">
+            <Hash className="h-4 w-4 text-[#71352D]" />
+            <div>
+              <h2 className="font-display text-base font-bold text-[#361E13]">
+                {t('admin.registrations.counterTitle', {
+                  defaultValue: 'Registration ID Sequence & Counter',
+                })}
+              </h2>
+              <p className="text-[11px] text-[#4D2B1B]/75">
+                {t('admin.registrations.counterSubtitle', {
+                  defaultValue:
+                    'View the live Application/Registration ID sequence, reset it back to the start, or set a custom starting count.',
+                })}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={savingCounter || loadingCounter}
+            onClick={() => handleUpdateCounter(0)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#71352D]/35 bg-[#F7F1E5] px-4 py-1.5 text-xs font-bold text-[#71352D] transition hover:bg-[#71352D] hover:text-[#F7F1E5] disabled:opacity-60"
+          >
+            {savingCounter ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <RotateCcw className="h-3.5 w-3.5" />
+            )}
+            <span>
+              {t('admin.registrations.resetCounterBtn', {
+                defaultValue: 'Reset ID Counter to Start (0)',
+              })}
+            </span>
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.currentSeqLabel', { defaultValue: 'Current Counter Count' })}
+            </p>
+            <p className="mt-1 font-display text-2xl font-bold text-[#361E13]">
+              {loadingCounter ? '—' : counterInfo?.currentSeq ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#C49B43]/50 bg-gradient-to-br from-[#FBF6ED] to-white p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.nextIdLabel', { defaultValue: 'Next Registration ID' })}
+            </p>
+            <p className="mt-1 font-display text-xl font-bold text-[#71352D]">
+              {loadingCounter
+                ? '—'
+                : counterInfo?.nextParticipantId ||
+                  formatNextIdPreview(activeEvent?.eventCode || 'SN27', 0)}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.totalRegLabel', {
+                defaultValue: 'Registered Participants',
+              })}
+            </p>
+            <p className="mt-1 font-display text-2xl font-bold text-[#361E13]">
+              {loadingCounter ? '—' : counterInfo?.totalParticipants ?? 0}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] p-3.5">
+            <label className="block text-[10px] font-bold uppercase tracking-wider text-[#8A5A2A]">
+              {t('admin.registrations.setSeqLabel', {
+                defaultValue: 'Update Counter Count',
+              })}
+            </label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                max="25999"
+                value={counterInput}
+                onChange={(e) => setCounterInput(e.target.value)}
+                className="w-full rounded-lg border border-[#C49B43]/50 bg-white px-2.5 py-1.5 text-xs font-bold text-[#361E13]"
+              />
+              <button
+                type="button"
+                disabled={savingCounter || loadingCounter}
+                onClick={() => handleUpdateCounter(counterInput)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#71352D] to-[#8A5A2A] px-3.5 py-1.5 text-[11px] font-bold text-[#F7F1E5] shadow-sm hover:brightness-110 disabled:opacity-60"
+              >
+                <Save className="h-3 w-3" />
+                <span>{t('admin.registrations.updateCounterBtn', { defaultValue: 'Update' })}</span>
+              </button>
+            </div>
+            <p className="mt-1 text-[10px] text-[#4D2B1B]/75">
+              Next ID will be:{' '}
+              <strong className="text-[#71352D]">
+                {formatNextIdPreview(activeEvent?.eventCode || 'SN27', Number(counterInput))}
+              </strong>
+            </p>
+          </div>
+        </div>
+      </div>
       </div>
 
       {/* Section G: Excel & CSV Reports Export Center */}

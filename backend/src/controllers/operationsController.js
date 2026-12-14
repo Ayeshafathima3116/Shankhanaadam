@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import Event from '../models/Event.js';
+import Counter from '../models/Counter.js';
 import Participant from '../models/Participant.js';
 import Attendance from '../models/Attendance.js';
 import Certificate from '../models/Certificate.js';
@@ -23,6 +24,7 @@ import {
 import { parseYouTubeUrl } from '../utils/youtube.js';
 import {
   buildParticipantIdMatcher,
+  formatParticipantIdFromSequence,
   generateNextQueryRef,
 } from '../services/idGeneratorService.js';
 import { recordAudit } from '../utils/audit.js';
@@ -1062,6 +1064,85 @@ export const adminUpdateEvent = asyncHandler(async (req, res) => {
   });
 
   res.json({ success: true, data: updated });
+});
+
+export const adminGetRegistrationCounter = asyncHandler(async (req, res) => {
+  const eventCode = String(req.query.eventCode || 'SN27')
+    .toUpperCase()
+    .trim();
+  const [counter, totalParticipants] = await Promise.all([
+    Counter.findById(`participant_${eventCode}`).lean(),
+    Participant.countDocuments({ eventCode }),
+  ]);
+  const currentSeq = Number(counter?.seq || 0);
+  const nextSeq = currentSeq + 1;
+  const nextParticipantId =
+    nextSeq <= 26000 ? formatParticipantIdFromSequence(eventCode, nextSeq) : 'CAPACITY_REACHED';
+
+  res.json({
+    success: true,
+    data: {
+      eventCode,
+      currentSeq,
+      nextSeq,
+      nextParticipantId,
+      totalParticipants,
+    },
+  });
+});
+
+export const adminUpdateRegistrationCounter = asyncHandler(async (req, res) => {
+  const eventCode = String(req.body.eventCode || 'SN27')
+    .toUpperCase()
+    .trim();
+  const seq = Number(req.body.seq);
+
+  if (!Number.isInteger(seq) || seq < 0 || seq >= 26000) {
+    throw new AppError(
+      'Counter sequence must be a whole number between 0 and 25999.',
+      400,
+      'VALIDATION_ERROR'
+    );
+  }
+
+  const nextSeq = seq + 1;
+  const nextParticipantId = formatParticipantIdFromSequence(eventCode, nextSeq);
+
+  const collision = await Participant.exists({ participantId: nextParticipantId });
+  if (collision) {
+    throw new AppError(
+      `Cannot set counter to ${seq} because Participant ID ${nextParticipantId} already exists.`,
+      409,
+      'COUNTER_COLLISION'
+    );
+  }
+
+  await Counter.findOneAndUpdate(
+    { _id: `participant_${eventCode}` },
+    { $set: { seq } },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
+
+  const totalParticipants = await Participant.countDocuments({ eventCode });
+
+  await recordAudit({
+    req,
+    action: seq === 0 ? 'REGISTRATION_COUNTER_RESET' : 'REGISTRATION_COUNTER_UPDATED',
+    resourceType: 'Counter',
+    resourceId: `participant_${eventCode}`,
+    summary: `Set registration ID counter for ${eventCode} to ${seq} (next ID: ${nextParticipantId}).`,
+  });
+
+  res.json({
+    success: true,
+    data: {
+      eventCode,
+      currentSeq: seq,
+      nextSeq,
+      nextParticipantId,
+      totalParticipants,
+    },
+  });
 });
 
 /* ==========================================================================

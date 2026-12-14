@@ -63,6 +63,7 @@ import {
   adminDeleteAnnouncement,
   adminDeleteGalleryItem,
   adminGetQueryById,
+  adminGetRegistrationCounter,
   adminListAnnouncements,
   adminListAttendance,
   adminListAttendanceAuditLogs,
@@ -77,6 +78,7 @@ import {
   adminUpdateEvent,
   adminUpdateGalleryItem,
   adminUpdateQueryStatus,
+  adminUpdateRegistrationCounter,
   exportReportsCsv,
   getAdminDashboardAndReports,
 } from '../controllers/operationsController.js';
@@ -299,6 +301,16 @@ router.delete(
 router.get('/events', requireRole('Super Admin', 'Registration Admin'), adminListEvents);
 router.post('/events', requireRole('Super Admin'), adminCreateEvent);
 router.patch('/events/:id', requireRole('Super Admin', 'Registration Admin'), adminUpdateEvent);
+router.get(
+  '/registration-counter',
+  requireRole('Super Admin', 'Registration Admin'),
+  adminGetRegistrationCounter
+);
+router.put(
+  '/registration-counter',
+  requireRole('Super Admin', 'Registration Admin'),
+  adminUpdateRegistrationCounter
+);
 
 // Phase 4: Participation Certificates Management
 router.get(

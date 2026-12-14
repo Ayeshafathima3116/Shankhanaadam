@@ -383,6 +383,18 @@ export async function adminUpdateEventApi(id, payload) {
   return data;
 }
 
+export async function adminGetRegistrationCounterApi(eventCode = 'SN27') {
+  const { data } = await adminApi.get('/admin/registration-counter', {
+    params: { eventCode },
+  });
+  return data;
+}
+
+export async function adminUpdateRegistrationCounterApi(payload) {
+  const { data } = await adminApi.put('/admin/registration-counter', payload);
+  return data;
+}
+
 /* ---------------- Super Admin: Staff, Roles & Audit Logs ---------------- */
 
 export async function adminChangePasswordApi(payload) {
