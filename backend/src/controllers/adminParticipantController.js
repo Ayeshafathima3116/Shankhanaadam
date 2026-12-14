@@ -676,7 +676,57 @@ export const exportParticipantsCsv = asyncHandler(async (req, res) => {
     summary: `Exported ${participants.length} participant records with photos to Excel (.xlsx).`,
   });
 
-  const xlsxBuffer = Buffer.from(await workbook.xlsx.writeBuffer());
+  let xlsxBuffer;
+  try {
+    xlsxBuffer = Buffer.from(await workbook.xlsx.writeBuffer());
+  } catch (err) {
+    console.warn('[Export] XLSX with photos failed, retrying without embedded photos:', err.message);
+    const fallbackWorkbook = new ExcelJS.Workbook();
+    fallbackWorkbook.creator = workbook.creator;
+    fallbackWorkbook.created = new Date();
+    const fallbackSheet = fallbackWorkbook.addWorksheet('Participants', {
+      views: [{ state: 'frozen', ySplit: 1 }],
+    });
+    fallbackSheet.columns = worksheet.columns;
+    const fbHeader = fallbackSheet.getRow(1);
+    fbHeader.height = 28;
+    fbHeader.eachCell((cell) => {
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF4A0E19' } };
+      cell.font = { bold: true, color: { argb: 'FFF7E1A0' }, size: 11 };
+      cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+    });
+    for (let i = 0; i < participants.length; i += 1) {
+      const p = participants[i];
+      fallbackSheet.addRow({
+        participantId: p.participantId,
+        photo: photoBuffers[i] ? 'Available' : 'Unavailable',
+        surname: p.surname,
+        fullName: p.fullName,
+        dob: p.dateOfBirth ? new Date(p.dateOfBirth).toISOString().slice(0, 10) : '',
+        age: p.age,
+        gender: p.gender,
+        mobileNumber: p.mobileNumber,
+        email: p.email,
+        aadhaarMasked: p.aadhaarMasked,
+        state: p.state,
+        district: p.district,
+        city: p.city,
+        address: p.address,
+        experienceLevel: p.experienceLevel,
+        yearsOfExperience: p.yearsOfExperience,
+        physicallyFit: p.physicallyFit,
+        ownRiskDeclaration: p.ownRiskDeclaration,
+        emergencyContactName: p.emergencyContactName,
+        emergencyContactPhone: p.emergencyContactPhone,
+        accommodationNeed: p.accommodationNeed,
+        registrationStatus: p.registrationStatus,
+        registrationDate: p.registrationDate
+          ? new Date(p.registrationDate).toLocaleString('en-IN')
+          : '',
+      });
+    }
+    xlsxBuffer = Buffer.from(await fallbackWorkbook.xlsx.writeBuffer());
+  }
   res.setHeader(
     'Content-Type',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

@@ -133,7 +133,7 @@ router.get(
 // Module 5: Participant Management, Bulk Actions, Notes, Merge & 8-Filter Engine
 router.get(
   '/participants/export',
-  requireRole('Super Admin', 'Registration Admin'),
+  requireRole('Super Admin', 'Registration Admin', 'Attendance Coordinator'),
   exportParticipantsCsv
 );
 router.post(
