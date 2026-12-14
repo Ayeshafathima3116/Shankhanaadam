@@ -178,7 +178,7 @@ export async function generateRegistrationPdfBuffer(
 
     doc.fillColor('#2B160C');
     for (const row of slipRows) {
-      drawFittedText(doc, row.val, px(247), px(row.y), px(268), fonts.regular, 8.0, 5.6);
+      drawFittedText(doc, row.val, px(247), px(row.y), px(268), fonts.bold, 8.0, 5.6);
     }
 
     // 4. Participant Photograph inside Gold Frame
@@ -236,7 +236,7 @@ export async function generateRegistrationPdfBuffer(
 
       doc.fillColor('#2B160C');
       for (const r of ticketRows) {
-        drawFittedText(doc, r.val, px(334), px(r.y), px(182), fonts.regular, 7.4, 5.2);
+        drawFittedText(doc, r.val, px(334), px(r.y), px(182), fonts.bold, 7.4, 5.2);
       }
 
       if (qrBuffer) {
