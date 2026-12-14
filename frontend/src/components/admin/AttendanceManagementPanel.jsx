@@ -147,64 +147,102 @@ export default function AttendanceManagementPanel({
     let cancelled = false;
     const videoEl = videoRef.current;
     videoEl.srcObject = streamRef.current;
+    videoEl.muted = true;
     videoEl.setAttribute('playsinline', 'true');
+    videoEl.setAttribute('autoplay', 'true');
 
-    const startPlaybackAndScan = async () => {
-      try {
-        await videoEl.play();
-      } catch {
-        // Ignore autoplay promise rejection if user interacted
+    const tryPlay = () => {
+      videoEl.play().catch(() => {});
+    };
+    videoEl.onloadedmetadata = tryPlay;
+    tryPlay();
+
+    const scanFrame = () => {
+      if (cancelled || !streamRef.current || !videoRef.current) return;
+      const vid = videoRef.current;
+
+      if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0 && !scanLockRef.current) {
+        if (!canvasRef.current) {
+          canvasRef.current = document.createElement('canvas');
+        }
+        const canvas = canvasRef.current;
+        if (canvas.width !== vid.videoWidth || canvas.height !== vid.videoHeight) {
+          canvas.width = vid.videoWidth;
+          canvas.height = vid.videoHeight;
+        }
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (ctx) {
+          ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const decoded = jsQR(imageData.data, imageData.width, imageData.height, {
+            inversionAttempts: 'attemptBoth',
+          });
+          if (decoded?.data) {
+            scanLockRef.current = true;
+            const scannedValue = decoded.data.trim();
+            setQrInput(scannedValue);
+            stopCamera();
+            processQrCheckIn(scannedValue);
+            return;
+          }
+        }
       }
 
-      const scanFrame = () => {
-        if (cancelled || !streamRef.current || !videoRef.current) return;
-        const vid = videoRef.current;
-
-        if (vid.readyState >= 2 && vid.videoWidth > 0 && vid.videoHeight > 0 && !scanLockRef.current) {
-          if (!canvasRef.current) {
-            canvasRef.current = document.createElement('canvas');
-          }
-          const canvas = canvasRef.current;
-          if (canvas.width !== vid.videoWidth || canvas.height !== vid.videoHeight) {
-            canvas.width = vid.videoWidth;
-            canvas.height = vid.videoHeight;
-          }
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          if (ctx) {
-            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const decoded = jsQR(imageData.data, imageData.width, imageData.height, {
-              inversionAttempts: 'attemptBoth',
-            });
-            if (decoded?.data) {
-              scanLockRef.current = true;
-              const scannedValue = decoded.data.trim();
-              setQrInput(scannedValue);
-              stopCamera();
-              processQrCheckIn(scannedValue);
-              return;
-            }
-          }
-        }
-
-        if (!cancelled && streamRef.current) {
-          rafRef.current = requestAnimationFrame(scanFrame);
-        }
-      };
-
-      rafRef.current = requestAnimationFrame(scanFrame);
+      if (!cancelled && streamRef.current) {
+        rafRef.current = requestAnimationFrame(scanFrame);
+      }
     };
 
-    startPlaybackAndScan();
+    rafRef.current = requestAnimationFrame(scanFrame);
 
     return () => {
       cancelled = true;
+      videoEl.onloadedmetadata = null;
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
     };
   }, [cameraActive, processQrCheckIn, stopCamera]);
+
+  const handleQrPhotoCapture = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    try {
+      const imgUrl = URL.createObjectURL(file);
+      const img = new Image();
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = imgUrl;
+      });
+      URL.revokeObjectURL(imgUrl);
+
+      const maxSide = 1400;
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const decoded = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth',
+      });
+
+      if (!decoded?.data) {
+        onToast('error', 'No QR code detected in the captured photo. Please try again closer and clearer.');
+        return;
+      }
+      const scannedValue = decoded.data.trim();
+      setQrInput(scannedValue);
+      await processQrCheckIn(scannedValue);
+    } catch {
+      onToast('error', 'Unable to read QR code from photo.');
+    }
+  };
 
   const startCameraScan = async () => {
     if (!navigator?.mediaDevices?.getUserMedia) {
@@ -499,7 +537,7 @@ export default function AttendanceManagementPanel({
 
             {cameraActive && (
               <div className="relative mt-3 overflow-hidden rounded-xl border-2 border-[#C49B43] bg-black">
-                <video ref={videoEl => { videoRef.current = videoEl; }} className="h-56 w-full object-cover" muted playsInline autoPlay />
+                <video ref={videoRef} className="h-56 w-full object-cover" muted playsInline autoPlay />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div className="h-36 w-36 rounded-2xl border-2 border-[#F2DFB0]/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.35)]" />
                 </div>
@@ -532,7 +570,7 @@ export default function AttendanceManagementPanel({
               </button>
             </form>
 
-            <div className="mt-2.5 flex items-center justify-between">
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={cameraActive ? stopCamera : startCameraScan}
@@ -545,6 +583,18 @@ export default function AttendanceManagementPanel({
                     : t('admin.attendance.openCamera')}
                 </span>
               </button>
+
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E8D5B5] bg-white px-3 py-1.5 text-[11px] font-bold text-[#71352D] hover:bg-[#F7F1E5]">
+                <QrCode className="h-3.5 w-3.5" />
+                <span>Scan via Camera Photo</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={handleQrPhotoCapture}
+                  className="hidden"
+                />
+              </label>
             </div>
 
             {lastScanResult && (
