@@ -368,10 +368,10 @@ export default function AttendanceManagementPanel({
   return (
     <div className="admin-tab-panel mt-6 space-y-6">
       {/* Shared Event Edition & Day Context Bar */}
-      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white px-5 py-3.5 shadow-sm">
+      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-sm sm:px-5 sm:py-3.5">
         <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <p className="font-display text-xs font-bold uppercase tracking-wider text-[#361E13]">
               {t('admin.attendance.sessionBarTitle')}
             </p>
@@ -379,13 +379,13 @@ export default function AttendanceManagementPanel({
               {t('admin.attendance.sessionBarHint')}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             {events.length > 0 && (
               <select
                 value={selectedEventCode}
                 onChange={(e) => setSelectedEventCode(e.target.value)}
                 aria-label="Event Edition"
-                className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-1.5 text-xs font-bold text-[#361E13]"
+                className="w-full rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-2 text-xs font-bold text-[#361E13] sm:w-auto sm:py-1.5"
               >
                 {events.map((ev) => (
                   <option key={ev._id || ev.eventCode} value={ev.eventCode}>
@@ -398,7 +398,7 @@ export default function AttendanceManagementPanel({
               value={attDate}
               onChange={(e) => setAttDate(e.target.value)}
               aria-label="Event Day"
-              className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-1.5 text-xs font-bold text-[#361E13]"
+              className="w-full rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-2 text-xs font-bold text-[#361E13] sm:w-auto sm:py-1.5"
             >
               <option value="2027-01-05">{t('admin.attendance.day1Label')}</option>
               <option value="2027-01-06">{t('admin.attendance.day2Label')}</option>
@@ -409,9 +409,9 @@ export default function AttendanceManagementPanel({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Column: Method A (QR) + Method B (Manual/Search) + Method C (Excel Import) */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           {/* Method A: QR Scanner Desk */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
+          <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-card sm:p-5">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" />
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[#361E13]">
@@ -434,7 +434,7 @@ export default function AttendanceManagementPanel({
                 e.preventDefault();
                 processQrCheckIn(qrInput);
               }}
-              className="mt-3 flex gap-2"
+              className="mt-3 flex flex-col gap-2 sm:flex-row"
             >
               <input
                 type="text"
@@ -446,7 +446,7 @@ export default function AttendanceManagementPanel({
               <button
                 type="submit"
                 disabled={qrLoading}
-                className="rounded-xl bg-[#71352D] px-3.5 py-2 text-xs font-bold text-[#F7F1E5] disabled:opacity-50"
+                className="w-full shrink-0 rounded-xl bg-[#71352D] px-3.5 py-2 text-xs font-bold text-[#F7F1E5] disabled:opacity-50 sm:w-auto"
               >
                 {qrLoading ? '...' : t('admin.attendance.scanCheckInBtn')}
               </button>
@@ -507,14 +507,14 @@ export default function AttendanceManagementPanel({
           </div>
 
           {/* Method B: Manual ID & Search-based Check-In */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card space-y-4">
+          <div className="relative space-y-4 overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-card sm:p-5">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8A5A2A] via-[#C49B43] to-[#71352D]" />
             <div>
               <h3 className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wider text-[#361E13]">
                 <KeyRound className="h-4 w-4 text-[#8A5A2A]" />
                 {t('admin.attendance.methodBTitle')}
               </h3>
-              <form onSubmit={handleManualIdSubmit} className="mt-3 flex gap-2">
+              <form onSubmit={handleManualIdSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={manualIdInput}
@@ -525,7 +525,7 @@ export default function AttendanceManagementPanel({
                 <button
                   type="submit"
                   disabled={manualLoading}
-                  className="rounded-xl bg-[#71352D] px-3.5 py-2 text-xs font-bold text-[#F7F1E5] disabled:opacity-50"
+                  className="w-full shrink-0 rounded-xl bg-[#71352D] px-3.5 py-2 text-xs font-bold text-[#F7F1E5] disabled:opacity-50 sm:w-auto"
                 >
                   {manualLoading ? '...' : t('admin.attendance.markPresentBtn')}
                 </button>
@@ -544,7 +544,7 @@ export default function AttendanceManagementPanel({
             </div>
 
             <div className="border-t border-[#E8D5B5]/70 pt-3">
-              <form onSubmit={handleSearchCheckInLookup} className="flex gap-2">
+              <form onSubmit={handleSearchCheckInLookup} className="flex flex-col gap-2 sm:flex-row">
                 <input
                   type="text"
                   value={searchTerm}
@@ -555,7 +555,7 @@ export default function AttendanceManagementPanel({
                 <button
                   type="submit"
                   disabled={searching}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#8A5A2A] px-3.5 py-2 text-xs font-bold text-[#F7F1E5]"
+                  className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-xl bg-[#8A5A2A] px-3.5 py-2 text-xs font-bold text-[#F7F1E5] sm:w-auto"
                 >
                   <Search className="h-3.5 w-3.5" />
                   <span>{searching ? '...' : t('admin.attendance.findBtn')}</span>
@@ -739,11 +739,11 @@ export default function AttendanceManagementPanel({
         </div>
 
         {/* Right Column: Register */}
-        <div className="space-y-5 lg:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
+        <div className="min-w-0 space-y-5 lg:col-span-7">
+          <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-card sm:p-5">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#8A5A2A] via-[#C49B43] to-[#71352D]" />
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-display text-base font-bold text-[#361E13]">
                   {t('admin.attendance.dayWiseRegisterTitle')}
                 </h2>
@@ -751,11 +751,11 @@ export default function AttendanceManagementPanel({
                   {t('admin.attendance.entriesPill', { count: attRecords.length })}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                 <select
                   value={attFilterDate}
                   onChange={(e) => onChangeAttFilterDate(e.target.value)}
-                  className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-1.5 text-xs font-medium text-[#361E13]"
+                  className="min-w-0 flex-1 rounded-xl border border-[#E8D5B5] bg-[#F7F1E5] px-3 py-1.5 text-xs font-medium text-[#361E13] sm:flex-none"
                 >
                   <option value="">{t('admin.attendance.allDates')}</option>
                   <option value="2027-01-05">{t('admin.attendance.day1Label')}</option>
@@ -780,7 +780,65 @@ export default function AttendanceManagementPanel({
               </div>
             </div>
 
-            <div className="mt-4 max-h-[34rem] overflow-auto rounded-xl border border-[#E8D5B5]">
+            {/* Mobile Card View (< md) */}
+            <div className="mt-4 space-y-2.5 md:hidden">
+              {attRecords.length === 0 ? (
+                <div className="rounded-xl border border-[#E8D5B5] bg-[#F7F1E5]/50 py-8 text-center text-xs text-[#8A5A2A]">
+                  {t('admin.attendance.empty')}
+                </div>
+              ) : (
+                attRecords.map((rec) => {
+                  const methodMeta = METHOD_BADGE[rec.method] || METHOD_BADGE.manual;
+                  return (
+                    <div
+                      key={rec._id}
+                      className="rounded-xl border border-[#E8D5B5] bg-[#FBF6ED]/60 p-3 text-xs"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="font-display font-bold text-[#71352D]">{rec.participantId}</p>
+                          <p className="truncate font-semibold text-[#361E13]">
+                            {rec.participant?.surname} {rec.participant?.fullName}
+                          </p>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                            rec.status === 'Present'
+                              ? 'bg-[#C49B43]/25 text-[#361E13]'
+                              : 'bg-[#71352D]/15 text-[#71352D]'
+                          }`}
+                        >
+                          {rec.status}
+                        </span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8D5B5]/70 pt-2 text-[11px]">
+                        <div className="flex flex-wrap items-center gap-2 text-[#8A5A2A]">
+                          <span className="font-semibold text-[#361E13]">{rec.attendanceDate}</span>
+                          <span
+                            className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${methodMeta.cls}`}
+                          >
+                            {t(`admin.attendance.methods.${methodMeta.key}`)}
+                          </span>
+                          <span>{rec.markedByName}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleCorrection(rec)}
+                          className="rounded-lg border border-[#C49B43]/60 bg-white px-2.5 py-1 text-[10px] font-bold text-[#71352D] hover:bg-[#E8D5B5]"
+                        >
+                          {rec.status === 'Present'
+                            ? t('admin.attendance.revoke')
+                            : t('admin.attendance.restorePresent')}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Table View (>= md) */}
+            <div className="mt-4 hidden max-h-[34rem] overflow-auto rounded-xl border border-[#E8D5B5] md:block">
               <table className="w-full text-left text-xs">
                 <thead className="sticky top-0 bg-[#461E19] text-[10px] uppercase tracking-wider text-[#E8D5B5]">
                   <tr>

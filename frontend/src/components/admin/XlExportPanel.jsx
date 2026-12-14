@@ -84,19 +84,19 @@ export default function XlExportPanel({ onToast, onAuthError }) {
 
   return (
     <div key="xl-export" className="admin-tab-panel mt-6 space-y-5">
-      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card sm:p-6">
+      <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-card sm:p-6">
         <span
           className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]"
           aria-hidden="true"
         />
 
         {/* Header & Quick Selection Controls */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E8D5B5]/70 pb-4">
-          <div className="flex items-start gap-3">
+        <div className="flex flex-col gap-3 border-b border-[#E8D5B5]/70 pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C49B43]/45 bg-gradient-to-br from-[#71352D] to-[#461E19] text-[#F2DFB0] shadow-sm">
               <FileSpreadsheet className="h-5 w-5" />
             </span>
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 className="font-display text-base font-bold uppercase tracking-wider text-[#361E13] sm:text-lg">
                 {t('admin.xlExport.title')}
               </h2>
@@ -106,7 +106,7 @@ export default function XlExportPanel({ onToast, onAuthError }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <span className="rounded-full border border-[#C49B43]/50 bg-[#F7F1E5] px-3 py-1 text-xs font-bold text-[#71352D]">
               {t('admin.xlExport.selectedBadge', {
                 selected: selectedFields.length,
@@ -136,7 +136,7 @@ export default function XlExportPanel({ onToast, onAuthError }) {
         </div>
 
         {/* Registration Form Field Selector Grid */}
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {REGISTRATION_FORM_FIELDS.map((field) => {
             const isSelected = selectedFields.includes(field.key);
             const label = t(`admin.xlExport.fields.${field.key}`);
@@ -208,7 +208,7 @@ export default function XlExportPanel({ onToast, onAuthError }) {
             type="button"
             disabled={downloading || selectedFields.length === 0}
             onClick={handleExport}
-            className="admin-action-shimmer inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#461E19] via-[#5A2821] to-[#71352D] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#F7F1E5] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            className="admin-action-shimmer inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#461E19] via-[#5A2821] to-[#71352D] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#F7F1E5] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             {downloading ? (
               <Loader2 className="h-4 w-4 animate-spin text-[#E0BE71]" />

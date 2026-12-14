@@ -1352,7 +1352,7 @@ export default function AdminDashboardPage() {
         {activeTab === 'operations' && (
           <div key="operations" className="admin-tab-panel mt-6 grid gap-6 lg:grid-cols-2">
             {/* Announcements & Scroll Banner Manager */}
-            <div className="relative space-y-4 overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
+            <div className="relative min-w-0 space-y-4 overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-4 shadow-card sm:p-5">
               <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" aria-hidden="true" />
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-base font-bold text-navy-950">
@@ -1441,7 +1441,7 @@ export default function AdminDashboardPage() {
 
               {/* Live Scroll Banner Preview */}
               <div className="overflow-hidden rounded-xl border border-[#C49B43]/60 bg-gradient-to-r from-[#F7F1E5] via-[#E8D5B5] to-[#F7F1E5] p-3 text-[#361E13] shadow-sm">
-                <div className="mb-2 flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#71352D]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#71352D]">
                   <span>{t('admin.operations.livePreviewLabel')}</span>
                   <span className="rounded-full bg-[#71352D]/10 px-2 py-0.5 text-[#71352D]">
                     {t('admin.operations.liveCountText', {
@@ -1554,7 +1554,7 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setAnnForm((p) => ({ ...p, message: e.target.value }))}
                   className="w-full rounded-xl border border-ivory-300 bg-white px-3 py-2 text-xs"
                 />
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
                   <label className="space-y-1">
                     <span className="block text-[10px] font-semibold uppercase tracking-wider text-navy-700">
                       {t('admin.operations.categoryLabel')}
@@ -1672,7 +1672,7 @@ export default function AdminDashboardPage() {
                   </label>
                   <button
                     type="submit"
-                    className="rounded-full bg-maroon-900 px-4 py-1.5 text-xs font-bold text-gold-200 hover:bg-maroon-800"
+                    className="w-full rounded-full bg-maroon-900 px-4 py-2 text-xs font-bold text-gold-200 hover:bg-maroon-800 sm:w-auto sm:py-1.5"
                   >
                     {editingAnnId
                       ? t('admin.operations.saveNoticeBtn')
@@ -1730,7 +1730,7 @@ export default function AdminDashboardPage() {
                             {localized?.message || a.message}
                           </p>
                         </div>
-                        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
+                        <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-1.5 sm:w-auto">
                           <button
                             type="button"
                             onClick={() => {
