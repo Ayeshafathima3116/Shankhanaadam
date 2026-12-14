@@ -332,11 +332,7 @@ export default function RegistrationPage() {
 
     if (numericAge >= 10 && numericAge < 18 && !form.guardianName.trim()) {
       next.guardianName =
-        'Accompanying adult or institutional coordinator name is required for participants under 18 years.';
-    }
-
-    if (form.registrationCategory === 'Group / Mandali' && !form.groupName.trim()) {
-      next.groupName = 'Please enter your Group / Mandali or institution name.';
+        'Accompanying adult or institutional coordinator name is required for participants under 18 years of age.';
     }
 
     if (!form.gender) {
@@ -379,13 +375,6 @@ export default function RegistrationPage() {
     }
     if (!/^\d{10}$/.test(form.emergencyContactPhone)) {
       next.emergencyContactPhone = t('registration.form.validation.emergencyContactPhone');
-    }
-
-    if (!form.travelMode) {
-      next.travelMode = 'Please select your mode of travel to Srisailam.';
-    }
-    if (!form.arrivalDate) {
-      next.arrivalDate = 'Please select your expected arrival date.';
     }
 
     if (!form.confirmConchAndId) {
@@ -1047,17 +1036,6 @@ export default function RegistrationPage() {
                                 </dd>
                               </div>
                             )}
-                            <div>
-                              <dt className="font-bold uppercase tracking-wider text-saffron-600">
-                                Category
-                              </dt>
-                              <dd className="font-semibold text-navy-950">
-                                {form.registrationCategory}
-                                {form.registrationCategory === 'Group / Mandali' && form.groupName
-                                  ? ` — ${form.groupName}`
-                                  : ''}
-                              </dd>
-                            </div>
                             {form.guardianName && (
                               <div>
                                 <dt className="font-bold uppercase tracking-wider text-saffron-600">
@@ -1068,14 +1046,6 @@ export default function RegistrationPage() {
                                 </dd>
                               </div>
                             )}
-                            <div>
-                              <dt className="font-bold uppercase tracking-wider text-saffron-600">
-                                Travel &amp; Arrival
-                              </dt>
-                              <dd className="font-semibold text-navy-950">
-                                {form.travelMode} • Arriving {form.arrivalDate}
-                              </dd>
-                            </div>
                           </dl>
 
                           {form.photoPreview && (
@@ -1420,45 +1390,8 @@ export default function RegistrationPage() {
                           </FormField>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <FormField
-                            label="Registration Category"
-                            id="registrationCategory"
-                            required
-                            hint="Bring your own clean, functional Shankha (conch); conches are not provided at the venue."
-                          >
-                            <select
-                              id="registrationCategory"
-                              name="registrationCategory"
-                              value={form.registrationCategory}
-                              onChange={handleChange}
-                              className={inputBaseClass}
-                            >
-                              <option value="Individual">Individual</option>
-                              <option value="Group / Mandali">Group / Mandali</option>
-                            </select>
-                          </FormField>
-
-                          {form.registrationCategory === 'Group / Mandali' && (
-                            <FormField
-                              label="Group / Mandali / Institution Name"
-                              id="groupName"
-                              required
-                              error={errors.groupName}
-                            >
-                              <input
-                                id="groupName"
-                                name="groupName"
-                                type="text"
-                                value={form.groupName}
-                                onChange={handleChange}
-                                placeholder="Enter Mandali or institution name"
-                                className={inputBaseClass}
-                              />
-                            </FormField>
-                          )}
-
-                          {(Number(form.age) > 0 && Number(form.age) < 18) || form.guardianName ? (
+                        {(Number(form.age) > 0 && Number(form.age) < 18) || form.guardianName ? (
+                          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <FormField
                               label="Accompanying Adult / Institutional Coordinator"
                               id="guardianName"
@@ -1476,8 +1409,8 @@ export default function RegistrationPage() {
                                 className={inputBaseClass}
                               />
                             </FormField>
-                          ) : null}
-                        </div>
+                          </div>
+                        ) : null}
                       </fieldset>
 
                       {/* Section 2: Residential Location */}
@@ -1785,65 +1718,6 @@ export default function RegistrationPage() {
                                 </option>
                               ))}
                             </select>
-                          </FormField>
-
-                          <FormField
-                            label="Accommodation Arrangement"
-                            id="accommodationNeed"
-                            hint="Specify if you require local accommodation support."
-                          >
-                            <select
-                              id="accommodationNeed"
-                              name="accommodationNeed"
-                              value={form.accommodationNeed}
-                              onChange={handleChange}
-                              className={inputBaseClass}
-                            >
-                              <option value="Not Required">Not Required</option>
-                              <option value="Requested (Subject to Availability)">
-                                Requested (Subject to Availability)
-                              </option>
-                            </select>
-                          </FormField>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <FormField
-                            label="Mode of Travel"
-                            id="travelMode"
-                            required
-                            error={errors.travelMode}
-                            hint="Used for parking & local shuttle planning."
-                          >
-                            <select
-                              id="travelMode"
-                              name="travelMode"
-                              value={form.travelMode}
-                              onChange={handleChange}
-                              className={inputBaseClass}
-                            >
-                              <option value="">Select mode of travel</option>
-                              <option value="Private Car">Private Car</option>
-                              <option value="Organized Bus">Organized Bus</option>
-                              <option value="Public Transport">Public Transport</option>
-                            </select>
-                          </FormField>
-
-                          <FormField
-                            label="Expected Arrival Date in Srisailam"
-                            id="arrivalDate"
-                            required
-                            error={errors.arrivalDate}
-                            hint="Clear Mannanur / Dornala checkposts before 8:30 PM."
-                          >
-                            <input
-                              id="arrivalDate"
-                              name="arrivalDate"
-                              type="date"
-                              value={form.arrivalDate}
-                              onChange={handleChange}
-                              className={inputBaseClass}
-                            />
                           </FormField>
                         </div>
 
