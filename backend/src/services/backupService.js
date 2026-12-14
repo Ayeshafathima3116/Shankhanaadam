@@ -482,3 +482,26 @@ export async function initBackupWorker() {
   }, 300_000);
   return interval;
 }
+
+export async function getBackupStatusSummary() {
+  const [jsonBackup, pendingQueue] = await Promise.all([
+    readJsonSafe(env.participantBackupJsonPath, { updatedAt: null, totalRecords: 0, records: [] }),
+    readJsonSafe(env.pendingBackupQueuePath, []),
+  ]);
+  const records = Array.isArray(jsonBackup?.records) ? jsonBackup.records : [];
+  const pending = Array.isArray(pendingQueue) ? pendingQueue : [];
+  return {
+    jsonBackupPath: env.participantBackupJsonPath,
+    jsonRecordCount: records.length,
+    jsonUpdatedAt: jsonBackup?.updatedAt || null,
+    googleSheetsConfigured: isGoogleSheetsConfigured(),
+    googleSheetsTab: env.googleSheets.tabName,
+    pendingRetries: pending.length,
+  };
+}
+
+export const upsertJsonBackupRecord = upsertParticipantJsonBackup;
+export const appendRecordToGoogleSheet = appendParticipantToGoogleSheets;
+export const enqueueParticipantBackup = backupParticipantRecord;
+export const processBackupRetryQueue = processPendingBackupQueue;
+
