@@ -1,19 +1,31 @@
 import { Router } from 'express';
+import mongoose from 'mongoose';
+import Admin from '../models/Admin.js';
 import {
   downloadRegistrationPdf,
   lookupRegistrationStatus,
   registerParticipant,
 } from '../controllers/participantController.js';
 import {
+  listParticipants,
+} from '../controllers/adminParticipantController.js';
+import {
   downloadCertificatePdf,
   lookupParticipantCertificate,
   verifyCertificatePublic,
 } from '../controllers/certificateController.js';
 import {
+  adminBulkImportAttendance,
+  adminCheckInQr,
+  adminConfirmExcelAttendance,
   adminCreateYoutubeVideo,
   adminDeleteGalleryItem,
+  adminListAttendance,
   adminListYoutubeVideos,
+  adminMarkAttendance,
+  adminPreviewExcelAttendance,
   adminToggleYoutubeVideoStatus,
+  adminUpdateAttendance,
   adminUpdateYoutubeVideo,
   getCurrentEvent,
   getFeaturedGalleryVideos,
@@ -27,8 +39,9 @@ import {
   trackByUniqueId,
   trackPublicQuery,
 } from '../controllers/operationsController.js';
+import { adminExportReport } from '../controllers/adminParticipantController.js';
 import { requireAdminAuth, requireRole } from '../middleware/auth.js';
-import { participantPhotoUpload } from '../middleware/upload.js';
+import { attendanceExcelUpload, participantPhotoUpload } from '../middleware/upload.js';
 import { queryLimiter, registrationLimiter } from '../middleware/rateLimiters.js';
 
 const router = Router();
@@ -98,5 +111,43 @@ router.get('/certificates/:id/pdf', downloadCertificatePdf);
 // Website Visitor View Counter
 router.get('/site-views', getSiteViews);
 router.post('/site-views', incrementSiteViews);
+
+// Open Attendance Check-In Page Endpoints (/attendance)
+const attachAttendanceDeskOperator = async (req, _res, next) => {
+  try {
+    const operator = await Admin.findOne({
+      role: { $in: ['Attendance Coordinator', 'Super Admin'] },
+      isActive: true,
+    })
+      .select('_id name role email')
+      .lean();
+    req.admin = operator
+      ? { ...operator, name: operator.name || 'Attendance Desk' }
+      : {
+          _id: new mongoose.Types.ObjectId(),
+          name: 'Attendance Desk',
+          role: 'Attendance Coordinator',
+          email: 'attendance@gmail.com',
+        };
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
+router.get('/attendance', attachAttendanceDeskOperator, adminListAttendance);
+router.post('/attendance', attachAttendanceDeskOperator, adminMarkAttendance);
+router.patch('/attendance/:id', attachAttendanceDeskOperator, adminUpdateAttendance);
+router.post('/attendance/check-in-qr', attachAttendanceDeskOperator, adminCheckInQr);
+router.post(
+  '/attendance/excel-preview',
+  attachAttendanceDeskOperator,
+  attendanceExcelUpload.single('file'),
+  adminPreviewExcelAttendance
+);
+router.post('/attendance/excel-confirm', attachAttendanceDeskOperator, adminConfirmExcelAttendance);
+router.post('/attendance/bulk-import', attachAttendanceDeskOperator, adminBulkImportAttendance);
+router.get('/attendance/participants', attachAttendanceDeskOperator, listParticipants);
+router.get('/attendance/export', attachAttendanceDeskOperator, adminExportReport);
 
 export default router;

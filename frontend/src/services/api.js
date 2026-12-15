@@ -155,7 +155,17 @@ export const adminApi = axios.create({
 adminApi.interceptors.request.use((config) => {
   const isAttendancePortal =
     typeof window !== 'undefined' && window.location.pathname.startsWith('/attendance');
-  const token = isAttendancePortal ? getAttendanceToken() : getAdminToken();
+  if (isAttendancePortal && typeof config.url === 'string') {
+    if (config.url.startsWith('/admin/attendance')) {
+      config.url = config.url.replace(/^\/admin\/attendance/, '/attendance');
+    } else if (config.url === '/admin/participants') {
+      config.url = '/attendance/participants';
+    } else if (config.url.startsWith('/admin/reports/export-workbook')) {
+      config.url = config.url.replace(/^\/admin\/reports\/export-workbook/, '/attendance/export');
+    }
+    return config;
+  }
+  const token = getAdminToken();
   if (token) {
     config.headers = config.headers || {};
     config.headers.Authorization = `Bearer ${token}`;
