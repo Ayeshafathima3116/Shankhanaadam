@@ -57,6 +57,26 @@ async function runSeed() {
     console.log(`[Seed] Super Admin ${seedEmail} already exists.`);
   }
 
+  // 2b. Seed dedicated Attendance Coordinator account
+  const attEmail = (process.env.SEED_ATTENDANCE_EMAIL || 'attendance@shankhanaadham.com')
+    .trim()
+    .toLowerCase();
+  const attPassword = process.env.SEED_ATTENDANCE_PASSWORD || 'Attendance@2027';
+  const existingCoordinator = await Admin.findOne({ email: attEmail });
+  if (!existingCoordinator) {
+    const attHash = await Admin.hashPassword(attPassword);
+    await Admin.create({
+      name: 'Attendance Coordinator',
+      email: attEmail,
+      passwordHash: attHash,
+      role: 'Attendance Coordinator',
+      isActive: true,
+    });
+    console.log(`[Seed] Created Attendance Coordinator account: ${attEmail}`);
+  } else {
+    console.log(`[Seed] Attendance Coordinator ${attEmail} already exists.`);
+  }
+
   // 3. Seed Initial Scroll Banner & Announcement if empty
   await ensureDefaultScrollBannerItems();
   const nonBannerCount = await Announcement.countDocuments({ category: { $ne: 'Venue' } });

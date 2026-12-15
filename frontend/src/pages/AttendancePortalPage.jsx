@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import {
   CalendarCheck,
-  LayoutDashboard,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
   LogOut,
+  Mail,
   ShieldAlert,
   UserCheck,
 } from 'lucide-react';
@@ -12,17 +15,26 @@ import {
   adminDownloadBlob,
   adminGetDashboard,
   adminListAttendanceApi,
+  adminLoginApi,
   adminLogoutApi,
-  clearAdminSession,
-  getAdminToken,
-  getStoredAdmin,
+  clearAttendanceSession,
+  getAttendanceToken,
+  getStoredAttendanceUser,
+  setAttendanceSession,
 } from '../services/api';
 
 const ALLOWED_ROLES = ['Super Admin', 'Registration Admin', 'Attendance Coordinator'];
 
 export default function AttendancePortalPage() {
-  const navigate = useNavigate();
-  const [admin] = useState(() => getStoredAdmin());
+  const [token, setToken] = useState(() => getAttendanceToken());
+  const [coordinator, setCoordinator] = useState(() => getStoredAttendanceUser());
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState('');
+
   const [events, setEvents] = useState([]);
   const [attRecords, setAttRecords] = useState([]);
   const [attFilterDate, setAttFilterDate] = useState('2027-01-05');
@@ -41,20 +53,16 @@ export default function AttendancePortalPage() {
   const handleAuthError = useCallback(
     (err) => {
       if (err?.status === 401) {
-        clearAdminSession();
-        navigate('/admin/login?redirect=/attendance', { replace: true });
+        clearAttendanceSession();
+        setToken('');
+        setCoordinator(null);
+        setLoginError('Session expired. Please sign in again.');
       } else {
         showToast('error', err?.message || 'Operation failed.');
       }
     },
-    [navigate, showToast]
+    [showToast]
   );
-
-  useEffect(() => {
-    if (!getAdminToken()) {
-      navigate('/admin/login?redirect=/attendance', { replace: true });
-    }
-  }, [navigate]);
 
   const loadEvents = useCallback(async () => {
     try {
@@ -75,14 +83,52 @@ export default function AttendancePortalPage() {
   }, [attFilterDate, handleAuthError]);
 
   useEffect(() => {
-    if (!getAdminToken() || !ALLOWED_ROLES.includes(admin?.role)) return;
+    if (!token || !ALLOWED_ROLES.includes(coordinator?.role)) return;
     loadEvents();
-  }, [admin?.role, loadEvents]);
+  }, [token, coordinator?.role, loadEvents]);
 
   useEffect(() => {
-    if (!getAdminToken() || !ALLOWED_ROLES.includes(admin?.role)) return;
+    if (!token || !ALLOWED_ROLES.includes(coordinator?.role)) return;
     loadAttendance();
-  }, [admin?.role, loadAttendance]);
+  }, [token, coordinator?.role, loadAttendance]);
+
+  const handleLoginSubmit = async (e) => {
+    e.preventDefault();
+    if (loggingIn) return;
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
+      setLoginError('Please enter your coordinator email and password.');
+      return;
+    }
+
+    setLoggingIn(true);
+    setLoginError('');
+    try {
+      const res = await adminLoginApi({ email: trimmedEmail, password });
+      const user = res?.data?.admin;
+      const jwtToken = res?.data?.token;
+      if (!jwtToken || !user) {
+        throw new Error('Invalid login response from server.');
+      }
+      if (!ALLOWED_ROLES.includes(user.role)) {
+        setLoginError(
+          `Account role "${user.role}" does not have attendance check-in access.`
+        );
+        return;
+      }
+
+      setAttendanceSession(jwtToken, user);
+      setToken(jwtToken);
+      setCoordinator(user);
+      setPassword('');
+      showToast('success', `Signed in as ${user.name} (${user.role}).`);
+    } catch (err) {
+      setLoginError(err?.message || 'Invalid coordinator credentials.');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
 
   const handleExportReport = async (
     reportType = 'attendance',
@@ -113,16 +159,111 @@ export default function AttendancePortalPage() {
     } catch {
       // Ignore network errors on logout
     } finally {
-      clearAdminSession();
-      navigate('/admin/login?redirect=/attendance', { replace: true });
+      clearAttendanceSession();
+      setToken('');
+      setCoordinator(null);
+      setAttRecords([]);
+      setEvents([]);
     }
   };
 
-  if (!getAdminToken()) {
-    return null;
+  if (!token || !coordinator) {
+    return (
+      <div className="flex min-h-[calc(100vh-140px)] items-center justify-center bg-[#F7F1E5] px-4 py-10">
+        <div className="w-full max-w-md rounded-3xl border border-[#C49B43]/55 bg-white p-6 shadow-elevated sm:p-8">
+          <div className="text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C49B43]/60 bg-gradient-to-br from-[#71352D] to-[#4D2B1B] text-[#E0BE71] shadow-sm">
+              <CalendarCheck className="h-6 w-6" />
+            </span>
+            <h1 className="mt-4 font-display text-xl font-bold text-[#361E13]">
+              Attendance Coordinator Login
+            </h1>
+            <p className="mt-1 text-xs text-[#4D2B1B]/75">
+              Sign in with your Attendance Coordinator credentials to mark participant
+              attendance via QR scan, Participant ID, or Excel.
+            </p>
+          </div>
+
+          {loginError && (
+            <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-800">
+              {loginError}
+            </div>
+          )}
+
+          <form onSubmit={handleLoginSubmit} className="mt-5 space-y-4">
+            <div>
+              <label
+                htmlFor="att-email"
+                className="block text-[11px] font-bold uppercase tracking-wider text-[#71352D]"
+              >
+                Coordinator Email
+              </label>
+              <div className="relative mt-1.5">
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A5A2A]" />
+                <input
+                  id="att-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="attendance@shankhanaadham.com"
+                  className="w-full rounded-xl border border-[#E8D5B5] bg-[#F7F1E5]/70 py-2.5 pl-10 pr-3.5 text-sm text-[#361E13] focus:border-[#C49B43] focus:bg-white focus:outline-none"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="att-password"
+                className="block text-[11px] font-bold uppercase tracking-wider text-[#71352D]"
+              >
+                Password
+              </label>
+              <div className="relative mt-1.5">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A5A2A]" />
+                <input
+                  id="att-password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter password"
+                  className="w-full rounded-xl border border-[#E8D5B5] bg-[#F7F1E5]/70 py-2.5 pl-10 pr-10 text-sm text-[#361E13] focus:border-[#C49B43] focus:bg-white focus:outline-none"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A5A2A] hover:text-[#361E13]"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#71352D] to-[#5A2821] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#F7F1E5] shadow-sm transition-all hover:brightness-110 disabled:opacity-60"
+            >
+              {loggingIn ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <span>Signing in...</span>
+                </>
+              ) : (
+                <span>Sign In to Attendance Portal</span>
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
   }
 
-  const hasAccess = ALLOWED_ROLES.includes(admin?.role);
+  const hasAccess = ALLOWED_ROLES.includes(coordinator?.role);
 
   return (
     <div className="min-h-screen bg-[#F7F1E5] px-3 py-6 sm:px-6 lg:px-8">
@@ -152,29 +293,20 @@ export default function AttendancePortalPage() {
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#E8D5B5]/85">
                 <UserCheck className="h-3.5 w-3.5 text-[#E0BE71]" />
                 <span>
-                  {admin?.name || 'Coordinator'} ({admin?.role || 'Admin'})
+                  {coordinator?.name || 'Coordinator'} ({coordinator?.role || 'Attendance Coordinator'})
                 </span>
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#C49B43]/55 bg-[#24100C]/60 px-3.5 py-1.5 text-xs font-semibold text-[#E8D5B5] transition-colors hover:bg-[#C49B43] hover:text-[#361E13]"
-            >
-              <LayoutDashboard className="h-3.5 w-3.5" />
-              <span>Full Admin</span>
-            </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8D5B5]/30 bg-[#71352D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F1E5] transition-colors hover:bg-[#5A2821]"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Logout</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8D5B5]/30 bg-[#71352D] px-4 py-1.5 text-xs font-semibold text-[#F7F1E5] transition-colors hover:bg-[#5A2821]"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            <span>Logout</span>
+          </button>
         </header>
 
         {!hasAccess ? (
@@ -184,15 +316,8 @@ export default function AttendancePortalPage() {
               Attendance Access Required
             </h2>
             <p className="mt-1 text-xs text-[#4D2B1B]/80">
-              Your current role ({admin?.role}) does not have permission to mark participant attendance.
-              Please sign in with an Attendance Coordinator, Registration Admin, or Super Admin account.
+              Your current role ({coordinator?.role}) does not have permission to mark participant attendance.
             </p>
-            <Link
-              to="/admin"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#71352D] px-4 py-2 text-xs font-bold text-[#F7F1E5]"
-            >
-              Go to Admin Dashboard
-            </Link>
           </div>
         ) : (
           <AttendanceManagementPanel

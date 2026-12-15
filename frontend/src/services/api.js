@@ -35,6 +35,8 @@ function triggerBlobDownload(blob, filename) {
 const ADMIN_TOKEN_KEY = 'sn27_admin_token';
 const ADMIN_USER_KEY = 'sn27_admin_user';
 const ADMIN_LAST_ACTIVITY_KEY = 'sn27_admin_last_activity';
+const ATTENDANCE_TOKEN_KEY = 'sn27_attendance_token';
+const ATTENDANCE_USER_KEY = 'sn27_attendance_user';
 export const ADMIN_IDLE_TIMEOUT_MS = 0;
 
 export function getAdminLastActivity() {
@@ -75,6 +77,30 @@ export function clearAdminSession() {
   sessionStorage.removeItem(ADMIN_TOKEN_KEY);
   sessionStorage.removeItem(ADMIN_USER_KEY);
   sessionStorage.removeItem(ADMIN_LAST_ACTIVITY_KEY);
+}
+
+export function getAttendanceToken() {
+  return sessionStorage.getItem(ATTENDANCE_TOKEN_KEY) || '';
+}
+
+export function getStoredAttendanceUser() {
+  if (!getAttendanceToken()) return null;
+  try {
+    const raw = sessionStorage.getItem(ATTENDANCE_USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setAttendanceSession(token, admin) {
+  sessionStorage.setItem(ATTENDANCE_TOKEN_KEY, token);
+  sessionStorage.setItem(ATTENDANCE_USER_KEY, JSON.stringify(admin));
+}
+
+export function clearAttendanceSession() {
+  sessionStorage.removeItem(ATTENDANCE_TOKEN_KEY);
+  sessionStorage.removeItem(ATTENDANCE_USER_KEY);
 }
 
 async function normalizeAxiosError(error) {
@@ -124,7 +150,9 @@ export const adminApi = axios.create({
 });
 
 adminApi.interceptors.request.use((config) => {
-  const token = getAdminToken();
+  const isAttendancePortal =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/attendance');
+  const token = isAttendancePortal ? getAttendanceToken() : getAdminToken();
   if (token) {
     config.headers = config.headers || {};
     config.headers.Authorization = `Bearer ${token}`;
