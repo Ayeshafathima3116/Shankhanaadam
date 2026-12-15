@@ -206,7 +206,7 @@ export default function AttendancePortalPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="attendance@shankhanaadham.com"
+                  placeholder="attendance@gmail.com"
                   className="w-full rounded-xl border border-[#E8D5B5] bg-[#F7F1E5]/70 py-2.5 pl-10 pr-3.5 text-sm text-[#361E13] focus:border-[#C49B43] focus:bg-white focus:outline-none"
                   required
                 />

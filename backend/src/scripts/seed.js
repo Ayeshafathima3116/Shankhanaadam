@@ -58,10 +58,10 @@ async function runSeed() {
   }
 
   // 2b. Seed dedicated Attendance Coordinator account
-  const attEmail = (process.env.SEED_ATTENDANCE_EMAIL || 'attendance@shankhanaadham.com')
+  const attEmail = (process.env.SEED_ATTENDANCE_EMAIL || 'attendance@gmail.com')
     .trim()
     .toLowerCase();
-  const attPassword = process.env.SEED_ATTENDANCE_PASSWORD || 'Attendance@2027';
+  const attPassword = process.env.SEED_ATTENDANCE_PASSWORD || 'gits@123';
   const existingCoordinator = await Admin.findOne({ email: attEmail });
   if (!existingCoordinator) {
     const attHash = await Admin.hashPassword(attPassword);
