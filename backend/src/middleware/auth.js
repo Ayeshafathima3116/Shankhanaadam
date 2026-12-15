@@ -45,9 +45,27 @@ export const requireAdminAuth = asyncHandler(async (req, _res, next) => {
     throw new AppError('Admin account is inactive or no longer exists.', 401, 'UNAUTHORIZED');
   }
 
-  // Enforce single active session / invalidation only after explicit logout
+  // Enforce single active session / invalidation after explicit logout
   if (!admin.sessionId || decoded.sid !== admin.sessionId) {
     throw new AppError('Session expired. Please sign in again.', 401, 'UNAUTHORIZED');
+  }
+
+  // Enforce 20-minute inactivity session timeout
+  const nowMs = Date.now();
+  const lastActivityMs = admin.lastActivityAt ? new Date(admin.lastActivityAt).getTime() : 0;
+  if (lastActivityMs && nowMs - lastActivityMs > env.adminIdleTimeoutMs) {
+    admin.sessionId = '';
+    await admin.save();
+    throw new AppError(
+      'Session timed out due to 20 minutes of inactivity. Please sign in again.',
+      401,
+      'SESSION_TIMEOUT'
+    );
+  }
+
+  if (!lastActivityMs || nowMs - lastActivityMs > 60_000) {
+    admin.lastActivityAt = new Date(nowMs);
+    await admin.save();
   }
 
   req.admin = admin;

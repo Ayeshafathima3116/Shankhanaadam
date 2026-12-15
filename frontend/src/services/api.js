@@ -37,7 +37,7 @@ const ADMIN_USER_KEY = 'sn27_admin_user';
 const ADMIN_LAST_ACTIVITY_KEY = 'sn27_admin_last_activity';
 const ATTENDANCE_TOKEN_KEY = 'sn27_attendance_token';
 const ATTENDANCE_USER_KEY = 'sn27_attendance_user';
-export const ADMIN_IDLE_TIMEOUT_MS = 0;
+export const ADMIN_IDLE_TIMEOUT_MS = 20 * 60 * 1000;
 
 export function getAdminLastActivity() {
   const raw = Number(sessionStorage.getItem(ADMIN_LAST_ACTIVITY_KEY) || 0);
@@ -45,7 +45,10 @@ export function getAdminLastActivity() {
 }
 
 export function isAdminSessionExpired() {
-  return false;
+  if (!getAdminToken()) return false;
+  const last = getAdminLastActivity();
+  if (!last) return false;
+  return Date.now() - last > ADMIN_IDLE_TIMEOUT_MS;
 }
 
 export function touchAdminActivity(now = Date.now()) {

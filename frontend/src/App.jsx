@@ -30,6 +30,60 @@ import AdminDashboardPage from './pages/AdminDashboardPage';
 import AttendancePortalPage from './pages/AttendancePortalPage';
 
 function AdminIdleSessionMonitor() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const isAdminRoute =
+      location.pathname.startsWith('/admin') &&
+      !location.pathname.startsWith('/admin/login');
+
+    if (!isAdminRoute || !getAdminToken()) {
+      return undefined;
+    }
+
+    if (isAdminSessionExpired()) {
+      clearAdminSession();
+      navigate('/admin/login?reason=timeout', { replace: true });
+      return undefined;
+    }
+
+    if (!getAdminLastActivity()) {
+      touchAdminActivity();
+    }
+
+    let lastPingAt = Date.now();
+    const recordActivity = () => {
+      const now = Date.now();
+      touchAdminActivity(now);
+      if (now - lastPingAt >= 60_000) {
+        lastPingAt = now;
+        adminPingSessionApi().catch(() => {});
+      }
+    };
+
+    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
+    events.forEach((evt) => window.addEventListener(evt, recordActivity, { passive: true }));
+
+    const interval = setInterval(async () => {
+      if (!getAdminToken()) return;
+      if (isAdminSessionExpired()) {
+        try {
+          await adminLogoutApi();
+        } catch {
+          // Ignore network errors during timeout cleanup
+        }
+        clearAdminSession();
+        navigate('/admin/login?reason=timeout', { replace: true });
+      }
+    }, 15_000);
+
+    return () => {
+      clearInterval(interval);
+      events.forEach((evt) => window.removeEventListener(evt, recordActivity));
+    };
+  }, [location.pathname, navigate]);
+
   return null;
 }
 

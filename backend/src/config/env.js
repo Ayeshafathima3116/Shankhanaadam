@@ -27,7 +27,10 @@ export const env = {
   jwtSecret:
     process.env.JWT_SECRET || 'dev_only_fallback_jwt_secret_change_immediately',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '30d',
-  adminIdleTimeoutMs: 0,
+  adminIdleTimeoutMs: Math.max(
+    60_000,
+    Number(process.env.ADMIN_IDLE_TIMEOUT_MS) || 20 * 60 * 1000
+  ),
   aadhaarPepper:
     process.env.AADHAAR_PEPPER || 'dev_only_aadhaar_pepper_change_immediately',
   pdfTokenSecret:
