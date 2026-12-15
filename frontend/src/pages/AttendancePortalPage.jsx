@@ -122,6 +122,7 @@ export default function AttendancePortalPage() {
           onExportReport={handleExportReport}
           onToast={showToast}
           onAuthError={handleApiError}
+          showMethodC={false}
         />
       </div>
     </div>

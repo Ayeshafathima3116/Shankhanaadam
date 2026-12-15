@@ -39,6 +39,7 @@ export default function AttendanceManagementPanel({
   onExportReport,
   onToast,
   onAuthError,
+  showMethodC = true,
 }) {
   const { t } = useTranslation();
   const [selectedEventCode, setSelectedEventCode] = useState(events[0]?.eventCode || 'SN27');
@@ -722,6 +723,7 @@ export default function AttendanceManagementPanel({
           </div>
 
           {/* Method C: Excel (.xlsx / .csv) Two-Step Attendance Import */}
+          {showMethodC && (
           <div className="relative overflow-hidden rounded-2xl border border-[#C49B43]/45 bg-white p-5 shadow-card">
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#71352D] via-[#C49B43] to-[#8A5A2A]" />
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -866,6 +868,7 @@ export default function AttendanceManagementPanel({
               <span>{t('admin.attendance.importPastedBtn', { date: attDate })}</span>
             </button>
           </div>
+          )}
         </div>
 
         {/* Right Column: Register */}
