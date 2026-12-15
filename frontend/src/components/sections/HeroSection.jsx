@@ -111,29 +111,25 @@ export default function HeroSection() {
       sharedPauseTimer = null;
     }
 
-    const syncState = () => setIsPlaying(!audio.paused);
+    const syncState = () => setIsPlaying(!audio.paused && !audio.muted);
     audio.addEventListener('play', syncState);
     audio.addEventListener('playing', syncState);
     audio.addEventListener('pause', syncState);
+    audio.addEventListener('volumechange', syncState);
     syncState();
 
     let listenersAttached = false;
+    const unlockEvents = ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'pointerup', 'click', 'keydown'];
     const removeUnlockListeners = () => {
       if (!listenersAttached) return;
       listenersAttached = false;
-      window.removeEventListener('touchend', handleFirstInteraction, true);
-      window.removeEventListener('pointerup', handleFirstInteraction, true);
-      window.removeEventListener('click', handleFirstInteraction, true);
-      window.removeEventListener('keydown', handleFirstInteraction, true);
+      unlockEvents.forEach((evt) => window.removeEventListener(evt, handleFirstInteraction, true));
     };
 
     const addUnlockListeners = () => {
       if (listenersAttached) return;
       listenersAttached = true;
-      window.addEventListener('touchend', handleFirstInteraction, true);
-      window.addEventListener('pointerup', handleFirstInteraction, true);
-      window.addEventListener('click', handleFirstInteraction, true);
-      window.addEventListener('keydown', handleFirstInteraction, true);
+      unlockEvents.forEach((evt) => window.addEventListener(evt, handleFirstInteraction, true));
     };
 
     const handleFirstInteraction = (event) => {
@@ -158,13 +154,16 @@ export default function HeroSection() {
       }
     };
 
-    if (!userStoppedRef.current && audio.paused) {
+    if (!userStoppedRef.current && (audio.paused || audio.muted)) {
       const p = attemptPlaySync();
       if (p && typeof p.then === 'function') {
         p.then(
           () => {},
           () => {
             if (!userStoppedRef.current) {
+              // Start muted playback so audio buffers immediately, then unmute on first touch/click/key
+              audio.muted = true;
+              audio.play().catch(() => {});
               addUnlockListeners();
             }
           }
@@ -177,6 +176,7 @@ export default function HeroSection() {
       audio.removeEventListener('play', syncState);
       audio.removeEventListener('playing', syncState);
       audio.removeEventListener('pause', syncState);
+      audio.removeEventListener('volumechange', syncState);
       // Defer pause slightly so React StrictMode double-mounts keep buffering/playing seamlessly
       sharedPauseTimer = window.setTimeout(() => {
         audio.pause();
