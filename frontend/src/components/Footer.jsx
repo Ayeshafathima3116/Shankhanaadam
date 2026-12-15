@@ -173,19 +173,31 @@ export default function Footer() {
                     shankhanaadamteam@gmail.com
                   </a>
                 </li>
-                <li className="flex items-center gap-3">
+                <li className="flex items-start gap-3">
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C49B43]/30 bg-[#C49B43]/10 text-[#E0BE71]">
                     <Phone className="h-4 w-4" />
                   </span>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <span className="font-semibold text-[#F7F1E5]">Chitte Sridhar</span>
-                    <span aria-hidden="true" className="text-[#C49B43]/60">•</span>
-                    <a
-                      href="tel:9949625407"
-                      className="font-medium text-[#F7F1E5] underline decoration-[#C49B43]/45 underline-offset-4 transition-colors hover:text-[#E0BE71]"
-                    >
-                      9949625407
-                    </a>
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-semibold text-[#F7F1E5]">Chitte Sridhar</span>
+                      <span aria-hidden="true" className="text-[#C49B43]/60">•</span>
+                      <a
+                        href="tel:9949625407"
+                        className="font-medium text-[#F7F1E5] underline decoration-[#C49B43]/45 underline-offset-4 transition-colors hover:text-[#E0BE71]"
+                      >
+                        9949625407
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-semibold text-[#F7F1E5]">Jagadundari (Tamil)</span>
+                      <span aria-hidden="true" className="text-[#C49B43]/60">•</span>
+                      <a
+                        href="tel:9840935650"
+                        className="font-medium text-[#F7F1E5] underline decoration-[#C49B43]/45 underline-offset-4 transition-colors hover:text-[#E0BE71]"
+                      >
+                        98409 35650
+                      </a>
+                    </div>
                   </div>
                 </li>
               </ul>
