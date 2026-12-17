@@ -2,6 +2,10 @@ import mongoose from 'mongoose';
 import Event from '../models/Event.js';
 import Counter from '../models/Counter.js';
 import SiteVisitor from '../models/SiteVisitor.js';
+import {
+  getBackupStatusSummary,
+  syncAllParticipantsToBackups,
+} from '../services/backupService.js';
 import Participant from '../models/Participant.js';
 import Attendance from '../models/Attendance.js';
 import Certificate from '../models/Certificate.js';
@@ -1749,4 +1753,14 @@ export const incrementSiteViews = asyncHandler(async (req, res) => {
     success: true,
     data: { views: Number(counter?.seq || 0) },
   });
+});
+
+export const adminGetBackupStatus = asyncHandler(async (_req, res) => {
+  const summary = await getBackupStatusSummary();
+  res.json({ success: true, data: summary });
+});
+
+export const adminSyncBackups = asyncHandler(async (_req, res) => {
+  const result = await syncAllParticipantsToBackups();
+  res.json({ success: true, data: result });
 });
