@@ -1764,3 +1764,5 @@ export const adminSyncBackups = asyncHandler(async (_req, res) => {
   const result = await syncAllParticipantsToBackups();
   res.json({ success: true, data: result });
 });
+
+export const adminSyncAllBackups = adminSyncBackups;
