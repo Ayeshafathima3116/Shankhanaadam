@@ -193,6 +193,13 @@ export default function RegistrationPage() {
       return;
     }
 
+    if (name === 'emergencyContactName') {
+      const noDigits = value.replace(/\d/g, '');
+      setForm((prev) => ({ ...prev, [name]: noDigits }));
+      clearError(name);
+      return;
+    }
+
     if (name === 'state') {
       const nextList = STATE_DISTRICTS[value] || [];
       setForm((prev) => ({
@@ -372,6 +379,8 @@ export default function RegistrationPage() {
 
     if (!form.emergencyContactName.trim()) {
       next.emergencyContactName = t('registration.form.validation.emergencyContactName');
+    } else if (/\d/.test(form.emergencyContactName)) {
+      next.emergencyContactName = 'Emergency contact name cannot contain numbers.';
     }
     if (!/^\d{10}$/.test(form.emergencyContactPhone)) {
       next.emergencyContactPhone = t('registration.form.validation.emergencyContactPhone');

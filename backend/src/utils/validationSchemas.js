@@ -64,7 +64,8 @@ export const registrationSchema = z.object({
     .string()
     .trim()
     .min(2, 'Emergency contact name is required.')
-    .max(120),
+    .max(120)
+    .refine((val) => !/\d/.test(val), 'Emergency contact name cannot contain numbers.'),
   emergencyContactPhone: z
     .string()
     .trim()
