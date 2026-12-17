@@ -200,9 +200,9 @@ export async function fetchCurrentEvent() {
   return data;
 }
 
-export async function fetchSiteViews(increment = false) {
+export async function fetchSiteViews(increment = false, visitorId = '') {
   const { data } = increment
-    ? await publicApi.post('/site-views')
+    ? await publicApi.post('/site-views', { visitorId })
     : await publicApi.get('/site-views');
   return data;
 }

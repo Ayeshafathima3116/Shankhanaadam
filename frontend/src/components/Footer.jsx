@@ -52,11 +52,30 @@ export default function Footer() {
 
   useEffect(() => {
     let active = true;
-    const alreadyCounted = sessionStorage.getItem('sn27_view_counted') === '1';
-    fetchSiteViews(!alreadyCounted)
+    let visitorId = '';
+    let alreadyCounted = false;
+    try {
+      visitorId = localStorage.getItem('sn27_visitor_id') || '';
+      if (!visitorId) {
+        visitorId =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem('sn27_visitor_id', visitorId);
+      }
+      alreadyCounted = localStorage.getItem('sn27_view_counted') === '1';
+    } catch {
+      alreadyCounted = false;
+    }
+
+    fetchSiteViews(!alreadyCounted, visitorId)
       .then((res) => {
         if (!alreadyCounted) {
-          sessionStorage.setItem('sn27_view_counted', '1');
+          try {
+            localStorage.setItem('sn27_view_counted', '1');
+          } catch {
+            // Ignore storage restrictions
+          }
         }
         if (active && typeof res?.data?.views === 'number') {
           setSiteViews(res.data.views);

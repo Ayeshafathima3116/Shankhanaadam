@@ -1,10 +1,7 @@
 import mongoose from 'mongoose';
 import Event from '../models/Event.js';
 import Counter from '../models/Counter.js';
-import {
-  getBackupStatusSummary,
-  syncAllParticipantsToBackups,
-} from '../services/backupService.js';
+import SiteVisitor from '../models/SiteVisitor.js';
 import Participant from '../models/Participant.js';
 import Attendance from '../models/Attendance.js';
 import Certificate from '../models/Certificate.js';
@@ -1725,32 +1722,31 @@ export const getSiteViews = asyncHandler(async (_req, res) => {
   });
 });
 
-export const incrementSiteViews = asyncHandler(async (_req, res) => {
-  const counter = await Counter.findOneAndUpdate(
-    { _id: 'site_views' },
-    { $inc: { seq: 1 } },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
-  ).lean();
+export const incrementSiteViews = asyncHandler(async (req, res) => {
+  const visitorId = String(req.body?.visitorId || '').trim().slice(0, 120);
+  let shouldIncrement = false;
+
+  if (visitorId) {
+    try {
+      await SiteVisitor.create({ visitorId });
+      shouldIncrement = true;
+    } catch (err) {
+      if (err?.code !== 11000) {
+        throw err;
+      }
+    }
+  }
+
+  const counter = shouldIncrement
+    ? await Counter.findOneAndUpdate(
+        { _id: 'site_views' },
+        { $inc: { seq: 1 } },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      ).lean()
+    : await Counter.findById('site_views').lean();
 
   res.json({
     success: true,
-    data: { views: Number(counter?.seq || 1) },
+    data: { views: Number(counter?.seq || 0) },
   });
-});
-
-export const adminGetBackupStatus = asyncHandler(async (_req, res) => {
-  const summary = await getBackupStatusSummary();
-  res.json({ success: true, data: summary });
-});
-
-export const adminSyncAllBackups = asyncHandler(async (req, res) => {
-  const result = await syncAllParticipantsToBackups();
-  await recordAudit({
-    req,
-    action: 'BACKUPS_SYNCED',
-    resourceType: 'Backup',
-    resourceId: 'all',
-    summary: `Synced ${result.totalMongoRecords} participants to JSON backup (Sheets synced: ${result.sheetsSynced}, failed: ${result.sheetsFailed}).`,
-  });
-  res.json({ success: true, data: result });
 });
