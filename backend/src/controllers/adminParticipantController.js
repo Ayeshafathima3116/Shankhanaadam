@@ -522,7 +522,9 @@ export const exportParticipantsCsv = asyncHandler(async (req, res) => {
           p.emergencyContactPhone,
           p.accommodationNeed,
           p.registrationStatus,
-          p.registrationDate ? new Date(p.registrationDate).toISOString() : '',
+          p.registrationDate
+            ? new Date(p.registrationDate).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            : '',
         ]
           .map(escapeCsvCell)
           .join(',')
@@ -626,7 +628,7 @@ export const exportParticipantsCsv = asyncHandler(async (req, res) => {
       accommodationNeed: p.accommodationNeed,
       registrationStatus: p.registrationStatus,
       registrationDate: p.registrationDate
-        ? new Date(p.registrationDate).toLocaleString('en-IN')
+        ? new Date(p.registrationDate).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
         : '',
     });
 
@@ -721,7 +723,7 @@ export const exportParticipantsCsv = asyncHandler(async (req, res) => {
         accommodationNeed: p.accommodationNeed,
         registrationStatus: p.registrationStatus,
         registrationDate: p.registrationDate
-          ? new Date(p.registrationDate).toLocaleString('en-IN')
+          ? new Date(p.registrationDate).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
           : '',
       });
     }

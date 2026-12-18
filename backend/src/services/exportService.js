@@ -156,7 +156,7 @@ export async function buildExportPayload({
       registrationStatus: p.registrationStatus,
       attendanceDates: dates.length ? dates.join(', ') : 'Not Checked In',
       certificateStatus: cert ? `${cert.status} (${cert.certificateNumber})` : p.certificateEligible === true ? 'Eligible' : 'Pending',
-      registrationDate: formatDateIso(p.registrationDate),
+      registrationDate: formatDateTimeIst(p.registrationDate),
     };
     if (includeSensitive) {
       base.aadhaarMasked = p.aadhaarMasked;
@@ -186,7 +186,7 @@ export async function buildExportPayload({
     { header: 'Registration Status', key: 'registrationStatus', width: 18 },
     { header: 'Attendance Status', key: 'attendanceDates', width: 22 },
     { header: 'Certificate Status', key: 'certificateStatus', width: 24 },
-    { header: 'Registration Date', key: 'registrationDate', width: 16 },
+    { header: 'Registration Date', key: 'registrationDate', width: 22 },
   ];
   if (includeSensitive) {
     participantCols.push(
@@ -540,7 +540,7 @@ export const REGISTRATION_EXPORT_FIELDS = [
   { key: 'physicallyFit', header: 'Physically Fit Declaration', width: 20, value: (p) => p.physicallyFit || '' },
   { key: 'ownRiskDeclaration', header: 'Own Risk Declaration', width: 20, value: (p) => p.ownRiskDeclaration || '' },
   { key: 'registrationStatus', header: 'Registration Status', width: 18, value: (p) => p.registrationStatus || '' },
-  { key: 'registrationDate', header: 'Registration Date', width: 16, value: (p) => formatDateIso(p.registrationDate) },
+  { key: 'registrationDate', header: 'Registration Date', width: 22, value: (p) => formatDateTimeIst(p.registrationDate) },
 ];
 
 const FIELD_MAP = new Map(REGISTRATION_EXPORT_FIELDS.map((f) => [f.key, f]));
