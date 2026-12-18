@@ -1356,8 +1356,9 @@ export const getAdminDashboardAndReports = asyncHandler(async (req, res) => {
     if (Object.keys(regDate).length > 0) match.registrationDate = regDate;
   }
 
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
+  const IST_OFFSET_MS = 330 * 60 * 1000;
+  const todayIstDateStr = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const todayStart = new Date(`${todayIstDateStr}T00:00:00.000+05:30`);
 
   const [
     currentEvent,
