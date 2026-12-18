@@ -1727,6 +1727,16 @@ export const getSiteViews = asyncHandler(async (_req, res) => {
   });
 });
 
+export const getPublicRegistrationCount = asyncHandler(async (_req, res) => {
+  const count = await Participant.countDocuments({
+    registrationStatus: { $ne: 'Cancelled' },
+  });
+  res.json({
+    success: true,
+    data: { count },
+  });
+});
+
 export const incrementSiteViews = asyncHandler(async (req, res) => {
   const visitorId = String(req.body?.visitorId || '').trim().slice(0, 120);
   let shouldIncrement = false;

@@ -209,6 +209,11 @@ export async function fetchSiteViews(increment = false, visitorId = '') {
   return data;
 }
 
+export async function fetchPublicRegistrationCount() {
+  const { data } = await publicApi.get('/registrations/count');
+  return data;
+}
+
 export async function fetchPublishedAnnouncements() {
   const { data } = await publicApi.get('/announcements');
   return data;

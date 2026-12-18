@@ -32,6 +32,7 @@ import {
   getPublicEvents,
   getPublicGallery,
   getPublicGalleryVideos,
+  getPublicRegistrationCount,
   getPublishedAnnouncements,
   getSiteViews,
   incrementSiteViews,
@@ -111,6 +112,7 @@ router.get('/certificates/:id/pdf', downloadCertificatePdf);
 // Website Visitor View Counter
 router.get('/site-views', getSiteViews);
 router.post('/site-views', incrementSiteViews);
+router.get('/registrations/count', getPublicRegistrationCount);
 
 // Open Attendance Check-In Page Endpoints (/attendance)
 const attachAttendanceDeskOperator = async (req, _res, next) => {

@@ -4,6 +4,7 @@ import { Calendar, MapPin, Users, Volume2, VolumeX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import heroArtwork from '../../../BackgroundImage.jpeg';
 import templeBgImage from '../../assets/srisailam-temple-hero-bg.jpg';
+import { fetchPublicRegistrationCount } from '../../services/api';
 
 const FESTIVAL_START_MS = Date.parse('2027-01-05T06:00:00+05:30');
 
@@ -59,8 +60,23 @@ export default function HeroSection() {
     return Boolean(existing && !existing.paused);
   });
   const [soundBtnVisible, setSoundBtnVisible] = useState(true);
+  const [registrationCount, setRegistrationCount] = useState(null);
   const soundBtnRef = useRef(null);
   const userStoppedRef = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicRegistrationCount()
+      .then((res) => {
+        if (active && typeof res?.data?.count === 'number') {
+          setRegistrationCount(res.data.count);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -358,6 +374,19 @@ export default function HeroSection() {
               >
                 {t('home.hero.viewScheduleCta')}
               </Link>
+
+              {registrationCount !== null && (
+                <div
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#C49B43]/55 bg-[#361E13]/80 px-4 py-3 text-xs font-semibold text-[#F7F1E5] shadow-[0_8px_20px_rgba(20,8,5,0.4)] backdrop-blur-md"
+                  aria-label={`Total Registrations: ${registrationCount.toLocaleString('en-IN')}`}
+                >
+                  <Users className="h-4 w-4 text-[#E0BE71]" aria-hidden="true" />
+                  <span className="text-[#E8D5B5]">Total Registrations:</span>
+                  <span className="font-display text-sm font-bold tabular-nums text-[#E0BE71]">
+                    {registrationCount.toLocaleString('en-IN')}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Countdown to Sacred Invocation */}
