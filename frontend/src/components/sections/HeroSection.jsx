@@ -376,66 +376,67 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            {/* Highlighted Live Total Registrations Banner */}
-            {registrationCount !== null && (
-              <div
-                className="mt-5 inline-flex items-center gap-3.5 rounded-2xl border-2 border-[#E0BE71]/75 bg-gradient-to-r from-[#5A201A]/95 via-[#71352D]/95 to-[#4D2B1B]/95 px-5 py-3 shadow-[0_12px_30px_-6px_rgba(224,190,113,0.45)] backdrop-blur-md"
-                aria-label={`Total Registrations: ${registrationCount.toLocaleString('en-IN')}`}
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E0BE71]/60 bg-[#2A100D]/80 text-[#E0BE71] shadow-inner">
-                  <Users className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="text-left">
-                  <div className="flex items-center gap-1.5">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                    </span>
-                    <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#F2DFB0]">
-                      Total Registrations
-                    </span>
-                  </div>
-                  <p className="mt-0.5 font-display text-2xl font-extrabold leading-none tabular-nums text-[#FFF7E2] sm:text-[26px]">
-                    {registrationCount.toLocaleString('en-IN')}
-                    <span className="ml-2 text-xs font-semibold tracking-normal text-[#E0BE71]">
-                      Devotees Registered
-                    </span>
-                  </p>
+            {/* Countdown & Highlighted Live Total Registrations Side by Side */}
+            <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-center lg:justify-start">
+              <div>
+                <p
+                  className={`text-[11px] font-semibold text-[#E8D5B5]/85 ${
+                    isEnglish ? 'uppercase tracking-[0.2em]' : 'leading-relaxed tracking-normal'
+                  }`}
+                >
+                  {t('home.hero.countdownEyebrow')}
+                </p>
+
+                <div className="mt-2.5 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5 lg:justify-start">
+                  {countdownUnits.map((unit) => (
+                    <div
+                      key={unit.label}
+                      className="flex flex-col items-center justify-center rounded-xl border border-[#C49B43]/35 bg-[#532620]/85 px-2 py-2.5 text-center shadow-[0_8px_20px_rgba(20,8,5,0.45)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#C49B43]/70 sm:min-w-[68px] sm:px-2.5"
+                    >
+                      <span className="font-display text-xl font-bold leading-none tabular-nums text-[#FBF6ED] sm:text-[26px]">
+                        {unit.value}
+                      </span>
+                      <span
+                        className={`mt-1.5 text-[9.5px] font-bold text-[#D8AA4C] ${
+                          isEnglish
+                            ? 'uppercase tracking-[0.12em]'
+                            : 'leading-normal tracking-normal sm:text-[10.5px]'
+                        }`}
+                      >
+                        {unit.label}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            )}
 
-            {/* Countdown to Sacred Invocation */}
-            <div className="mt-7">
-              <p
-                className={`text-[11px] font-semibold text-[#E8D5B5]/85 ${
-                  isEnglish ? 'uppercase tracking-[0.2em]' : 'leading-relaxed tracking-normal'
-                }`}
-              >
-                {t('home.hero.countdownEyebrow')}
-              </p>
-
-              <div className="mt-2.5 grid grid-cols-4 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 lg:justify-start">
-                {countdownUnits.map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="flex flex-col items-center justify-center rounded-xl border border-[#C49B43]/35 bg-[#532620]/85 px-2 py-2.5 text-center shadow-[0_8px_20px_rgba(20,8,5,0.45)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#C49B43]/70 sm:min-w-[78px] sm:px-3"
-                  >
-                    <span className="font-display text-xl font-bold leading-none tabular-nums text-[#FBF6ED] sm:text-[28px]">
-                      {unit.value}
-                    </span>
-                    <span
-                      className={`mt-1.5 text-[9.5px] font-bold text-[#D8AA4C] ${
-                        isEnglish
-                          ? 'uppercase tracking-[0.12em]'
-                          : 'leading-normal tracking-normal sm:text-[10.5px]'
-                      }`}
-                    >
-                      {unit.label}
-                    </span>
+              {registrationCount !== null && (
+                <div
+                  className="inline-flex items-center gap-3 rounded-xl border-2 border-[#E0BE71]/75 bg-gradient-to-r from-[#5A201A]/95 via-[#71352D]/95 to-[#4D2B1B]/95 px-4 py-2.5 shadow-[0_12px_30px_-6px_rgba(224,190,113,0.45)] backdrop-blur-md"
+                  aria-label={`Total Registrations: ${registrationCount.toLocaleString('en-IN')}`}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E0BE71]/60 bg-[#2A100D]/80 text-[#E0BE71] shadow-inner">
+                    <Users className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="text-left">
+                    <div className="flex items-center gap-1.5">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2DFB0]">
+                        Total Registrations
+                      </span>
+                    </div>
+                    <p className="mt-1 font-display text-xl font-extrabold leading-none tabular-nums text-[#FFF7E2] sm:text-[26px]">
+                      {registrationCount.toLocaleString('en-IN')}
+                      <span className="ml-1.5 text-[11px] font-semibold tracking-normal text-[#E0BE71]">
+                        Devotees
+                      </span>
+                    </p>
                   </div>
-                ))}
-              </div>
+                </div>
+              )}
             </div>
           </div>
 
