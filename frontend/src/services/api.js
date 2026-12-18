@@ -143,7 +143,7 @@ async function normalizeAxiosError(error) {
 /** Public Axios client for unauthenticated portal API calls. */
 export const publicApi = axios.create({
   baseURL: API_BASE,
-  timeout: 30_000,
+  timeout: 90_000,
 });
 
 /** Admin Axios client that automatically injects the active JWT Bearer token. */
@@ -179,7 +179,9 @@ adminApi.interceptors.response.use((res) => res, normalizeAxiosError);
 /* ---------------- Public Endpoints ---------------- */
 
 export async function registerParticipantApi(formData) {
-  const { data } = await publicApi.post('/participants/register', formData);
+  const { data } = await publicApi.post('/participants/register', formData, {
+    timeout: 120_000,
+  });
   return data;
 }
 
