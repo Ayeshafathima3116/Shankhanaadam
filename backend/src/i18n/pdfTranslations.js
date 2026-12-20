@@ -23,6 +23,30 @@ function registerBundledFont(doc, alias, fileName) {
   }
 }
 
+let fontkitAnchorPatched = false;
+
+function patchFontkitNullAnchor(doc, fontAlias) {
+  if (fontkitAnchorPatched || !fontAlias) return;
+  try {
+    doc.font(fontAlias);
+    const gpos = doc._font?.font?._layoutEngine?.engine?.GPOSProcessor;
+    if (gpos) {
+      const proto = Object.getPrototypeOf(gpos);
+      if (proto && typeof proto.getAnchor === 'function' && !proto.__snNullAnchorPatched) {
+        const origGetAnchor = proto.getAnchor;
+        proto.getAnchor = function safeGetAnchor(anchor, ...rest) {
+          if (!anchor) return { x: 0, y: 0 };
+          return origGetAnchor.call(this, anchor, ...rest);
+        };
+        proto.__snNullAnchorPatched = true;
+      }
+      fontkitAnchorPatched = true;
+    }
+  } catch {
+    // Ignore if font engine is not initialized
+  }
+}
+
 export function registerPdfFonts(doc) {
   const bundledRegular = registerBundledFont(doc, 'NotoRegular', 'NotoSans-Regular.ttf');
   const bundledBold = registerBundledFont(doc, 'NotoBold', 'NotoSans-Bold.ttf');
@@ -31,6 +55,8 @@ export function registerPdfFonts(doc) {
   const telugu = registerBundledFont(doc, 'NotoTeluguBold', 'NotoSansTelugu-Bold.ttf');
   const kannada = registerBundledFont(doc, 'NotoKannadaBold', 'NotoSansKannada-Bold.ttf');
   const malayalam = registerBundledFont(doc, 'NotoMalayalamBold', 'NotoSansMalayalam-Bold.ttf');
+
+  patchFontkitNullAnchor(doc, telugu || tamil || bundledBold);
 
   if (bundledRegular && bundledBold) {
     return {

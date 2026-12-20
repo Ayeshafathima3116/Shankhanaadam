@@ -1152,14 +1152,18 @@ export default function AdminDashboardPage() {
                             <button
                               type="button"
                               title={t('admin.participants.downloadPdfTitle')}
-                              onClick={() =>
-                                adminDownloadBlob(
-                                  `/participants/${p._id}/registration-pdf?token=${encodeURIComponent(
-                                    p.pdfDownloadToken || ''
-                                  )}`,
-                                  `ShankhaNaadam-${p.participantId}.pdf`
-                                )
-                              }
+                              onClick={async () => {
+                                try {
+                                  await adminDownloadBlob(
+                                    `/participants/${p._id}/registration-pdf?token=${encodeURIComponent(
+                                      p.pdfDownloadToken || ''
+                                    )}`,
+                                    `ShankhaNaadam-${p.participantId}.pdf`
+                                  );
+                                } catch (err) {
+                                  handleAuthError(err);
+                                }
+                              }}
                               className="inline-flex items-center rounded-lg border border-[#8A5A2A]/40 bg-white p-1 text-[#71352D] hover:bg-[#F7F1E5]"
                             >
                               <Download className="h-3.5 w-3.5" />
