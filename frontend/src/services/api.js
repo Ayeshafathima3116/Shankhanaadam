@@ -179,10 +179,30 @@ adminApi.interceptors.response.use((res) => res, normalizeAxiosError);
 /* ---------------- Public Endpoints ---------------- */
 
 export async function registerParticipantApi(formData) {
-  const { data } = await publicApi.post('/participants/register', formData, {
-    timeout: 120_000,
-  });
-  return data;
+  try {
+    const { data } = await publicApi.post('/participants/register', formData, {
+      timeout: 120_000,
+    });
+    return data;
+  } catch (err) {
+    if (!err?.status) {
+      await new Promise((r) => setTimeout(r, 1200));
+      try {
+        const { data } = await publicApi.post('/participants/register', formData, {
+          timeout: 120_000,
+        });
+        return data;
+      } catch (retryErr) {
+        if (!retryErr?.status) {
+          throw new Error(
+            'Connection interrupted while uploading your registration. Please check your internet signal and tap Confirm & Submit again.'
+          );
+        }
+        throw retryErr;
+      }
+    }
+    throw err;
+  }
 }
 
 export async function downloadPdfBlob(pdfPathOrUrl, filename) {

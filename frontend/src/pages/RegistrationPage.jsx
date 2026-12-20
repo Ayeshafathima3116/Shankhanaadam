@@ -268,31 +268,71 @@ export default function RegistrationPage() {
     clearError(name);
   };
 
-  const compressPhotoIfNeeded = async (file) => {
-    if (!file || file.size <= 400 * 1024) return file;
+  const bufferFileInMemory = async (file) => {
     try {
-      const bitmap = await createImageBitmap(file);
+      const buf = await file.arrayBuffer();
+      return new File([buf], file.name || 'photo.jpg', {
+        type: file.type || 'image/jpeg',
+        lastModified: Date.now(),
+      });
+    } catch {
+      return file;
+    }
+  };
+
+  const compressPhotoIfNeeded = async (file) => {
+    if (!file) return file;
+    const memoryFile = await bufferFileInMemory(file);
+    if (memoryFile.size <= 400 * 1024) return memoryFile;
+
+    try {
+      let width = 0;
+      let height = 0;
+      let source = null;
+
+      if (typeof createImageBitmap === 'function') {
+        const bitmap = await createImageBitmap(memoryFile);
+        width = bitmap.width;
+        height = bitmap.height;
+        source = bitmap;
+      } else {
+        const imgUrl = URL.createObjectURL(memoryFile);
+        try {
+          source = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = imgUrl;
+          });
+          width = source.naturalWidth || source.width;
+          height = source.naturalHeight || source.height;
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+
       const maxDim = 1200;
-      const ratio = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-      const targetW = Math.max(1, Math.round(bitmap.width * ratio));
-      const targetH = Math.max(1, Math.round(bitmap.height * ratio));
+      const ratio = Math.min(1, maxDim / Math.max(width, height));
+      const targetW = Math.max(1, Math.round(width * ratio));
+      const targetH = Math.max(1, Math.round(height * ratio));
       const canvas = document.createElement('canvas');
       canvas.width = targetW;
       canvas.height = targetH;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(bitmap, 0, 0, targetW, targetH);
-      bitmap.close?.();
+      ctx.drawImage(source, 0, 0, targetW, targetH);
+      source?.close?.();
+
       const blob = await new Promise((resolve) =>
         canvas.toBlob(resolve, 'image/jpeg', 0.84)
       );
-      if (!blob || blob.size >= file.size) return file;
-      const baseName = file.name.replace(/\.[^.]+$/, '') || 'photo';
+      if (!blob || blob.size >= memoryFile.size) return memoryFile;
+      const baseName = memoryFile.name.replace(/\.[^.]+$/, '') || 'photo';
       return new File([blob], `${baseName}.jpg`, {
         type: 'image/jpeg',
         lastModified: Date.now(),
       });
     } catch {
-      return file;
+      return memoryFile;
     }
   };
 
