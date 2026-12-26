@@ -692,6 +692,7 @@ export const verifyCertificatePublic = asyncHandler(async (req, res) => {
 
 export const lookupParticipantCertificate = asyncHandler(async (req, res) => {
   const participantId = String(req.body.participantId || '').trim().toUpperCase();
+  const certificateName = String(req.body.certificateName || req.body.fullName || '').trim();
   const mobileNumber = String(req.body.mobileNumber || '').replace(/\D/g, '');
   const dateOfBirth = String(req.body.dateOfBirth || '').trim();
 
@@ -778,20 +779,25 @@ export const lookupParticipantCertificate = asyncHandler(async (req, res) => {
     );
   }
 
+  const printedName =
+    certificateName || `${participant.surname} ${participant.fullName}`.trim();
   const token = createPdfDownloadToken(cert.certificateNumber, 900);
+  const nameQuery = certificateName
+    ? `&name=${encodeURIComponent(certificateName)}`
+    : '';
   res.json({
     success: true,
     data: {
       certificateNumber: cert.certificateNumber,
       verificationCode: cert.verificationCode,
       participantId: cert.participantId,
-      participantName: `${participant.surname} ${participant.fullName}`,
+      participantName: printedName,
       attendedDates: cert.attendedDates,
       issuedAt: cert.issuedAt,
       pdfDownloadToken: token,
       pdfDownloadUrl: `/api/certificates/${cert.certificateNumber}/pdf?token=${encodeURIComponent(
         token
-      )}`,
+      )}${nameQuery}`,
     },
   });
 });
@@ -855,6 +861,8 @@ export const downloadCertificatePdf = asyncHandler(async (req, res) => {
   }
 
   const requestedLang = typeof req.query?.lang === 'string' ? req.query.lang : 'en';
+  const requestedName =
+    typeof req.query?.name === 'string' ? req.query.name.trim().slice(0, 140) : '';
   let pdfBuffer = null;
   if (eventInfo?.customCertificatePdf?.storageType) {
     pdfBuffer = await loadCertificateTemplateBuffer(eventInfo.customCertificatePdf);
@@ -864,7 +872,8 @@ export const downloadCertificatePdf = asyncHandler(async (req, res) => {
       cert,
       participant,
       eventInfo,
-      requestedLang
+      requestedLang,
+      requestedName
     );
   }
 

@@ -25,6 +25,7 @@ export default function CertificatePage() {
   const { t } = useTranslation();
   const [form, setForm] = useState({
     participantId: '',
+    fullName: '',
     mobileNumber: '',
     dateOfBirth: '',
   });
@@ -46,11 +47,14 @@ export default function CertificatePage() {
     if (!certDownloadEnabled || loading) return;
 
     const participantId = form.participantId.trim().toUpperCase();
+    const certificateName = form.fullName.trim();
     const mobileNumber = form.mobileNumber.replace(/\D/g, '');
     const dateOfBirth = form.dateOfBirth.trim();
 
-    if (!participantId || !/^\d{10}$/.test(mobileNumber) || !dateOfBirth) {
-      setErrorMsg(t('verify.missingFieldsError'));
+    if (!participantId || certificateName.length < 2 || !/^\d{10}$/.test(mobileNumber) || !dateOfBirth) {
+      setErrorMsg(
+        'Participant ID, Full Name (minimum 2 characters), 10-digit Mobile Number, and Date of Birth are all required.'
+      );
       return;
     }
 
@@ -61,6 +65,7 @@ export default function CertificatePage() {
     try {
       const res = await lookupParticipantCertificateApi({
         participantId,
+        certificateName,
         mobileNumber,
         dateOfBirth,
       });
@@ -163,6 +168,27 @@ export default function CertificatePage() {
                     onChange={(e) => handleFieldChange('participantId', e.target.value)}
                     placeholder={t('verify.idPlaceholder')}
                     className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C49B43]/50 bg-[#F7F1E5]/70 px-3.5 text-sm uppercase text-[#361E13] placeholder:text-[#8A5A2A]/50 focus:border-[#C49B43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C49B43]/30 disabled:cursor-not-allowed disabled:opacity-60"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="cert-full-name"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#361E13]"
+                  >
+                    FULL NAME <span className="font-semibold normal-case text-[#71352D]">(The same name will be printed on the certificate)</span> <span className="text-[#C49B43]">*</span>
+                  </label>
+                  <input
+                    id="cert-full-name"
+                    type="text"
+                    required
+                    disabled={!certDownloadEnabled}
+                    value={form.fullName}
+                    onChange={(e) =>
+                      handleFieldChange('fullName', e.target.value.replace(/\d/g, ''))
+                    }
+                    placeholder="Enter your full name for certificate"
+                    className="mt-1.5 min-h-[46px] w-full rounded-xl border border-[#C49B43]/50 bg-[#F7F1E5]/70 px-3.5 text-sm text-[#361E13] placeholder:text-[#8A5A2A]/50 focus:border-[#C49B43] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C49B43]/30 disabled:cursor-not-allowed disabled:opacity-60"
                   />
                 </div>
 

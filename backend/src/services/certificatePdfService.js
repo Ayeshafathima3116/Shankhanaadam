@@ -57,6 +57,7 @@ function renderImageTemplateCertificate({
   participant,
   tr,
   langCode,
+  nameOverride = '',
 }) {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
@@ -79,7 +80,10 @@ function renderImageTemplateCertificate({
     doc.image(templateBuffer, 0, 0, { width: 842, height: 561 });
 
     // Center participant full name cleanly right above the horizontal name rule (y = 345.5 pt)
-    const fullName = `${participant.surname || ''} ${participant.fullName || ''}`
+    const fullName = (
+      String(nameOverride || '').trim() ||
+      `${participant.surname || ''} ${participant.fullName || ''}`
+    )
       .replace(/\s+/g, ' ')
       .trim();
 
@@ -166,7 +170,8 @@ export async function generateCertificatePdfBuffer(
   certificate,
   participant,
   eventInfo = null,
-  lang = 'en'
+  lang = 'en',
+  nameOverride = ''
 ) {
   const langCode = normalizePdfLang(lang);
   const tr = PDF_TRANSLATIONS[langCode] || PDF_TRANSLATIONS.en;
@@ -179,6 +184,7 @@ export async function generateCertificatePdfBuffer(
       participant,
       tr,
       langCode,
+      nameOverride,
     });
   }
 
@@ -361,10 +367,15 @@ export async function generateCertificatePdfBuffer(
       .fillColor('#4A0E19')
       .font(fonts.bold)
       .fontSize(21)
-      .text(`${participant.surname} ${participant.fullName}`, bodyX, 232, {
-        width: bodyW,
-        align: 'center',
-      });
+      .text(
+        String(nameOverride || '').trim() || `${participant.surname} ${participant.fullName}`,
+        bodyX,
+        232,
+        {
+          width: bodyW,
+          align: 'center',
+        }
+      );
 
     doc
       .fillColor('#7D5714')
