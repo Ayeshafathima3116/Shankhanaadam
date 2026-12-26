@@ -5,12 +5,14 @@ export const registrationSchema = z.object({
     .string()
     .trim()
     .min(1, 'Surname is required.')
-    .max(80, 'Surname cannot exceed 80 characters.'),
+    .max(80, 'Surname cannot exceed 80 characters.')
+    .refine((val) => !/\d/.test(val), 'Surname cannot contain numbers.'),
   fullName: z
     .string()
     .trim()
     .min(2, 'Full name must be at least 2 characters.')
-    .max(140, 'Full name cannot exceed 140 characters.'),
+    .max(140, 'Full name cannot exceed 140 characters.')
+    .refine((val) => !/\d/.test(val), 'Full name cannot contain numbers.'),
   dob: z.string().refine((val) => !Number.isNaN(Date.parse(val)), {
     message: 'Valid date of birth is required.',
   }),

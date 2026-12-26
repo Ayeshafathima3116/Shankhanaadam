@@ -193,7 +193,7 @@ export default function RegistrationPage() {
       return;
     }
 
-    if (name === 'emergencyContactName') {
+    if (name === 'emergencyContactName' || name === 'surname' || name === 'fullName') {
       const noDigits = value.replace(/\d/g, '');
       setForm((prev) => ({ ...prev, [name]: noDigits }));
       clearError(name);
@@ -388,9 +388,13 @@ export default function RegistrationPage() {
     }
     if (!form.surname.trim()) {
       next.surname = t('registration.form.validation.surname');
+    } else if (/\d/.test(form.surname)) {
+      next.surname = 'Surname cannot contain numbers.';
     }
     if (!form.fullName.trim() || form.fullName.trim().length < 2) {
       next.fullName = t('registration.form.validation.fullName');
+    } else if (/\d/.test(form.fullName)) {
+      next.fullName = 'Full name cannot contain numbers.';
     }
     if (!form.dob) {
       next.dob = t('registration.form.validation.dob');
