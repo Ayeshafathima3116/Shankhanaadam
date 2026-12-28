@@ -196,7 +196,7 @@ export default function ContactSection() {
                       </a>
                     </p>
                     <p className="mt-1 text-ivory-200/80">
-                      Jagadundari (Tamil) •{' '}
+                      Jagasundari (Tamil) •{' '}
                       <a
                         href="tel:9840935650"
                         className="underline decoration-gold-300/50 underline-offset-4 transition hover:text-gold-200"

@@ -208,7 +208,7 @@ export default function Footer() {
                       </a>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="font-semibold text-[#F7F1E5]">Jagadundari (Tamil)</span>
+                      <span className="font-semibold text-[#F7F1E5]">Jagasundari (Tamil)</span>
                       <span aria-hidden="true" className="text-[#C49B43]/60">•</span>
                       <a
                         href="tel:9840935650"
